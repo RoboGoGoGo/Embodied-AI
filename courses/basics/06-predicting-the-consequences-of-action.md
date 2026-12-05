@@ -1,0 +1,47 @@
+# 6. Predicting the Consequences of Action
+
+Fit a simple motion model and use feedback to replan.
+
+**Course:** Embodied AI Basics. **Level:** Beginner.
+
+## What you will learn
+
+By the end, you should be able to fit a simple motion model and use feedback to replan.
+
+## The idea
+
+A world model predicts what might happen after an action. It can be as small as “one full rover command moves 20 cm.” A planner uses the model to choose actions that are predicted to reach a goal. The prediction can be wrong.
+
+One simple improvement is to estimate movement from experience. If a command of 0.5 produced a 7 cm displacement, an estimated gain is 7 / 0.5 = 14 cm per full command. Replanning means using the new observation and model for the next decision. Do not call the estimate ground truth. A single measurement can be noisy, and contact, speed or load can change the response. Test the model on observations not used to fit it.
+
+## Work it through
+
+With a 28 cm remaining gap and an estimated gain of 14, two full moves are predicted to finish. After the first move, read the gap again instead of blindly executing the second.
+
+## Your task
+
+Compare the fixed-plan and fitted-model policies in the planning lab. Keep command budgets equal. Change the floor after observing the nominal case. Save the trace that explains why replanning helped or failed.
+
+From the repository root, run the standard-library exercise:
+
+```sh
+python3 -B labs/planning.py
+```
+
+The lab is a small teaching environment or authored record set, not a physical-robot result.
+
+An editable **planning** browser lab is available with this lesson on the website. Run the starter, change one behavior, and inspect a trace before using the reference solution.
+
+## Check your understanding
+
+Does a perfect one-step fit prove that a long predicted trajectory will be accurate?
+
+**Suggested answer.** No. Errors accumulate and the model may be queried outside its fitted conditions. Check actual outcomes as well as prediction error.
+
+## What to submit
+
+Submit your prediction, the observed or calculated result, and an explanation of one limitation. Keep the conditions and any excluded attempts with your result. A paper-reading submission must also cite the relevant primary-source location.
+
+## Optional deeper reading
+
+[Original extended notes](../../chapters/06-predicting-the-consequences-of-action.md). You can complete the course task without reading the research discussion.

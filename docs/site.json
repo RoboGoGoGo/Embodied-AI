@@ -2,95 +2,407 @@
   "schemaVersion": 1,
   "project": "Embodied AI",
   "repository": "https://github.com/RoboGoGoGo/Embodied-AI",
+  "courses": [
+    {
+      "id": "embodied-ai-basics",
+      "title": "Embodied AI Basics",
+      "level": "Beginner",
+      "description": "Identify the observation–action loop; diagnose sensor and control failures; run small experiments and report honest outcomes.",
+      "prerequisites": "No robotics or machine-learning background. Basic arithmetic; coding is optional at first.",
+      "overview": "book/embodied-ai-basics",
+      "lessons": [
+        "book/embodied-ai-basics/01-a-robot-is-a-loop",
+        "book/embodied-ai-basics/02-sensing-what-you-cannot-see",
+        "book/embodied-ai-basics/03-bodies-commands-and-contact",
+        "book/embodied-ai-basics/04-learning-from-demonstrations",
+        "book/embodied-ai-basics/05-learning-from-interaction",
+        "book/embodied-ai-basics/06-predicting-the-consequences-of-action",
+        "book/embodied-ai-basics/07-language-vision-and-robot-actions",
+        "book/embodied-ai-basics/08-measuring-robot-learning",
+        "book/embodied-ai-basics/09-what-survives-a-change-of-robot",
+        "book/embodied-ai-basics/10-can-a-robot-learn-to-improve"
+      ],
+      "status": "First teaching edition"
+    },
+    {
+      "id": "embodied-ai-intermediate",
+      "title": "Embodied AI Intermediate",
+      "level": "Intermediate",
+      "description": "Specify robot/data interfaces; compare imitation, interaction and model-based baselines; produce a reproducible experiment bundle.",
+      "prerequisites": "Complete Basics or explain feedback, episodes, reward and evaluation. Read and edit basic Python.",
+      "overview": "book/embodied-ai-intermediate",
+      "lessons": [
+        "book/embodied-ai-intermediate/01-episode-contracts",
+        "book/embodied-ai-intermediate/02-imitation-baselines",
+        "book/embodied-ai-intermediate/03-reward-and-exploration",
+        "book/embodied-ai-intermediate/04-system-identification",
+        "book/embodied-ai-intermediate/05-programmatic-experience",
+        "book/embodied-ai-intermediate/06-reproducible-comparisons"
+      ],
+      "status": "First teaching edition"
+    },
+    {
+      "id": "embodied-ai-advanced",
+      "title": "Embodied AI Advanced",
+      "level": "Advanced",
+      "description": "Design controlled studies of sensing, sequence policies, models, transfer and learning procedures, with explicit resource and evidence boundaries.",
+      "prerequisites": "Complete Intermediate. Comfort with probability, vectors, model fitting and reading learning-system diagrams.",
+      "overview": "book/embodied-ai-advanced",
+      "lessons": [
+        "book/embodied-ai-advanced/01-partial-observability",
+        "book/embodied-ai-advanced/02-sequence-policies",
+        "book/embodied-ai-advanced/03-world-model-shift",
+        "book/embodied-ai-advanced/04-transfer-and-retention",
+        "book/embodied-ai-advanced/05-learning-to-improve",
+        "book/embodied-ai-advanced/06-research-capstone"
+      ],
+      "status": "First teaching edition"
+    },
+    {
+      "id": "embodied-ai-paper-reading",
+      "title": "Embodied AI Paper Reading",
+      "level": "Reading seminar",
+      "description": "Extract claims, methods, assumptions and evidence from primary papers; design an honest bounded reproduction proposal.",
+      "prerequisites": "Complete Basics; Intermediate is useful. Read methods, tables and simple mathematical notation.",
+      "overview": "book/embodied-ai-paper-reading",
+      "lessons": [
+        "book/embodied-ai-paper-reading/01-dagger",
+        "book/embodied-ai-paper-reading/02-diffusion-policy",
+        "book/embodied-ai-paper-reading/03-octo",
+        "book/embodied-ai-paper-reading/04-openvla",
+        "book/embodied-ai-paper-reading/05-pi05",
+        "book/embodied-ai-paper-reading/06-dreamer",
+        "book/embodied-ai-paper-reading/07-robotwin",
+        "book/embodied-ai-paper-reading/08-iclworld"
+      ],
+      "status": "First teaching edition"
+    }
+  ],
   "pages": [
     {
-      "slug": "book/01-a-robot-is-a-loop",
+      "slug": "book/embodied-ai-basics/01-a-robot-is-a-loop",
       "title": "1. A Robot Is a Loop",
-      "description": "Build a feedback loop and distinguish reacting from learning.",
+      "description": "Identify observations, actions, goals and feedback.",
       "group": "book",
-      "source": "chapters/01-a-robot-is-a-loop.md"
+      "source": "courses/basics/01-a-robot-is-a-loop.md",
+      "course": "embodied-ai-basics",
+      "lesson": 1,
+      "lab": "feedback"
     },
     {
-      "slug": "book/02-sensing-what-you-cannot-see",
+      "slug": "book/embodied-ai-basics/02-sensing-what-you-cannot-see",
       "title": "2. Sensing What You Cannot See",
-      "description": "Work through sensor bias, delay, missing data and state estimation.",
+      "description": "Distinguish sensor bias, noise, delay and missing observations.",
       "group": "book",
-      "source": "chapters/02-sensing-what-you-cannot-see.md"
+      "source": "courses/basics/02-sensing-what-you-cannot-see.md",
+      "course": "embodied-ai-basics",
+      "lesson": 2,
+      "lab": "feedback"
     },
     {
-      "slug": "book/03-bodies-commands-and-contact",
+      "slug": "book/embodied-ai-basics/03-bodies-commands-and-contact",
       "title": "3. Bodies, Commands, and Contact",
-      "description": "Connect task goals to coordinate frames, controller commands and contact.",
+      "description": "Read units and coordinate frames before issuing a command.",
       "group": "book",
-      "source": "chapters/03-bodies-commands-and-contact.md"
+      "source": "courses/basics/03-bodies-commands-and-contact.md",
+      "course": "embodied-ai-basics",
+      "lesson": 3,
+      "lab": "workcell"
     },
     {
-      "slug": "book/04-learning-from-demonstrations",
+      "slug": "book/embodied-ai-basics/04-learning-from-demonstrations",
       "title": "4. Learning from Demonstrations",
-      "description": "Learn from demonstrations, recovery labels and generated experience.",
+      "description": "Explain what examples teach and why recovery examples matter.",
       "group": "book",
-      "source": "chapters/04-learning-from-demonstrations.md"
+      "source": "courses/basics/04-learning-from-demonstrations.md",
+      "course": "embodied-ai-basics",
+      "lesson": 4,
+      "lab": "recovery"
     },
     {
-      "slug": "book/05-learning-from-interaction",
+      "slug": "book/embodied-ai-basics/05-learning-from-interaction",
       "title": "5. Learning from Interaction",
-      "description": "Explore reward design, failed attempts and learning through interaction.",
+      "description": "Separate actions, reward signals and task completion.",
       "group": "book",
-      "source": "chapters/05-learning-from-interaction.md"
+      "source": "courses/basics/05-learning-from-interaction.md",
+      "course": "embodied-ai-basics",
+      "lesson": 5
     },
     {
-      "slug": "book/06-predicting-the-consequences-of-action",
+      "slug": "book/embodied-ai-basics/06-predicting-the-consequences-of-action",
       "title": "6. Predicting the Consequences of Action",
-      "description": "Fit a dynamics model, replan, and test predictions through execution.",
+      "description": "Fit a simple motion model and use feedback to replan.",
       "group": "book",
-      "source": "chapters/06-predicting-the-consequences-of-action.md"
+      "source": "courses/basics/06-predicting-the-consequences-of-action.md",
+      "course": "embodied-ai-basics",
+      "lesson": 6,
+      "lab": "planning"
     },
     {
-      "slug": "book/07-language-vision-and-robot-actions",
+      "slug": "book/embodied-ai-basics/07-language-vision-and-robot-actions",
       "title": "7. Language, Vision, and Robot Actions",
-      "description": "Separate instruction grounding, changing rules and physical execution.",
+      "description": "Turn an instruction into observable object-state goals.",
       "group": "book",
-      "source": "chapters/07-language-vision-and-robot-actions.md"
+      "source": "courses/basics/07-language-vision-and-robot-actions.md",
+      "course": "embodied-ai-basics",
+      "lesson": 7,
+      "lab": "workcell"
     },
     {
-      "slug": "book/08-measuring-robot-learning",
+      "slug": "book/embodied-ai-basics/08-measuring-robot-learning",
       "title": "8. Measuring Robot Learning",
-      "description": "Audit success rates, paired trials, failures and evaluation costs.",
+      "description": "Calculate success rates without hiding failures or changing the test.",
       "group": "book",
-      "source": "chapters/08-measuring-robot-learning.md"
+      "source": "courses/basics/08-measuring-robot-learning.md",
+      "course": "embodied-ai-basics",
+      "lesson": 8
     },
     {
-      "slug": "book/09-what-survives-a-change-of-robot",
+      "slug": "book/embodied-ai-basics/09-what-survives-a-change-of-robot",
       "title": "9. What Survives a Change of Robot?",
-      "description": "Measure adaptation, retention and target-specific interface work.",
+      "description": "Separate interface compatibility, adaptation and retained skill.",
       "group": "book",
-      "source": "chapters/09-what-survives-a-change-of-robot.md"
+      "source": "courses/basics/09-what-survives-a-change-of-robot.md",
+      "course": "embodied-ai-basics",
+      "lesson": 9
     },
     {
-      "slug": "book/10-can-a-robot-learn-to-improve",
+      "slug": "book/embodied-ai-basics/10-can-a-robot-learn-to-improve",
       "title": "10. Can a Robot Learn to Improve?",
-      "description": "Test a retained learning rule on later conditions and a counterexample.",
+      "description": "Distinguish improving a policy from improving a learning procedure.",
       "group": "book",
-      "source": "chapters/10-can-a-robot-learn-to-improve.md"
+      "source": "courses/basics/10-can-a-robot-learn-to-improve.md",
+      "course": "embodied-ai-basics",
+      "lesson": 10
+    },
+    {
+      "slug": "book/embodied-ai-basics",
+      "title": "Embodied AI Basics",
+      "description": "Identify the observation–action loop; diagnose sensor and control failures; run small experiments and report honest outcomes.",
+      "group": "book",
+      "source": "courses/basics/README.md",
+      "course": "embodied-ai-basics"
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/01-episode-contracts",
+      "title": "1. Specify an Episode Before Training",
+      "description": "Define compatible observations, actions, timing and outcomes.",
+      "group": "book",
+      "source": "courses/intermediate/01-episode-contracts.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 1
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/02-imitation-baselines",
+      "title": "2. Build an Imitation Baseline",
+      "description": "Compare label coverage under matched training and action budgets.",
+      "group": "book",
+      "source": "courses/intermediate/02-imitation-baselines.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 2,
+      "lab": "recovery"
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/03-reward-and-exploration",
+      "title": "3. Train from Rewards Without Confusing the Goal",
+      "description": "Separate reward shaping, interaction cost and independent task checks.",
+      "group": "book",
+      "source": "courses/intermediate/03-reward-and-exploration.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 3
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/04-system-identification",
+      "title": "4. Fit and Validate a Dynamics Model",
+      "description": "Measure prediction error and control usefulness separately.",
+      "group": "book",
+      "source": "courses/intermediate/04-system-identification.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 4,
+      "lab": "planning"
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/05-programmatic-experience",
+      "title": "5. Create Experience with Task Programs",
+      "description": "Specify skill preconditions, postconditions and diverse scene splits.",
+      "group": "book",
+      "source": "courses/intermediate/05-programmatic-experience.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 5,
+      "lab": "workcell"
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/06-reproducible-comparisons",
+      "title": "6. Run a Reproducible Comparison",
+      "description": "Build an auditable result bundle and a small ablation.",
+      "group": "book",
+      "source": "courses/intermediate/06-reproducible-comparisons.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 6
+    },
+    {
+      "slug": "book/embodied-ai-intermediate",
+      "title": "Embodied AI Intermediate",
+      "description": "Specify robot/data interfaces; compare imitation, interaction and model-based baselines; produce a reproducible experiment bundle.",
+      "group": "book",
+      "source": "courses/intermediate/README.md",
+      "course": "embodied-ai-intermediate"
+    },
+    {
+      "slug": "book/embodied-ai-advanced/01-partial-observability",
+      "title": "1. Partial Observability and Sensor Changes",
+      "description": "Design a belief-state experiment with sensor ablations.",
+      "group": "book",
+      "source": "courses/advanced/01-partial-observability.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 1,
+      "lab": "feedback"
+    },
+    {
+      "slug": "book/embodied-ai-advanced/02-sequence-policies",
+      "title": "2. Sequence Policies and Action Interfaces",
+      "description": "Analyze action chunks, replanning and controller compatibility.",
+      "group": "book",
+      "source": "courses/advanced/02-sequence-policies.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 2
+    },
+    {
+      "slug": "book/embodied-ai-advanced/03-world-model-shift",
+      "title": "3. World Models Under Distribution Shift",
+      "description": "Test whether imagined improvements survive real environment evaluation.",
+      "group": "book",
+      "source": "courses/advanced/03-world-model-shift.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 3,
+      "lab": "planning"
+    },
+    {
+      "slug": "book/embodied-ai-advanced/04-transfer-and-retention",
+      "title": "4. Transfer, Adaptation and Retention",
+      "description": "Define target exposure and evaluate both new and old capabilities.",
+      "group": "book",
+      "source": "courses/advanced/04-transfer-and-retention.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 4
+    },
+    {
+      "slug": "book/embodied-ai-advanced/05-learning-to-improve",
+      "title": "5. Evaluate a Learning-to-Improve Claim",
+      "description": "Distinguish policy selection, procedure learning and evaluation leakage.",
+      "group": "book",
+      "source": "courses/advanced/05-learning-to-improve.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 5
+    },
+    {
+      "slug": "book/embodied-ai-advanced/06-research-capstone",
+      "title": "6. Design an Advanced Research Capstone",
+      "description": "Write a feasible preregistered experiment with an auditable evidence plan.",
+      "group": "book",
+      "source": "courses/advanced/06-research-capstone.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 6
+    },
+    {
+      "slug": "book/embodied-ai-advanced",
+      "title": "Embodied AI Advanced",
+      "description": "Design controlled studies of sensing, sequence policies, models, transfer and learning procedures, with explicit resource and evidence boundaries.",
+      "group": "book",
+      "source": "courses/advanced/README.md",
+      "course": "embodied-ai-advanced"
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/01-dagger",
+      "title": "1. Read a Sequential Learning Argument",
+      "description": "DAgger: how learner actions change the state distribution.",
+      "group": "book",
+      "source": "courses/paper-reading/01-dagger.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 1
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/02-diffusion-policy",
+      "title": "2. Read an Action-Distribution Method",
+      "description": "Diffusion Policy: action distributions and execution horizons.",
+      "group": "book",
+      "source": "courses/paper-reading/02-diffusion-policy.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 2
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/03-octo",
+      "title": "3. Read a Generalist Policy Study",
+      "description": "Octo: pretraining, interfaces and target adaptation.",
+      "group": "book",
+      "source": "courses/paper-reading/03-octo.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 3
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/04-openvla",
+      "title": "4. Read a Vision-Language-Action Model",
+      "description": "OpenVLA: model interfaces, data and adaptation evidence.",
+      "group": "book",
+      "source": "courses/paper-reading/04-openvla.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 4
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/05-pi05",
+      "title": "5. Read an Open-World Generalization Claim",
+      "description": "pi0.5: define the generalization axis before reading the score.",
+      "group": "book",
+      "source": "courses/paper-reading/05-pi05.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 5
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/06-dreamer",
+      "title": "6. Read a World-Model Learning System",
+      "description": "Dreamer: distinguish imagined optimization from environment evidence.",
+      "group": "book",
+      "source": "courses/paper-reading/06-dreamer.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 6
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/07-robotwin",
+      "title": "7. Read a Synthetic Data and Benchmark Paper",
+      "description": "RoboTwin 2.0: teacher supervision, randomization and evaluation.",
+      "group": "book",
+      "source": "courses/paper-reading/07-robotwin.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 7
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/08-iclworld",
+      "title": "8. Read a Recent Agent Benchmark",
+      "description": "ICLWorld: recognizing a rule versus executing it.",
+      "group": "book",
+      "source": "courses/paper-reading/08-iclworld.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 8
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading",
+      "title": "Embodied AI Paper Reading",
+      "description": "Extract claims, methods, assumptions and evidence from primary papers; design an honest bounded reproduction proposal.",
+      "group": "book",
+      "source": "courses/paper-reading/README.md",
+      "course": "embodied-ai-paper-reading"
     },
     {
       "slug": "book/references",
-      "title": "Research reading list",
-      "description": "Primary papers and public code, with experimental scope and reading pointers.",
+      "title": "Further research reading",
+      "description": "Optional primary research papers with scope, code and experimental reading pointers.",
       "group": "book",
       "source": "REFERENCES.md"
     },
     {
-      "slug": "book/outline",
-      "title": "Book outline",
-      "description": "Reader goals, chapter sequence and the experiments connecting the book.",
-      "group": "book",
-      "source": "OUTLINE.md"
-    },
-    {
       "slug": "book/coding-tasks",
-      "title": "Live coding tasks",
-      "description": "Four browser coding exercises with explicit interfaces, checks, evidence and limits.",
+      "title": "Coding lab guide",
+      "description": "Editable browser exercises, checks and native scenario handoff.",
       "group": "book",
       "source": "CODING_TASKS.md"
     }

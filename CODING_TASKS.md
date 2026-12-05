@@ -1,8 +1,8 @@
 # Live coding tasks
 
-On the lab website, open **Book → Live coding labs**. Four exercises let you edit
+On the lab website, open **Resources → Learning Center → Coding labs**. Four exercises let you edit
 JavaScript policies and run them against small environments in your browser.
-The relevant chapter pages also include the corresponding lab. The Python
+The relevant course lessons also include the corresponding lab. The Python
 experiments remain available for independent runs from this repository.
 
 The browser policy has this interface:
