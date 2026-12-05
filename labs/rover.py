@@ -1,8 +1,8 @@
 """One-dimensional rover from Chapters 1 and 2. Distances are in centimeters."""
 
 import argparse
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Optional, Tuple
 
 
 @dataclass(frozen=True)
@@ -12,14 +12,14 @@ class Observation:
 
 
 # Return a forward command in (0, 1], or None to stop. History is commands sent.
-Policy = Callable[[Observation, Tuple[float, ...]], Optional[float]]
+Policy = Callable[[Observation, tuple[float, ...]], float | None]
 
 
 @dataclass(frozen=True)
 class Decision:
     true_gap: float
     observation: Observation
-    action: Optional[float]
+    action: float | None
 
 
 @dataclass(frozen=True)
@@ -27,7 +27,7 @@ class Trial:
     final_gap: float
     commands: int
     end: str
-    trace: Tuple[Decision, ...]
+    trace: tuple[Decision, ...]
 
     @property
     def success(self):
@@ -44,7 +44,7 @@ def feedback(observation, history):
 
 def compensate_for_delay(observation, history):
     """Project the observation forward using the nominal 20 cm command gain."""
-    predicted_travel = 20.0 * sum(history[observation.captured_at:])
+    predicted_travel = 20.0 * sum(history[observation.captured_at :])
     estimate = Observation(observation.gap - predicted_travel, len(history))
     return feedback(estimate, history)
 
@@ -52,7 +52,9 @@ def compensate_for_delay(observation, history):
 def run(policy: Policy, *, gain=20.0, bias=0.0, delay=0, budget=5):
     """Roll out a policy without giving it the evaluator's true gap."""
     if delay < 0 or budget < 0 or gain <= 0:
-        raise ValueError("delay and budget must be nonnegative and gain must be positive")
+        raise ValueError(
+            "delay and budget must be nonnegative and gain must be positive"
+        )
     gaps = [60.0]
     commands = []
     trace = []
@@ -88,14 +90,18 @@ def main():
     for label, policy, options in cases:
         trial = run(policy, **options)
         outcome = "pass" if trial.success else "miss"
-        print(f"{label:29} {outcome:4}  {trial.commands} moves  "
-              f"signed gap {trial.final_gap:6.2f} cm  ({trial.end})")
+        print(
+            f"{label:29} {outcome:4}  {trial.commands} moves  "
+            f"signed gap {trial.final_gap:6.2f} cm  ({trial.end})"
+        )
         if args.trace:
             for step, record in enumerate(trial.trace):
                 obs = record.observation
                 action = "stop" if record.action is None else f"{record.action:.3f}"
-                print(f"  step {step}  read {obs.gap:6.2f} cm from step {obs.captured_at}  "
-                      f"true gap {record.true_gap:6.2f} cm  command {action}")
+                print(
+                    f"  step {step}  read {obs.gap:6.2f} cm from step {obs.captured_at}  "
+                    f"true gap {record.true_gap:6.2f} cm  command {action}"
+                )
 
 
 if __name__ == "__main__":

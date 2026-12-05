@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "project": "Embodied AI",
+  "repository": "https://github.com/RoboGoGoGo/Embodied-AI",
+  "pages": [
+    {
+      "slug": "book/01-a-robot-is-a-loop",
+      "title": "1. A Robot Is a Loop",
+      "description": "Build a feedback loop and distinguish reacting from learning.",
+      "group": "book",
+      "source": "chapters/01-a-robot-is-a-loop.md"
+    },
+    {
+      "slug": "book/02-sensing-what-you-cannot-see",
+      "title": "2. Sensing What You Cannot See",
+      "description": "Work through sensor bias, delay, missing data and state estimation.",
+      "group": "book",
+      "source": "chapters/02-sensing-what-you-cannot-see.md"
+    },
+    {
+      "slug": "book/03-bodies-commands-and-contact",
+      "title": "3. Bodies, Commands, and Contact",
+      "description": "Connect task goals to coordinate frames, controller commands and contact.",
+      "group": "book",
+      "source": "chapters/03-bodies-commands-and-contact.md"
+    },
+    {
+      "slug": "book/04-learning-from-demonstrations",
+      "title": "4. Learning from Demonstrations",
+      "description": "Learn from demonstrations, recovery labels and generated experience.",
+      "group": "book",
+      "source": "chapters/04-learning-from-demonstrations.md"
+    },
+    {
+      "slug": "book/05-learning-from-interaction",
+      "title": "5. Learning from Interaction",
+      "description": "Explore reward design, failed attempts and learning through interaction.",
+      "group": "book",
+      "source": "chapters/05-learning-from-interaction.md"
+    },
+    {
+      "slug": "book/06-predicting-the-consequences-of-action",
+      "title": "6. Predicting the Consequences of Action",
+      "description": "Fit a dynamics model, replan, and test predictions through execution.",
+      "group": "book",
+      "source": "chapters/06-predicting-the-consequences-of-action.md"
+    },
+    {
+      "slug": "book/07-language-vision-and-robot-actions",
+      "title": "7. Language, Vision, and Robot Actions",
+      "description": "Separate instruction grounding, changing rules and physical execution.",
+      "group": "book",
+      "source": "chapters/07-language-vision-and-robot-actions.md"
+    },
+    {
+      "slug": "book/08-measuring-robot-learning",
+      "title": "8. Measuring Robot Learning",
+      "description": "Audit success rates, paired trials, failures and evaluation costs.",
+      "group": "book",
+      "source": "chapters/08-measuring-robot-learning.md"
+    },
+    {
+      "slug": "book/09-what-survives-a-change-of-robot",
+      "title": "9. What Survives a Change of Robot?",
+      "description": "Measure adaptation, retention and target-specific interface work.",
+      "group": "book",
+      "source": "chapters/09-what-survives-a-change-of-robot.md"
+    },
+    {
+      "slug": "book/10-can-a-robot-learn-to-improve",
+      "title": "10. Can a Robot Learn to Improve?",
+      "description": "Test a retained learning rule on later conditions and a counterexample.",
+      "group": "book",
+      "source": "chapters/10-can-a-robot-learn-to-improve.md"
+    },
+    {
+      "slug": "book/references",
+      "title": "Research reading list",
+      "description": "Primary papers and public code, with experimental scope and reading pointers.",
+      "group": "book",
+      "source": "REFERENCES.md"
+    },
+    {
+      "slug": "book/outline",
+      "title": "Book outline",
+      "description": "Reader goals, chapter sequence and the experiments connecting the book.",
+      "group": "book",
+      "source": "OUTLINE.md"
+    }
+  ]
+}

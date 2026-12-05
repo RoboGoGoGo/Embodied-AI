@@ -21,3 +21,16 @@ Research checked through **5 December 2026**. This reading list covers the recen
 
 - **26 Oct · Yu et al.** [*RoboDoctor: Training-Free Recursive Self-Improvement for Robot Policies*](https://arxiv.org/abs/2610.35604v1). Read §§3 and 5–6 for the frozen-weight setup, simulation cases, and the authors’ distinction between illustrating a mechanism and establishing its causal effect. A matched comparison of persistent and reset experience remains an open test in the paper. [Improvement](chapters/10-can-a-robot-learn-to-improve.md)
 - **19 Aug · Domae et al.** [*The Embodiment Gap in Robot Foundation Models*](https://arxiv.org/abs/2608.18433v1). Read §3 and the appendix’s report card as a way to describe what transfers and what still requires target-specific work. This is a qualitative framework, not a controlled comparison of adaptation costs. [Transfer](chapters/09-what-survives-a-change-of-robot.md)
+
+## Additional sources for the worked chapters
+
+- **24 Nov 2026 · Liu et al.** [*ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds*](https://arxiv.org/html/2611.32649v1). Sections 3.4, 4.4 and 6 distinguish changed rules, interpretation questions and simulated execution. [Public code](https://github.com/ICLWorld/ICLWorld). [Chapter 7](chapters/07-language-vision-and-robot-actions.md).
+- **ICML 2026 · Chen et al.** [*RoboTwin 2.0*](https://proceedings.mlr.press/v306/chen26j.html). Program generation, simulation verification and downstream learning are different measurements. [Public code](https://github.com/RoboTwin-Platform/RoboTwin). [Chapter 4](chapters/04-learning-from-demonstrations.md).
+- **21 Apr 2026 · Jiang et al.** [*RoboWM-Bench*](https://arxiv.org/html/2604.19092v1). Sections 3 and 4 connect generated behavior to embodied execution and examine the intervening pipeline. [Chapter 6](chapters/06-predicting-the-consequences-of-action.md).
+- **2023 · Mandlekar et al.** [*MimicGen*](https://mimicgen.github.io/). Demonstration expansion through object-relative motion adaptation. [Public code](https://github.com/NVlabs/mimicgen). [Chapter 4](chapters/04-learning-from-demonstrations.md).
+
+The current pass searched recent robot-learning, world-model and improvement work,
+then checked these primary sources alongside the already cited December studies.
+It adds selective teaching examples, not a claim to have read every related paper.
+The lab results are original toy experiments and do not reproduce the papers’
+benchmarks or hardware evaluations.

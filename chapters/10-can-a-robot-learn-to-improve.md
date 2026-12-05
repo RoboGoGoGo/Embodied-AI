@@ -34,6 +34,63 @@ Suppose the system changes its selector after the nudge task and uses it during 
 
 There are two useful comparisons here. First, ask whether the whole revisable procedure is worth its cost, including the work required to discover the new rule. Second, ask whether the saved rule helps later runs when the rest of the learner is held fixed. The first comparison tests a workflow. The second tests what the workflow produced. Keep the previous policy and selector available if the candidate fails the independent test or drops an earlier skill. A rejected change is part of the evidence about how well the improvement loop works, not a result to discard.
 
+## Run a bounded improvement experiment
+
+We can test the saved-rule comparison without a robot or a large model. Return to the rover's motion model from Chapter 6. It estimates a coefficient from commanded motion and measured displacement. A **data-selection rule** chooses the size of calibration commands. A **task model** is the coefficient fitted from the resulting measurements. Retaining the first is different from retaining the second.
+
+The [improvement lab](../labs/improvement.py) offers two rules. One uses a command of 0.1 for each probe; the other uses 1.0. Each candidate gets three probes. Their displacement readings contain the same bounded additive noise. Because the model divides displacement by command magnitude, a small command can amplify that measurement error when estimating gain. A larger command can help on this particular constant-gain model, provided that move is permitted and still follows the model.
+
+```sh
+python3 -B labs/improvement.py
+```
+
+### Discover on one set of conditions
+
+Development uses gains of 14 and 26 cm per full command, eight measurement-noise seeds, both candidate rules and three calibration moves per candidate. That costs `2 × 8 × 2 × 3 = 96` calibration moves. The comparison also uses 96 development evaluation moves. Choose the rule with the higher development task-completion rate, breaking ties in the declared candidate order. Then freeze that rule.
+
+This is a small empirical choice from a menu written by the author. The system does not invent arbitrary Python code or redesign the learner. The development outcome decides which of two collection rules to retain. That is enough to test a narrow claim about reusing an experience-selection choice.
+
+```mermaid
+flowchart LR
+    D[Development conditions] --> C[Compare two probe rules]
+    C --> R[Freeze selected rule]
+    P[Fresh parent model] --> L[Fit on three later probes]
+    R --> L
+    L --> E[Independent later evaluation]
+    F[Fixed probe rule] --> B[Separate fresh parent and three probes]
+    B --> E
+```
+
+### Reset what is not supposed to transfer
+
+Later evaluation uses gains of 12, 16, 24 and 28. None occurs in development. For each gain and each of twelve fresh noise seeds, create a new candidate from the same parent estimate of 20. Fit it from three new probes, then test one-command moves from gaps of 6, 8 and 10 cm. Success means ending within 0.5 cm. Evaluation gets exact physical displacement; the fitter receives noisy measurements. Evaluation moves do not update the candidate.
+
+The retained object is only the rule selecting probe size. No target coefficient, demonstration or later evaluation outcome is carried from one candidate to the next. The paired fixed-rule and selected-rule candidates receive the same measurement-noise seed and the same evaluation starts. Each condition uses 144 later calibration moves and 144 evaluation moves.
+
+With the lab's declared seeds, the output is:
+
+| Later condition | Successful evaluation moves | Later calibration moves |
+| --- | ---: | ---: |
+| Frozen parent, no adaptation | 0/144 | 0 |
+| Fixed small-probe rule | 25/144 | 144 |
+| Rule selected during development | 122/144 | 144 |
+
+There are 48 fitted candidates per adapting method, each evaluated at three starting gaps. The 144 outcomes are not 144 independent retrainings. The counts are reproducible results of this authored arithmetic model, not measured robot performance or a replication of a cited paper.
+
+### Count discovery as well as use
+
+The saved large-probe rule helps later fits under a matched later interaction budget. The workflow that found it also spent 96 extra development calibration moves and 96 extra evaluation moves. Across this later batch, its calibration total is 240 moves rather than the fixed rule's 144. Do not label it cheaper overall merely because its later candidates use their probes better.
+
+This experiment answers a conditional question: does a previously selected collection rule help when reused on untouched gains within this model family? It does not establish a better general improvement system. The model family, the two candidate rules and the success tolerance were supplied by the author. Comparing several rule menus after seeing the later results would turn those results into development evidence.
+
+### Make the retained rule fail
+
+The final test changes a hidden assumption. A new actuator has gain 30 for small commands but its travel saturates at 12 cm in one command. With noise disabled, a small probe still estimates gain 30. A full probe observes only 12 cm and fits gain 12. That latter model then asks for too much motion when closing a 6–10 cm gap. The small-probe rule passes all three trials; the selected large-probe rule passes none.
+
+The commands remain legal. What changed is the relationship between command and displacement. A rule that reduced measurement error during development now collects systematically misleading data for the low-command behavior used at evaluation. The counterexample is part of the lab's result. More later data drawn with the same full probe would not remove this model mismatch.
+
+A stronger next experiment would let the learner test whether one coefficient is adequate, while charging both methods for those additional probes. Freeze that revised procedure before testing another actuator family. Keep the saturating actuator as development after using it to design the revision, and find a genuinely new condition for the next test. This is how a failed improvement claim can suggest the next experiment without quietly becoming evidence for it.
+
 ## Two meanings of recursive improvement
 
 LoopEngine is a concrete example of **recursive policy improvement**. The updated robot policy becomes the collector for the next round, but the prescribed post-training procedure is applied again. In one PiPER multitask comparison under changed object placements, Long-WAM went from 43.8% to 57.5% mean success across four tasks, while the Nest Dolls task stayed at 0%. Both the higher average and the unsolved task matter. It is not evidence of a revised learning rule that helps later learners acquire different skills. [Jia et al., *LoopEngine*, §§3.3, 4.4 and Appendix D, Table 11](https://arxiv.org/abs/2612.06147v1)

@@ -10,14 +10,28 @@ The book is for curious programmers and robotics newcomers. The chapters use ari
 
 The [recent research references](REFERENCES.md) point to the papers and the specific experiments discussed in the book. The latest literature pass covers work available through 5 December 2026.
 
-## Run the rover lab
+## Run the experiments
 
-The [Python lab](labs/rover.py) reproduces the first two chapters’ examples of feedback, sensor bias, and sensor delay. From the repository root, run it with Python 3.8 or newer. There are no third-party dependencies.
+The labs use Python 3.8 or newer and the standard library. They run on a laptop;
+no robot, GPU, simulator or account is required. Run commands from this repository:
+
+| Chapters | Experiment | Command |
+| --- | --- | --- |
+| 1–2 | Feedback, biased measurements and delayed observations | `python3 -B labs/rover.py --trace` |
+| 4 | Nominal demonstrations versus recovery labels | `python3 -B labs/imitation.py --budget 2 3` |
+| 5 | Learn under a proxy reward and a placement reward | `python3 -B labs/interaction.py` |
+| 6 | Replan with a fixed or updated motion model | `python3 -B labs/planning.py` |
+| 8 | Audit pooled rates, paired outcomes and missing evidence | `python3 -B labs/evaluation.py` |
+| 9 | Target adaptation and source retention | `python3 -B labs/transfer.py` |
+| 10 | Discover a collection rule, reuse it, and expose a counterexample | `python3 -B labs/improvement.py` |
 
 ```sh
-python3 -B labs/rover.py --trace
 python3 -B -m unittest discover -s labs -v
 ```
+
+These are small mathematical worlds and authored evaluation records. They make
+assumptions visible; their scores are not physical-robot results. Chapters 3 and
+7 include worked contact and language-grounding experiments on paper.
 
 ## Start reading
 
@@ -40,4 +54,4 @@ python3 -B -m unittest discover -s labs -v
 9. [What Survives a Change of Robot?](chapters/09-what-survives-a-change-of-robot.md)
 10. [Can a Robot Learn to Improve?](chapters/10-can-a-robot-learn-to-improve.md)
 
-All ten chapters are in draft. The later experiments are proposals for what to test, not claims that the book’s examples have demonstrated transfer or self-improvement.
+All ten chapters are in draft. The runnable labs establish their stated toy results. The proposed robot experiments remain proposals; the examples do not establish general transfer or open-ended self-improvement.

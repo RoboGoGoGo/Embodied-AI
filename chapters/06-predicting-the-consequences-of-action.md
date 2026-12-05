@@ -22,6 +22,34 @@ Imagine a model that overpredicts travel by 1 cm on every full command. How far 
 
 The positions differ by 5 cm in this simple example. Log the predicted next observation and what actually arrived after each executed command, not just the planned endpoint. Then score whether the robot reached the goal. Prediction error tells us how surprising an outcome was. It does not, by itself, tell us whether the planner chose a useful goal or whether the robot got there.
 
+## Run the changed-floor experiment
+
+The [planning lab](../labs/planning.py) fits the coefficient from two command–distance pairs, executes the first action on the changed floor, and compares three ways to choose the second action:
+
+```sh
+python3 -B labs/planning.py
+```
+
+| Method | Second command | Final gap on the changed floor |
+| --- | ---: | ---: |
+| Execute the original plan | 2/7 | 36/7 cm, about 5.14 cm |
+| Replan from feedback, keep the old model | 4/7 | 16/7 cm, about 2.29 cm |
+| Replan and fit the new coefficient | 4/5 | 0 cm |
+
+All three use two movement commands. The last method gets its new coefficient from the first move and its observed displacement; it isn't handed the floor's coefficient as a model input. This arithmetic world has exact measurements and constant gain. Under those assumptions one nonzero move determines the coefficient. A real rover would need to account for sensor noise, slip, command dead zones and changes during the move.
+
+Repeat the calculation with a biased displacement reading. If a full command actually travels 10 cm but the measurement says 12 cm, the update fits 12. It then commands `8/12` and leaves about 1.33 cm. Updating from experience helped in this case, but the update did not make the sensor correct. Evaluate the final gap with a separate measurement.
+
+## Ask what the model changes in a decision
+
+Two models can make similarly small average errors while choosing very different actions. Suppose one predicts a harmless empty space where the other predicts a collision. Their disagreement near contact matters more than a larger pixel error in a distant background. Test prediction where a choice could change, then execute the chosen action under an independent outcome check.
+
+RoboWM-Bench makes this connection explicit by converting generated manipulation behavior into robot actions and evaluating execution. Its experiments distinguish plausible-looking predictions from behavior that can be realized by the tested robot and reconstruction pipeline. Action extraction and reconstructed physics are part of that measurement, so a failure is not automatically attributable to the video model alone. The useful lesson is to test the prediction-to-action chain rather than treating visual quality as task success. [Jiang et al., *RoboWM-Bench*, §§3.2–3.5 and 4](https://arxiv.org/html/2604.19092v1)
+
+For the sorter, use three checks. First, predict the next observation after a recorded action. Second, ask the model to compare actions that might lead to different outcomes. Third, execute the selected action and measure what happened. A model could pass the first check on familiar trajectories yet miss an important alternative. It could rank alternatives correctly while a faulty controller prevents execution. Log enough to distinguish those cases.
+
+Planning also consumes time. If a sensor frame is already 40 ms old and planning takes another 60 ms, the first action starts from information at least 100 ms old, before transport and execution overhead. More candidate trajectories can improve a search while making its starting state less current. Report prediction accuracy, decision latency and closed-loop outcome together.
+
 ## Plan for disagreement between models
 
 The rover is 6 cm from the marker. Its recent motion is compatible with two models. One says a full command moves it 10 cm. The other predicts 14. A half command could move the rover anywhere between 5 and 7 cm under these models. If passing the marker is forbidden, taking the average prediction and commanding a half move would hide the unsafe outcome. A command of `6/14 = 3/7` stops at the marker in the faster model and leaves about 1.7 cm to go in the slower one. It meets a 2 cm tolerance in both without passing the marker, **if** the two models bound what actually happens. An interval from two approximate models is not a guarantee about an unknown floor.

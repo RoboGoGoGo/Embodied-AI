@@ -24,6 +24,46 @@ Give one learner three labels at offset zero. Give another three labels too, one
 
 The first learner passes only at zero. The second passes at all three offsets. Those are results about coverage of an enumerated toy problem. A real test would need fresh perturbations and rollouts, a comparison at matched labeling effort, and an independent check that the object was placed successfully. A plausible next step is to make the corrections vary in size, then test a size the learner never saw.
 
+## Who has to demonstrate?
+
+A person is one possible teacher. A program can also attempt a task and record the observations and actions it actually produced. For a block on a table, the program might find a grasp, approach, close the gripper, lift, move above the tray, and release. If the simulator executes those commands, its recording can become demonstration data for another policy.
+
+Keep three quantities separate: programs proposed, attempts completed, and successful episodes accepted for training. A program that compiles can still miss the object. A grasp can succeed while the final placement fails. A system that retries until one placement works has used all the failed attempts too, even if its final training set contains only successes.
+
+MimicGen starts from a small set of source demonstrations and adapts object-relative motion segments to new task instances. That is demonstration expansion. It still relies on source demonstrations and task structure. RoboTwin 2.0 uses generated expert programs, simulation feedback and structured variation for dual-arm data generation. Its published study includes downstream learning and real-world tests; those tests are separate from whether the generator can execute an expert program. Neither approach makes arbitrary tasks solvable by changing a scene description. [MimicGen project and paper](https://mimicgen.github.io/), [Chen et al., *RoboTwin 2.0*, ICML 2026](https://proceedings.mlr.press/v306/chen26j.html)
+
+### Make the teacher's information visible
+
+Imagine a teacher that reads the block's exact simulator pose. The learner sees only a camera image. This is a useful training arrangement, provided you declare the difference. The teacher's position estimate is not an observation the learner will receive at deployment. A learner could imitate the teacher well in a bright empty scene and still fail when another object hides the block.
+
+Write down the information at each boundary:
+
+| Boundary | Toy sorting example | What to check |
+| --- | --- | --- |
+| Teacher input | Exact object and gripper poses | Is this information available only during generation? |
+| Learner input | Named camera frames and robot state | Are timestamps and camera orientation consistent? |
+| Executed action | Controller displacement and gripper command | Did the recorder save what was applied after clipping? |
+| Outcome | Object settled inside the tray after release | Is this measured independently of the teacher's final step? |
+| Split | Training layouts and unseen evaluation conditions | Does the evaluation change more than the random seed? |
+
+The same pose-based teacher might be excellent at collecting nominal placements and poor at recovery. Randomizing the starting block position won't show the learner how to act after a grasp slips halfway through the task. To collect those corrections, introduce a declared disturbance during execution, observe whether the teacher can recover, and retain the resulting states and actions. Record the disturbance and any privileged assistance beside the episode.
+
+### A small data-generation experiment
+
+Prepare two datasets with the same number of accepted episodes. In one, vary only the initial layout. In the other, reserve part of the collection budget for recoverable mid-trajectory disturbances. Count every attempted rollout, not just accepted demonstrations. Train the same learner under the same update budget, then evaluate both on untouched nominal and disturbed scenes.
+
+If the recovery dataset takes three times as many attempts to collect, its benefit has a cost. If it improves disturbed trials but weakens nominal placements, report both. If the teacher prevents every disturbance before the learner would observe it, the extra data may contain no corrective behavior at all. Inspect a few actual observation–action traces before increasing the batch size.
+
+## Run the demonstration lab
+
+The [imitation lab](../labs/imitation.py) implements the nearest-example sorter from this chapter without a simulator or a machine-learning library:
+
+```sh
+python3 -B labs/imitation.py --budget 2 3
+```
+
+Both datasets contain three labels. At a two-action limit, the recovery policy succeeds at all three taught offsets, while the nominal policy succeeds only at zero. A start at −2 requires two left moves and a grasp. It therefore fails with two actions and succeeds with three. The same learned mapping can look stronger when the evaluator quietly gives it more time. Keep the action budget beside the data comparison.
+
 ## When two demonstrations are both right
 
 Add an obstacle between the block and the tray. One person always carries the block around the left side. Another always goes right. From the same starting view, their first moves have equal forward speed and opposite sideways speeds. A model trained to minimize squared error on these two equally likely commands can do well by averaging them. The average sends the gripper straight ahead, on a path no one demonstrated.

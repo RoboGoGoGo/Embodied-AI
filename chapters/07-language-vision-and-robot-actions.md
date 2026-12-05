@@ -24,6 +24,20 @@ Place a red block and a blue block on the same table. Ask for the red block, res
 
 ManipScope applies this test in simulation. The authors report that ten evaluated checkpoints followed every applicable target reassignment in just 39 of 1,000 starting-state evaluations pooled across those checkpoints. They also use gripper records and source-task tests to distinguish a wrong selection from an incidental touch or a missing manipulation skill. Two other evaluated checkpoints did follow color in a specific scene. The result is evidence about those checkpoints and tasks, not a claim that every language-conditioned policy ignores text. [Li et al., *ManipScope*, §5.3, Table 4](https://arxiv.org/abs/2611.27305v1)
 
+## Change the rule, not only the wording
+
+“Put red in the left tray” and “Put the red block on the left” can name the same rule. Passing both tells us something about wording. Now give the robot a different rule: red belongs on the right. The scene, permitted actions and object appearances can stay fixed. A robot that repeats its familiar sorting habit will fail even if it recognizes every word and every object.
+
+Use two rules and two layouts. In layout A, the red block starts near the left tray. In layout B, it starts near the right tray. Cross both layouts with both rules. A shortcut based on the nearest tray cannot satisfy every cell. Agree beforehand on how to identify the selected object and destination; do not infer a correct interpretation just because the robot touched the requested color on its way elsewhere.
+
+ICLWorld tests agents with different task rules supplied through text or demonstration videos. Its diagnostic ablation asks a rule question before the corresponding execution. The evaluated agents can answer that question correctly yet fail to carry out the task. Its robot-use trials are simulated, and its published limitations restrict the scope of the benchmark. The result motivates separate interpretation and execution checks; it does not establish that verbal answers reveal every relevant internal representation. [Liu et al., *ICLWorld*, §§3.4, 4.4 and 6](https://arxiv.org/html/2611.32649v1), [public code](https://github.com/ICLWorld/ICLWorld)
+
+For our sorter, save the supplied rule, any stated interpretation, the actions and the final object locations. Compare a fixed rule, a rule that changes between episodes, and a missing-rule control. Give each method the same opportunity to observe the rule. Changing model weights, storing a corrected rule in context, and manually rewriting the skill program are three different interventions. A successful run alone won't tell you which one happened.
+
+### Do not let the instruction disappear during the task
+
+Suppose the robot correctly says that red belongs on the right, then a recovery routine places every dropped block in the left tray. The initial grounding can be right while a later component loses the goal. Pass the desired object and destination through the recovery interface, and check them again at completion. This is one reason to retain an explicit task description alongside the motion program, even when a learned policy produces the actions.
+
 ## What a pretrained model brings with it
 
 OpenVLA combines pretrained visual and language components with robot trajectory training. Its authors describe fine-tuning it for new robot setups and release checkpoints and training code. That makes it a useful example of starting from a shared policy rather than collecting enough demonstrations to train a large model from scratch. But a fine-tuned result depends on the new data and training budget. It belongs in a different column from a result obtained with the original checkpoint and no target-task updates. [Kim et al., *OpenVLA*](https://arxiv.org/abs/2406.09246)

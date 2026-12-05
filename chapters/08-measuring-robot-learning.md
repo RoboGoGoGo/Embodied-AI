@@ -28,6 +28,35 @@ Rewrite “The robot learned to generalize with 80 percent success” using only
 
 One accurate summary is “This controller passed 16 of 20 trials, including 6 of 10 under held-out conditions.” The table alone doesn’t say it learned at all. To test that, compare the learned controller with its frozen pre-learning version on the same evaluation scenarios. Repeat training with independent seeds when training can vary, and keep the evaluation data separate from selection. If you claim a particular memory or adaptation mechanism made the difference, compare with that mechanism removed while keeping the resource budget comparable. Count the interactions, demonstrations, human interventions, and compute that each method used. Save traces of failures as well as successes, so a missed marker can be diagnosed rather than left as a number in a table.
 
+## Run the audit before trusting the headline
+
+The [evaluation lab](../labs/evaluation.py) reconstructs the table from authored example records:
+
+```sh
+python3 -B labs/evaluation.py
+```
+
+Its output gives 16/20 overall and 6/10 under changed conditions. These records illustrate arithmetic and bookkeeping; they are not observations from a trained robot. The script also preserves the difference between repeated evaluation of one policy and independently training several policies.
+
+Now compare a parent and an updated policy on four matched scenes:
+
+| Scene | Parent | Updated |
+| --- | --- | --- |
+| A | Pass | Pass |
+| B | Pass | Miss |
+| C | Miss | Pass |
+| D | Miss | Pass |
+
+The update gains one success overall. The paired record tells us more: two scenes improve, one regresses, and one is unchanged. That regression may matter if scene B requires a skill the robot must retain. Save the scene identity so someone can inspect that particular loss. Four selected scenes still cannot establish how frequently the regression occurs elsewhere.
+
+### A reset failure belongs somewhere
+
+Schedule ten attempts. One reset fails before the robot acts, and six of the remaining nine complete the task. The result is 6/10 under a protocol that scores every scheduled attempt. It is 6/9 task successes plus 1/10 reset failures under a protocol that separates execution eligibility from infrastructure availability. Both can be informative if declared in advance. Quietly deleting the failed reset makes the experiment harder to interpret and impossible to pair faithfully with another method.
+
+This lab chooses the first convention: a reset error remains an unsuccessful scheduled attempt, with its reason reported separately. It rejects duplicate trial identities and refuses a paired comparison if one side is missing a scheduled attempt. That does not force every benchmark to choose the same denominator. It makes this experiment's denominator explicit.
+
+Missing evidence also needs its own value. If a camera loses sight of the block, you may know the task finished while being unable to tell whether it was dropped. Do not turn “drop unobserved” into “no drop.” The lab stores that uncertainty separately from both true and false event labels.
+
 ## Keep training runs and test trials separate
 
 Imagine you train the same sorter three times. On the same ten held-out scenes, the resulting policies pass nine, six, and three trials. The pooled count of 18 successes out of 30 trials hides a fact you’ll care about if you train the model again. One training run produced a much weaker policy than the others. These are ten tests of each of three training runs, not 30 independent retrainings. If you repeat scenes across policies, keep the pairing when computing differences. Don’t treat views or frames from a single rollout as independent task outcomes.
