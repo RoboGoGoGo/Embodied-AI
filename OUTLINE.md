@@ -4,7 +4,7 @@
 
 **Throughline.** Build a robot that can use feedback, then give it ways to learn, and finally test whether its experience helps when something changes. A wheeled rover makes sensing and dynamics easy to isolate. A tabletop sorter adds contact, demonstrations, and instructions. Neither task is meant as a benchmark for general intelligence. Both let us ask controlled questions about mechanisms we could reuse elsewhere.
 
-**Chapter pattern.** Start with a failure the reader can picture. Introduce one useful abstraction. Work through a small example, then change one condition and ask what the result establishes. The opening drafts use paper exercises and experiment designs. Runnable labs are a later layer of the book.
+**Chapter pattern.** Start with a failure the reader can picture. Introduce one useful abstraction. Work through a small example, then change one condition and ask what the result establishes. Readings connect those examples to published work. The first two chapters share a runnable Python lab. The remaining chapters use paper exercises and experiment designs that can become later labs.
 
 ## Part I. Sensing and acting
 

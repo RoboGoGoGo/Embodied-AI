@@ -6,7 +6,16 @@ A robot moves toward a marker. It works on one floor and comes up short on anoth
 
 This book starts with small experiments like that one. It builds toward a larger question. How can robots reuse what they learn when the task, environment, sensors, or body change? Along the way, we’ll use simple controllers as baselines, build learning systems on top of them, and test what actually carries over.
 
-The book is for curious programmers and robotics newcomers. These drafts use arithmetic, paper exercises, and short experiment designs. No robot, GPU, or software setup is needed. The [book outline](OUTLINE.md) maps out what each chapter will teach and how the practical labs could grow from these examples.
+The book is for curious programmers and robotics newcomers. The chapters use arithmetic, paper exercises, and short experiment designs, with readings that connect the examples to research. No robot or GPU is required. The [book outline](OUTLINE.md) maps out what each chapter is meant to teach.
+
+## Run the rover lab
+
+The [Python lab](labs/rover.py) reproduces the first two chapters’ examples of feedback, sensor bias, and sensor delay. From the repository root, run it with Python 3.8 or newer. There are no third-party dependencies.
+
+```sh
+python3 -B labs/rover.py --trace
+python3 -B -m unittest discover -s labs -v
+```
 
 ## Start reading
 
@@ -29,4 +38,4 @@ The book is for curious programmers and robotics newcomers. These drafts use ari
 9. [What Survives a Change of Robot?](chapters/09-what-survives-a-change-of-robot.md)
 10. [Can a Robot Learn to Improve?](chapters/10-can-a-robot-learn-to-improve.md)
 
-All ten chapters have opening drafts. The later experiments are proposals for what to test, not claims that these robots have already demonstrated transfer or self-improvement.
+All ten chapters are in draft. The later experiments are proposals for what to test, not claims that the book’s examples have demonstrated transfer or self-improvement.
