@@ -21,3 +21,15 @@ At this point there are two different repairs. **Replanning** starts from the ne
 Imagine a model that overpredicts travel by 1 cm on every full command. How far apart are its predicted and actual positions after five such commands without replanning? What would you log on real rollouts to distinguish a bad one-step model from a bad plan that used an accurate model?
 
 The positions differ by 5 cm in this simple example. Log the predicted next observation and what actually arrived after each executed command, not just the planned endpoint. Then score whether the robot reached the goal. Prediction error tells us how surprising an outcome was. It does not, by itself, tell us whether the planner chose a useful goal or whether the robot got there.
+
+## Plan for disagreement between models
+
+The rover is 6 cm from the marker. Its recent motion is compatible with two models. One says a full command moves it 10 cm. The other predicts 14. A half command could move the rover anywhere between 5 and 7 cm under these models. If passing the marker is forbidden, taking the average prediction and commanding a half move would hide the unsafe outcome. A command of `6/14 = 3/7` stops at the marker in the faster model and leaves about 1.7 cm to go in the slower one. It meets a 2 cm tolerance in both without passing the marker, **if** the two models bound what actually happens. An interval from two approximate models is not a guarantee about an unknown floor.
+
+Probabilistic ensembles with trajectory sampling (PETS) use an ensemble of learned dynamics models and sample possible futures through them. That is one way to carry uncertainty farther than a single step. The toy comparison above uses endpoints and a worst-case rule to make the idea visible. It is not the PETS planner. What both illustrations show is why the same average prediction can lead to different decisions once you consider the range of outcomes. [Chua et al., *Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models*](https://arxiv.org/abs/1805.12114)
+
+A planner doesn’t always need to predict each raw sensor value. TD-MPC2 plans in a learned internal representation and uses predicted rewards alongside estimates of longer-term value. An internal state can be useful without rendering the next camera frame. But if it discards whether the gripper actually holds the object, it may plan on a distinction the model can no longer make. Judge the representation by the decisions it supports under the conditions you care about. [Hansen et al., *TD-MPC2*](https://arxiv.org/abs/2310.16828)
+
+### Compare the shortcuts
+
+Run the same changed-floor trials with an open-loop plan, a planner that replans with a fixed model, and one that can update the model. Use the feedback rule from Chapter 1 as a non-planning baseline. Keep the movement budget fixed and report model updates and their extra measurements. If replanning helps as much as updating on these trials, you have evidence for using feedback during execution, not for the more expensive learning step.
