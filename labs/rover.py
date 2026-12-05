@@ -1,8 +1,8 @@
 """One-dimensional rover from Chapters 1 and 2. Distances are in centimeters."""
 
 import argparse
-from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Callable, Optional, Tuple
 
 
 @dataclass(frozen=True)
@@ -12,14 +12,14 @@ class Observation:
 
 
 # Return a forward command in (0, 1], or None to stop. History is commands sent.
-Policy = Callable[[Observation, tuple[float, ...]], float | None]
+Policy = Callable[[Observation, Tuple[float, ...]], Optional[float]]
 
 
 @dataclass(frozen=True)
 class Decision:
     true_gap: float
     observation: Observation
-    action: float | None
+    action: Optional[float]
 
 
 @dataclass(frozen=True)
@@ -27,7 +27,7 @@ class Trial:
     final_gap: float
     commands: int
     end: str
-    trace: tuple[Decision, ...]
+    trace: Tuple[Decision, ...]
 
     @property
     def success(self):

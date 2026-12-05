@@ -10,6 +10,13 @@ The book is for curious programmers and robotics newcomers. The chapters use ari
 
 The [recent research references](REFERENCES.md) point to the papers and the specific experiments discussed in the book. The latest literature pass covers work available through 5 December 2026.
 
+## Run code in the browser
+
+The lab website includes four live JavaScript coding tasks alongside the chapters.
+Open **Book → Live coding labs** to edit a policy, run it, inspect its trace and
+test changed conditions. The [coding-task guide](CODING_TASKS.md) describes the
+interfaces, checks and native RoboScenario program handoff.
+
 ## Run the experiments
 
 The labs use Python 3.8 or newer and the standard library. They run on a laptop;

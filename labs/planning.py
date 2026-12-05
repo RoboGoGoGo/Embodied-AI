@@ -1,11 +1,12 @@
 """Chapter 6 lab. Separate replanning from updating a rover motion model."""
 
 from dataclasses import dataclass
+from typing import Tuple
 
 
 @dataclass(frozen=True)
 class Trial:
-    commands: tuple[float, float]
+    commands: Tuple[float, float]
     remaining: float
     gain_estimate: float
 

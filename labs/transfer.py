@@ -1,6 +1,7 @@
 """Chapters 8–10 lab. Evaluate a new rover and retest the original after adaptation."""
 
 from dataclasses import dataclass
+from typing import Tuple
 
 from planning import command_for, fit_gain
 
@@ -13,8 +14,8 @@ TARGET_PROBE_START = 60.0
 class Result:
     method: str
     probes: int
-    source: tuple[bool, ...]
-    target: tuple[bool, ...]
+    source: Tuple[bool, ...]
+    target: Tuple[bool, ...]
 
 
 def evaluate(true_gain, estimated_gain):

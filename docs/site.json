@@ -86,6 +86,13 @@
       "description": "Reader goals, chapter sequence and the experiments connecting the book.",
       "group": "book",
       "source": "OUTLINE.md"
+    },
+    {
+      "slug": "book/coding-tasks",
+      "title": "Live coding tasks",
+      "description": "Four browser coding exercises with explicit interfaces, checks, evidence and limits.",
+      "group": "book",
+      "source": "CODING_TASKS.md"
     }
   ]
 }

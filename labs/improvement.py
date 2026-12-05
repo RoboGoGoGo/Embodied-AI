@@ -9,6 +9,7 @@ constant-gain model used during development.
 import random
 from dataclasses import dataclass
 from statistics import mean
+from typing import Tuple
 
 from planning import command_for, fit_gain
 
@@ -27,14 +28,14 @@ class Trial:
     true_gain: float
     estimate: float
     probes: int
-    successes: tuple[bool, ...]
+    successes: Tuple[bool, ...]
 
 
 @dataclass(frozen=True)
 class Discovery:
     rule: str
     probes: int
-    scores: tuple[tuple[str, float], ...]
+    scores: Tuple[Tuple[str, float], ...]
 
 
 def travel(gain, command, cap=None):

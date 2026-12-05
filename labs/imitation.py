@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from typing import Tuple
 
 NOMINAL = ((0, "grasp"),) * 3
 RECOVERY = ((-1, "left"), (0, "grasp"), (1, "right"))
@@ -14,7 +15,7 @@ SCENES = {"Taught range": (-1, 0, 1), "Larger shifts": (-2, 2)}
 class Trial:
     success: bool
     final_offset: int
-    actions: tuple[str, ...]
+    actions: Tuple[str, ...]
 
 
 def fit(examples):

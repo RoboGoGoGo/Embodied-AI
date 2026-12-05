@@ -5,6 +5,7 @@ import random
 from collections import defaultdict
 from dataclasses import dataclass
 from statistics import mean
+from typing import Tuple
 
 HORIZON = 6
 DEFAULT_SEEDS = 12
@@ -22,7 +23,7 @@ TRANSITIONS = {
 class Trial:
     placed: bool
     reward: int
-    actions: tuple[str, ...]
+    actions: Tuple[str, ...]
 
 
 @dataclass(frozen=True)

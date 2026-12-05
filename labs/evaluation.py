@@ -6,6 +6,7 @@ as unsuccessful scheduled attempts in this explicitly chosen protocol.
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from typing import Optional
 
 
 @dataclass(frozen=True)
@@ -15,7 +16,7 @@ class Attempt:
     condition: str
     scene: int
     outcome: str
-    dropped: bool | None = False
+    dropped: Optional[bool] = False
 
     @property
     def key(self):
