@@ -33,3 +33,11 @@ A planner doesn’t always need to predict each raw sensor value. TD-MPC2 plans 
 ### Compare the shortcuts
 
 Run the same changed-floor trials with an open-loop plan, a planner that replans with a fixed model, and one that can update the model. Use the feedback rule from Chapter 1 as a non-planning baseline. Keep the movement budget fixed and report model updates and their extra measurements. If replanning helps as much as updating on these trials, you have evidence for using feedback during execution, not for the more expensive learning step.
+
+## Use the model for practice before deployment
+
+A world model can help at training time even if the deployed policy never plans with it. DiWALI learns an internal action representation by asking what change could explain two consecutive frames. Human video can contribute those changes without recording robot commands. A separate decoder, trained on robot play, translates the internal action and current state into commands the robot can execute. This lets the team refine a policy by running it inside the learned model before retesting it on hardware. [Chandra et al., *DiWALI*, §§IV, V-E](https://arxiv.org/abs/2611.24836v1)
+
+The physical experiment is a useful lesson in what “learning from human video” does and doesn’t mean. The humans used the same workspace and objects, the decoder needed robot play, and the physical skills used five robot demonstrations as well as 50 human demonstrations per skill. Across three skills, reported real-robot success rose from 53% to 70% after refinement in the model. No new robot interaction was used **for that refinement step**. The result doesn’t show that the full system was learned without robot data, or that unrelated internet video would produce the same gains. [Chandra et al., *DiWALI*, §V-E, Appendix A.3](https://arxiv.org/abs/2611.24836v1)
+
+Apply the same accounting to the rover. Suppose you learn its motion model from 30 physical commands and use it to try 300 hypothetical approaches to the marker. Keep the cost of those 30 commands in the ledger. Then test the best policy under real observations on a fresh run. A higher score in the model is a reason to run that test, not a reason to skip it.
