@@ -34,4 +34,12 @@ If the sorter pushes a block away instead of grasping it, find the first point a
 
 There is a useful controlled comparison here. Keep the high-level policy and scene fixed. Replay the same target first with the frame conversion you used during training, then with the camera deliberately rotated and the conversion corrected. If the behavior only returns after correcting the conversion, you have evidence about the interface. You don’t yet have evidence that the policy has learned to adapt to a camera it has never seen.
 
+## On hardware, touch can change the action
+
+Two containers look the same, but one is full. The images can tell the arm where to grasp. They may not tell it how the object shifts when lifted. A policy that can sense the contact and adjust force has a different action interface from one that can only close the gripper to a preset position.
+
+VTLA-RL couples images of tactile deformation with a policy that issues motion and grip-force targets. The team initializes the policy on mixed real and simulated demonstrations, then uses simulated reinforcement learning before testing on hardware without further real-world fine-tuning. In the highest tested mass tier, the full policy succeeded in 70% of 20 trials pooled across the tested tasks, compared with 35% for its supervised initialization. That is a comparison of the full post-training method against its starting policy. The small test doesn’t tell us that every gain came from touch or that the same policy works with a different gripper. [Wu et al., *VTLA-RL*, §§3.3, 4.4, Table 7](https://arxiv.org/abs/2611.28752v1)
+
+For the sorter, separate two questions. Can the policy **observe** contact changes, and can it **act** on them? Use the same task to compare a policy with and without touch while preserving the available actions. Then compare force-adjusting and position-only actions under the same observations. If you change both interfaces at once, a gain tells you the combined system helped. It won’t say which connection was missing.
+
 For the tabletop sorter in the next chapter, we’ll command skills such as moving, grasping, and releasing. As you watch those skills succeed or fail, keep asking which layer failed. A sound goal can still be handed to the wrong coordinate frame, an unreachable grasp, or a motion controller that has reached its limit.
