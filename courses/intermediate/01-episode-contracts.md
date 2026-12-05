@@ -22,6 +22,17 @@ Consider two cameras at 30 Hz and a controller at 20 Hz. One nearest-frame match
 
 Design a ten-row episode with timestamps, observations, actions and outcomes. Add one dropped camera frame and one timeout. State whether each row remains usable and why. Submit the contract and an alignment table.
 
+## Browser experiment
+
+[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=transfer). No install or account is required. Run the starter before changing it; **write the observation/action contract, then export a trial and identify the command, swept frames and final-state checks.**
+
+1. Predict the first failure or final state before pressing Run.
+2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
+3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
+4. Export your code and trial JSON. A schema and timing note that distinguishes waypoints from physics timesteps.
+
+This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+
 ## Check your understanding
 
 Can a valid manifest establish that a checkpoint can control a new gripper?
@@ -30,4 +41,4 @@ Can a valid manifest establish that a checkpoint can control a new gripper?
 
 ## What to submit
 
-Submit your prediction, the observed or calculated result, and an explanation of one limitation. Keep the conditions and any excluded attempts with your result. A paper-reading submission must also cite the relevant primary-source location.
+A schema and timing note that distinguishes waypoints from physics timesteps. Include conditions, prediction, result and one limitation; retain excluded attempts.

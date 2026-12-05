@@ -24,6 +24,17 @@ Use the workcell lab. Write the required final relation for each object before c
 
 An editable **workcell** browser lab is available with this lesson on the website. Run the starter, change one behavior, and inspect a trace before using the reference solution.
 
+## Browser experiment
+
+[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=sorting). No install or account is required. Run the starter before changing it; **translate “red on red, blue on blue” into two final-state predicates. Complete both without undoing the first.**
+
+1. Predict the first failure or final state before pressing Run.
+2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
+3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
+4. Export your code and trial JSON. Both object positions and a note about instruction grounding.
+
+This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+
 ## Check your understanding
 
 What observation would distinguish a finished placement from an executed place command?
@@ -32,7 +43,7 @@ What observation would distinguish a finished placement from an executed place c
 
 ## What to submit
 
-Submit your prediction, the observed or calculated result, and an explanation of one limitation. Keep the conditions and any excluded attempts with your result. A paper-reading submission must also cite the relevant primary-source location.
+Both object positions and a note about instruction grounding. Include conditions, prediction, result and one limitation; retain excluded attempts.
 
 ## Optional deeper reading
 

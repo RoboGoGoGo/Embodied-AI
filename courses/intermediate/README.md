@@ -12,6 +12,12 @@ Complete Basics or explain feedback, episodes, reward and evaluation. Read and e
 
 Read a lesson, write a prediction, complete its task and check your explanation. Work at your own pace. The core exercises use a browser, paper or Python 3.8+ and its standard library. No robot or GPU is required. Advanced lessons teach research design; they do not pretend that CPU toy labs reproduce large models.
 
+## Practice path
+
+Use transfer → varied starts → clearance → two-object sorting in the [robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=transfer). Each lesson names a different comparison and submission. First make the contract explicit, then freeze controls, then export every evaluated attempt. The browser is sufficient for the bounded exercises; use the Python labs when studying actual tabular or model-fitting updates.
+
+Do not count a hand-written repair as trained imitation or reward learning. Identify the artifact that changed and the experience used to change it. Separate development starts from evaluation starts before selecting a candidate.
+
 ## Lessons
 
 1. [Specify an Episode Before Training](01-episode-contracts.md) — Define compatible observations, actions, timing and outcomes.

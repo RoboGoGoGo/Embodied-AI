@@ -20,7 +20,18 @@ At a 20 Hz controller, executing ten predicted commands before replanning means 
 
 ## Your task
 
-Write an interface review for a sequence policy. Specify a fixed-frequency observation stream, chunk length, execution horizon and intervention rule. Compare one-action replanning with chunk execution under the same latency model. Use Diffusion Policy as the primary reading.
+Write an interface review for a sequence policy. Specify a fixed-frequency observation stream, chunk length, execution horizon and intervention rule. Compare one-action replanning with chunk execution under the same latency model. Use [Relate2Act (1 December 2026, v1)](https://arxiv.org/abs/2612.02433v1) as the primary reading; distinguish its relationship tracking from its diffusion decoder.
+
+## Browser experiment
+
+[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=sorting). No install or account is required. Run the starter before changing it; **compare an eight-waypoint transfer with stage-conditioned decisions. Specify when replanning can occur.**
+
+1. Predict the first failure or final state before pressing Run.
+2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
+3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
+4. Export your code and trial JSON. A controller-rate and action-horizon analysis; waypoint playback is not a diffusion policy.
+
+This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
 
 ## Check your understanding
 
@@ -30,4 +41,4 @@ Why is a valid action tensor insufficient for deployment?
 
 ## What to submit
 
-Submit your prediction, the observed or calculated result, and an explanation of one limitation. Keep the conditions and any excluded attempts with your result. A paper-reading submission must also cite the relevant primary-source location.
+A controller-rate and action-horizon analysis; waypoint playback is not a diffusion policy. Include conditions, prediction, result and one limitation; retain excluded attempts.

@@ -12,6 +12,12 @@ Complete Intermediate. Comfort with probability, vectors, model fitting and read
 
 Read a lesson, write a prediction, complete its task and check your explanation. Work at your own pace. The core exercises use a browser, paper or Python 3.8+ and its standard library. No robot or GPU is required. Advanced lessons teach research design; they do not pretend that CPU toy labs reproduce large models.
 
+## Practice path
+
+Begin with [sensor calibration](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=precision), then study multi-stage execution, model boundaries and retention. Browser experiments supply controlled counterexamples and exportable traces; they do not train a VLA, world model or meta-learner. The research tasks require you to state what additional runtime, dataset and controls would be needed.
+
+For every comparison, report the information given to the policy, the intervention, matched resources, exact candidate and a held-out question. Keep a negative result if it falsifies the proposed mechanism. A novel-looking scene alone does not establish a new embodiment.
+
 ## Lessons
 
 1. [Partial Observability and Sensor Changes](01-partial-observability.md) — Design a belief-state experiment with sensor ablations.

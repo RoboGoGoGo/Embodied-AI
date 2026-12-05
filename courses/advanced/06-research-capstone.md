@@ -30,6 +30,17 @@ python3 -B labs/evaluation.py
 
 The lab is a small teaching environment or authored record set, not a physical-robot result.
 
+## Browser experiment
+
+[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=sorting). No install or account is required. Run the starter before changing it; **preregister one failure mechanism, a matched control and all three scene starts. Export both successes and failures.**
+
+1. Predict the first failure or final state before pressing Run.
+2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
+3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
+4. Export your code and trial JSON. A bounded capstone bundle with exact code, data and unsupported research claims.
+
+This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+
 ## Check your understanding
 
 What makes a capstone complete without access to a robot?
@@ -38,4 +49,4 @@ What makes a capstone complete without access to a robot?
 
 ## What to submit
 
-Submit your prediction, the observed or calculated result, and an explanation of one limitation. Keep the conditions and any excluded attempts with your result. A paper-reading submission must also cite the relevant primary-source location.
+A bounded capstone bundle with exact code, data and unsupported research claims. Include conditions, prediction, result and one limitation; retain excluded attempts.

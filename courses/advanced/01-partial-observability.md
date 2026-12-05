@@ -32,6 +32,17 @@ The lab is a small teaching environment or authored record set, not a physical-r
 
 An editable **feedback** browser lab is available with this lesson on the website. Run the starter, change one behavior, and inspect a trace before using the reference solution.
 
+## Browser experiment
+
+[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=precision). No install or account is required. Run the starter before changing it; **compare uncorrected and calibrated observations. Explain how a known offset differs from an inferred belief state.**
+
+1. Predict the first failure or final state before pressing Run.
+2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
+3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
+4. Export your code and trial JSON. A sensor-ablation protocol that names the information supplied to each policy.
+
+This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+
 ## Check your understanding
 
 Can sensor dropout robustness establish robustness to relocated cameras?
@@ -40,4 +51,4 @@ Can sensor dropout robustness establish robustness to relocated cameras?
 
 ## What to submit
 
-Submit your prediction, the observed or calculated result, and an explanation of one limitation. Keep the conditions and any excluded attempts with your result. A paper-reading submission must also cite the relevant primary-source location.
+A sensor-ablation protocol that names the information supplied to each policy. Include conditions, prediction, result and one limitation; retain excluded attempts.

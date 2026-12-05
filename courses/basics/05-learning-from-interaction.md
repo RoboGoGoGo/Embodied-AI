@@ -30,6 +30,17 @@ python3 -B labs/interaction.py
 
 The lab is a small teaching environment or authored record set, not a physical-robot result.
 
+## Browser experiment
+
+[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=transfer). No install or account is required. Run the starter before changing it; **stop after reaching the pad, then add lowering and release. Count final placement independently of commanded movement.**
+
+1. Predict the first failure or final state before pressing Run.
+2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
+3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
+4. Export your code and trial JSON. A proxy-achieving failure and an actual supported placement.
+
+This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+
 ## Check your understanding
 
 Can a higher training return be reported as a higher deployment success rate?
@@ -38,7 +49,7 @@ Can a higher training return be reported as a higher deployment success rate?
 
 ## What to submit
 
-Submit your prediction, the observed or calculated result, and an explanation of one limitation. Keep the conditions and any excluded attempts with your result. A paper-reading submission must also cite the relevant primary-source location.
+A proxy-achieving failure and an actual supported placement. Include conditions, prediction, result and one limitation; retain excluded attempts.
 
 ## Optional deeper reading
 

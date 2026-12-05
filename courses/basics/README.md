@@ -12,6 +12,14 @@ No robotics or machine-learning background. Basic arithmetic; coding is optional
 
 Read a lesson, write a prediction, complete its task and check your explanation. Work at your own pace. The core exercises use a browser, paper or Python 3.8+ and its standard library. No robot or GPU is required. Advanced lessons teach research design; they do not pretend that CPU toy labs reproduce large models.
 
+## Your first 15 minutes
+
+Start with [Reach a marker](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach). Run the starter, notice the gap, then replace the fixed x/y values with the observed block position. Step through the command and compare your prediction with the scene. No Python setup is needed.
+
+Read the first three lessons in order. Learn one coordinate, one grasp and one outcome check before tackling a whole transfer. Use the hint after an attempt; load the reference only after writing down what failed. Code is JavaScript in the browser, with an API card beside the editor. The existing Python labs remain optional extensions.
+
+**Vocabulary:** an observation is measured information; an action is a command; a policy chooses commands; an episode is one reset-to-outcome attempt; success is a declared world-state condition. A run that reaches a target without learning is still useful control practice.
+
 ## Lessons
 
 1. [A Robot Is a Loop](01-a-robot-is-a-loop.md) — Identify observations, actions, goals and feedback.

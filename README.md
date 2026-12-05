@@ -22,13 +22,13 @@ Prerequisites: Complete Intermediate. Comfort with probability, vectors, model f
 
 ## [Embodied AI Paper Reading](courses/paper-reading/README.md)
 
-8 lessons · Reading seminar. Extract claims, methods, assumptions and evidence from primary papers; design an honest bounded reproduction proposal.
+8 lessons · Reading seminar. Read eight November–December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.
 
 Prerequisites: Complete Basics; Intermediate is useful. Read methods, tables and simple mathematical notation.
 
 ## Use the courses
 
-On the lab website, open **Resources → Learning Center** at `/resource/learning-center/`. Every course has its own lesson order, prerequisites, exercises and completion task. Browser coding labs are optional companions. Python exercises use Python 3.8+ and the standard library:
+On the lab website, open **Resources → Learning Center** at `/resource/learning-center/`. Every course has its own lesson order, prerequisites, exercises and completion task. Each lesson now includes a specific browser experiment. Start with the [robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach): eight progressively harder missions, a visible arm, step/replay, collision/drop diagnostics and seeded checks. The four original feedback, recovery, planning and skill-programming labs remain available. Python exercises use Python 3.8+ and the standard library:
 
 ```sh
 python3 -B -m unittest discover -s labs -v
@@ -39,3 +39,11 @@ The original [extended book drafts](OUTLINE.md), [research reading list](REFEREN
 ## Source and publication
 
 `docs/site.json` selects the course lessons and catalog for the lab website. The importer publishes committed, pushed source revisions and checks their content hashes. Course reorganization does not change the labs’ behavior or grant a new reuse license.
+
+## Robot workbench
+
+The environment and mission catalog live in `labs/robot_workbench.mjs`. They are pure JavaScript and run both in Node and in the website’s isolated browser runtime. The website imports the exact committed bytes; normal builds verify their hash. See [the environment contract](docs/robot-workbench.md).
+
+```sh
+node --test labs/test_robot_workbench.mjs
+```

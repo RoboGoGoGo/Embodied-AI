@@ -62,20 +62,25 @@
       "id": "embodied-ai-paper-reading",
       "title": "Embodied AI Paper Reading",
       "level": "Reading seminar",
-      "description": "Extract claims, methods, assumptions and evidence from primary papers; design an honest bounded reproduction proposal.",
+      "description": "Read eight November–December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
       "prerequisites": "Complete Basics; Intermediate is useful. Read methods, tables and simple mathematical notation.",
       "overview": "book/embodied-ai-paper-reading",
       "lessons": [
-        "book/embodied-ai-paper-reading/01-dagger",
-        "book/embodied-ai-paper-reading/02-diffusion-policy",
-        "book/embodied-ai-paper-reading/03-octo",
-        "book/embodied-ai-paper-reading/04-openvla",
-        "book/embodied-ai-paper-reading/05-pi05",
-        "book/embodied-ai-paper-reading/06-dreamer",
-        "book/embodied-ai-paper-reading/07-robotwin",
-        "book/embodied-ai-paper-reading/08-iclworld"
+        "book/embodied-ai-paper-reading/01-seeing-touch",
+        "book/embodied-ai-paper-reading/02-oopsie-recover",
+        "book/embodied-ai-paper-reading/03-diwali",
+        "book/embodied-ai-paper-reading/04-relate2act",
+        "book/embodied-ai-paper-reading/05-manipscope",
+        "book/embodied-ai-paper-reading/06-iclworld",
+        "book/embodied-ai-paper-reading/07-robograde",
+        "book/embodied-ai-paper-reading/08-loopengine"
       ],
-      "status": "First teaching edition"
+      "status": "First teaching edition",
+      "readingWindow": {
+        "from": "2026-11-01",
+        "through": "2026-12-05",
+        "checkedAt": "2026-12-05"
+      }
     }
   ],
   "pages": [
@@ -87,7 +92,11 @@
       "source": "courses/basics/01-a-robot-is-a-loop.md",
       "course": "embodied-ai-basics",
       "lesson": 1,
-      "lab": "feedback"
+      "lab": "feedback",
+      "practice": {
+        "mission": "reach",
+        "focus": "Change one coordinate at a time. Predict which axis moves the hand toward the marker."
+      }
     },
     {
       "slug": "book/embodied-ai-basics/02-sensing-what-you-cannot-see",
@@ -97,7 +106,11 @@
       "source": "courses/basics/02-sensing-what-you-cannot-see.md",
       "course": "embodied-ai-basics",
       "lesson": 2,
-      "lab": "feedback"
+      "lab": "feedback",
+      "practice": {
+        "mission": "precision",
+        "focus": "Run the uncorrected program, then subtract the provided sensor offset. Explain why this is calibration rather than learning."
+      }
     },
     {
       "slug": "book/embodied-ai-basics/03-bodies-commands-and-contact",
@@ -107,7 +120,11 @@
       "source": "courses/basics/03-bodies-commands-and-contact.md",
       "course": "embodied-ai-basics",
       "lesson": 3,
-      "lab": "workcell"
+      "lab": "workcell",
+      "practice": {
+        "mission": "grasp",
+        "focus": "Compare closing above the block with closing at its centre. Lift only after a measured grasp."
+      }
     },
     {
       "slug": "book/embodied-ai-basics/04-learning-from-demonstrations",
@@ -117,7 +134,11 @@
       "source": "courses/basics/04-learning-from-demonstrations.md",
       "course": "embodied-ai-basics",
       "lesson": 4,
-      "lab": "recovery"
+      "lab": "recovery",
+      "practice": {
+        "mission": "variation",
+        "focus": "Compare a fixed pickup coordinate with one read from the observation. Explain which new examples would cover the failed starts."
+      }
     },
     {
       "slug": "book/embodied-ai-basics/05-learning-from-interaction",
@@ -126,7 +147,11 @@
       "group": "book",
       "source": "courses/basics/05-learning-from-interaction.md",
       "course": "embodied-ai-basics",
-      "lesson": 5
+      "lesson": 5,
+      "practice": {
+        "mission": "transfer",
+        "focus": "Stop after reaching the pad, then add lowering and release. Count final placement independently of commanded movement."
+      }
     },
     {
       "slug": "book/embodied-ai-basics/06-predicting-the-consequences-of-action",
@@ -136,7 +161,11 @@
       "source": "courses/basics/06-predicting-the-consequences-of-action.md",
       "course": "embodied-ai-basics",
       "lesson": 6,
-      "lab": "planning"
+      "lab": "planning",
+      "practice": {
+        "mission": "clearance",
+        "focus": "Predict the block bottom at a carry height of 0.14 m. Test it, then choose a clearance margin."
+      }
     },
     {
       "slug": "book/embodied-ai-basics/07-language-vision-and-robot-actions",
@@ -146,7 +175,11 @@
       "source": "courses/basics/07-language-vision-and-robot-actions.md",
       "course": "embodied-ai-basics",
       "lesson": 7,
-      "lab": "workcell"
+      "lab": "workcell",
+      "practice": {
+        "mission": "sorting",
+        "focus": "Translate “red on red, blue on blue” into two final-state predicates. Complete both without undoing the first."
+      }
     },
     {
       "slug": "book/embodied-ai-basics/08-measuring-robot-learning",
@@ -155,7 +188,11 @@
       "group": "book",
       "source": "courses/basics/08-measuring-robot-learning.md",
       "course": "embodied-ai-basics",
-      "lesson": 8
+      "lesson": 8,
+      "practice": {
+        "mission": "variation",
+        "focus": "Freeze the code and run checks on seeds 1, 17 and 43. Report passes divided by all attempts."
+      }
     },
     {
       "slug": "book/embodied-ai-basics/09-what-survives-a-change-of-robot",
@@ -164,7 +201,11 @@
       "group": "book",
       "source": "courses/basics/09-what-survives-a-change-of-robot.md",
       "course": "embodied-ai-basics",
-      "lesson": 9
+      "lesson": 9,
+      "practice": {
+        "mission": "shelf",
+        "focus": "Change the support height in the placement calculation. State which interface and geometry assumptions remain fixed."
+      }
     },
     {
       "slug": "book/embodied-ai-basics/10-can-a-robot-learn-to-improve",
@@ -173,7 +214,11 @@
       "group": "book",
       "source": "courses/basics/10-can-a-robot-learn-to-improve.md",
       "course": "embodied-ai-basics",
-      "lesson": 10
+      "lesson": 10,
+      "practice": {
+        "mission": "variation",
+        "focus": "Record a starter, a revision and a frozen three-seed evaluation. Identify what your edit retained."
+      }
     },
     {
       "slug": "book/embodied-ai-basics",
@@ -190,7 +235,11 @@
       "group": "book",
       "source": "courses/intermediate/01-episode-contracts.md",
       "course": "embodied-ai-intermediate",
-      "lesson": 1
+      "lesson": 1,
+      "practice": {
+        "mission": "transfer",
+        "focus": "Write the observation/action contract, then export a trial and identify the command, swept frames and final-state checks."
+      }
     },
     {
       "slug": "book/embodied-ai-intermediate/02-imitation-baselines",
@@ -200,7 +249,11 @@
       "source": "courses/intermediate/02-imitation-baselines.md",
       "course": "embodied-ai-intermediate",
       "lesson": 2,
-      "lab": "recovery"
+      "lab": "recovery",
+      "practice": {
+        "mission": "variation",
+        "focus": "Compare hardcoded and observation-conditioned pickup under identical seeds and move budgets."
+      }
     },
     {
       "slug": "book/embodied-ai-intermediate/03-reward-and-exploration",
@@ -209,7 +262,11 @@
       "group": "book",
       "source": "courses/intermediate/03-reward-and-exploration.md",
       "course": "embodied-ai-intermediate",
-      "lesson": 3
+      "lesson": 3,
+      "practice": {
+        "mission": "transfer",
+        "focus": "Define a reach-based reward proxy and compare it with supported-placement success on an incomplete program."
+      }
     },
     {
       "slug": "book/embodied-ai-intermediate/04-system-identification",
@@ -219,7 +276,11 @@
       "source": "courses/intermediate/04-system-identification.md",
       "course": "embodied-ai-intermediate",
       "lesson": 4,
-      "lab": "planning"
+      "lab": "planning",
+      "practice": {
+        "mission": "clearance",
+        "focus": "Sweep carry heights 0.13, 0.145 and 0.18 m. Predict clearance using the block half-size before running."
+      }
     },
     {
       "slug": "book/embodied-ai-intermediate/05-programmatic-experience",
@@ -229,7 +290,11 @@
       "source": "courses/intermediate/05-programmatic-experience.md",
       "course": "embodied-ai-intermediate",
       "lesson": 5,
-      "lab": "workcell"
+      "lab": "workcell",
+      "practice": {
+        "mission": "sorting",
+        "focus": "Write preconditions and postconditions for grasp, carry and release; generate episodes over three seeds."
+      }
     },
     {
       "slug": "book/embodied-ai-intermediate/06-reproducible-comparisons",
@@ -238,7 +303,11 @@
       "group": "book",
       "source": "courses/intermediate/06-reproducible-comparisons.md",
       "course": "embodied-ai-intermediate",
-      "lesson": 6
+      "lesson": 6,
+      "practice": {
+        "mission": "variation",
+        "focus": "Freeze two programs before the checks. Report success, distance and move count without tuning on test seeds."
+      }
     },
     {
       "slug": "book/embodied-ai-intermediate",
@@ -256,7 +325,11 @@
       "source": "courses/advanced/01-partial-observability.md",
       "course": "embodied-ai-advanced",
       "lesson": 1,
-      "lab": "feedback"
+      "lab": "feedback",
+      "practice": {
+        "mission": "precision",
+        "focus": "Compare uncorrected and calibrated observations. Explain how a known offset differs from an inferred belief state."
+      }
     },
     {
       "slug": "book/embodied-ai-advanced/02-sequence-policies",
@@ -265,7 +338,11 @@
       "group": "book",
       "source": "courses/advanced/02-sequence-policies.md",
       "course": "embodied-ai-advanced",
-      "lesson": 2
+      "lesson": 2,
+      "practice": {
+        "mission": "sorting",
+        "focus": "Compare an eight-waypoint transfer with stage-conditioned decisions. Specify when replanning can occur."
+      }
     },
     {
       "slug": "book/embodied-ai-advanced/03-world-model-shift",
@@ -275,7 +352,11 @@
       "source": "courses/advanced/03-world-model-shift.md",
       "course": "embodied-ai-advanced",
       "lesson": 3,
-      "lab": "planning"
+      "lab": "planning",
+      "practice": {
+        "mission": "clearance",
+        "focus": "Tune a clearance model on one condition, freeze it and test a changed obstacle-height hypothesis outside this fixed-world exercise."
+      }
     },
     {
       "slug": "book/embodied-ai-advanced/04-transfer-and-retention",
@@ -284,7 +365,11 @@
       "group": "book",
       "source": "courses/advanced/04-transfer-and-retention.md",
       "course": "embodied-ai-advanced",
-      "lesson": 4
+      "lesson": 4,
+      "practice": {
+        "mission": "shelf",
+        "focus": "Compare table and shelf placement formulas, then recheck the source task. Separate interface adaptation from weight learning."
+      }
     },
     {
       "slug": "book/embodied-ai-advanced/05-learning-to-improve",
@@ -293,7 +378,11 @@
       "group": "book",
       "source": "courses/advanced/05-learning-to-improve.md",
       "course": "embodied-ai-advanced",
-      "lesson": 5
+      "lesson": 5,
+      "practice": {
+        "mission": "variation",
+        "focus": "Retain a correction rule, test later starts and compare with a fixed hand-written control at equal attempt cost."
+      }
     },
     {
       "slug": "book/embodied-ai-advanced/06-research-capstone",
@@ -302,7 +391,11 @@
       "group": "book",
       "source": "courses/advanced/06-research-capstone.md",
       "course": "embodied-ai-advanced",
-      "lesson": 6
+      "lesson": 6,
+      "practice": {
+        "mission": "sorting",
+        "focus": "Preregister one failure mechanism, a matched control and all three scene starts. Export both successes and failures."
+      }
     },
     {
       "slug": "book/embodied-ai-advanced",
@@ -313,81 +406,9 @@
       "course": "embodied-ai-advanced"
     },
     {
-      "slug": "book/embodied-ai-paper-reading/01-dagger",
-      "title": "1. Read a Sequential Learning Argument",
-      "description": "DAgger: how learner actions change the state distribution.",
-      "group": "book",
-      "source": "courses/paper-reading/01-dagger.md",
-      "course": "embodied-ai-paper-reading",
-      "lesson": 1
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/02-diffusion-policy",
-      "title": "2. Read an Action-Distribution Method",
-      "description": "Diffusion Policy: action distributions and execution horizons.",
-      "group": "book",
-      "source": "courses/paper-reading/02-diffusion-policy.md",
-      "course": "embodied-ai-paper-reading",
-      "lesson": 2
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/03-octo",
-      "title": "3. Read a Generalist Policy Study",
-      "description": "Octo: pretraining, interfaces and target adaptation.",
-      "group": "book",
-      "source": "courses/paper-reading/03-octo.md",
-      "course": "embodied-ai-paper-reading",
-      "lesson": 3
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/04-openvla",
-      "title": "4. Read a Vision-Language-Action Model",
-      "description": "OpenVLA: model interfaces, data and adaptation evidence.",
-      "group": "book",
-      "source": "courses/paper-reading/04-openvla.md",
-      "course": "embodied-ai-paper-reading",
-      "lesson": 4
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/05-pi05",
-      "title": "5. Read an Open-World Generalization Claim",
-      "description": "pi0.5: define the generalization axis before reading the score.",
-      "group": "book",
-      "source": "courses/paper-reading/05-pi05.md",
-      "course": "embodied-ai-paper-reading",
-      "lesson": 5
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/06-dreamer",
-      "title": "6. Read a World-Model Learning System",
-      "description": "Dreamer: distinguish imagined optimization from environment evidence.",
-      "group": "book",
-      "source": "courses/paper-reading/06-dreamer.md",
-      "course": "embodied-ai-paper-reading",
-      "lesson": 6
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/07-robotwin",
-      "title": "7. Read a Synthetic Data and Benchmark Paper",
-      "description": "RoboTwin 2.0: teacher supervision, randomization and evaluation.",
-      "group": "book",
-      "source": "courses/paper-reading/07-robotwin.md",
-      "course": "embodied-ai-paper-reading",
-      "lesson": 7
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/08-iclworld",
-      "title": "8. Read a Recent Agent Benchmark",
-      "description": "ICLWorld: recognizing a rule versus executing it.",
-      "group": "book",
-      "source": "courses/paper-reading/08-iclworld.md",
-      "course": "embodied-ai-paper-reading",
-      "lesson": 8
-    },
-    {
       "slug": "book/embodied-ai-paper-reading",
       "title": "Embodied AI Paper Reading",
-      "description": "Extract claims, methods, assumptions and evidence from primary papers; design an honest bounded reproduction proposal.",
+      "description": "Read eight November–December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
       "group": "book",
       "source": "courses/paper-reading/README.md",
       "course": "embodied-ai-paper-reading"
@@ -405,6 +426,197 @@
       "description": "Editable browser exercises, checks and native scenario handoff.",
       "group": "book",
       "source": "CODING_TASKS.md"
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/01-seeing-touch",
+      "title": "1. Read a Sensor-Transfer Claim",
+      "description": "Distinguish tactile representation, policy training and sensor adaptation.",
+      "group": "book",
+      "source": "courses/paper-reading/01-seeing-touch.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 1,
+      "paper": {
+        "title": "SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation",
+        "url": "https://arxiv.org/abs/2612.06044v1",
+        "published": "2026-12-03",
+        "version": "v1",
+        "status": "arXiv preprint",
+        "verified": "2026-12-05"
+      },
+      "aliases": [
+        "03-octo"
+      ],
+      "practice": {
+        "mission": "precision",
+        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/02-oopsie-recover",
+      "title": "2. Read a Recovery Mechanism",
+      "description": "Track corrective supervision and test where a correction transfers.",
+      "group": "book",
+      "source": "courses/paper-reading/02-oopsie-recover.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 2,
+      "paper": {
+        "title": "OopsieRecover: Learning Transferable VLA Corrections from Semantic Interventions",
+        "url": "https://arxiv.org/abs/2611.08462v1",
+        "published": "2026-11-05",
+        "version": "v1",
+        "status": "arXiv preprint",
+        "verified": "2026-12-05"
+      },
+      "aliases": [
+        "01-dagger"
+      ],
+      "practice": {
+        "mission": "grasp",
+        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/03-diwali",
+      "title": "3. Read a Video-to-Action Learning System",
+      "description": "Audit action supervision and distinguish imagined improvement from fresh execution.",
+      "group": "book",
+      "source": "courses/paper-reading/03-diwali.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 3,
+      "paper": {
+        "title": "DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play",
+        "url": "https://arxiv.org/abs/2611.24836v1",
+        "published": "2026-11-18",
+        "version": "v1",
+        "status": "arXiv preprint",
+        "verified": "2026-12-05"
+      },
+      "aliases": [
+        "06-dreamer"
+      ],
+      "practice": {
+        "mission": "variation",
+        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/04-relate2act",
+      "title": "4. Read a Long-Horizon Policy",
+      "description": "Separate object grounding, progress tracking and physical control.",
+      "group": "book",
+      "source": "courses/paper-reading/04-relate2act.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 4,
+      "paper": {
+        "title": "Relate2Act: A Relationship-Conditioned Policy for Long-Horizon Manipulation",
+        "url": "https://arxiv.org/abs/2612.02433v1",
+        "published": "2026-12-01",
+        "version": "v1",
+        "status": "arXiv preprint",
+        "verified": "2026-12-05"
+      },
+      "aliases": [
+        "02-diffusion-policy"
+      ],
+      "practice": {
+        "mission": "sorting",
+        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/05-manipscope",
+      "title": "5. Read an Instruction-Following Diagnostic",
+      "description": "Distinguish completing a familiar routine from following the requested goal.",
+      "group": "book",
+      "source": "courses/paper-reading/05-manipscope.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 5,
+      "paper": {
+        "title": "ManipScope: A Diagnostic Benchmark for Instruction Following and Generalization in Robotic Manipulation",
+        "url": "https://arxiv.org/abs/2611.27305v1",
+        "published": "2026-11-20",
+        "version": "v1",
+        "status": "arXiv preprint",
+        "verified": "2026-12-05"
+      },
+      "aliases": [
+        "04-openvla"
+      ],
+      "practice": {
+        "mission": "sorting",
+        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/06-iclworld",
+      "title": "6. Read an In-Context Learning Benchmark",
+      "description": "Separate rule recognition, contextual adaptation and successful action.",
+      "group": "book",
+      "source": "courses/paper-reading/06-iclworld.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 6,
+      "paper": {
+        "title": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
+        "url": "https://arxiv.org/abs/2611.32649v1",
+        "published": "2026-11-24",
+        "version": "v1",
+        "status": "arXiv preprint",
+        "verified": "2026-12-05"
+      },
+      "aliases": [
+        "05-pi05",
+        "08-iclworld"
+      ],
+      "practice": {
+        "mission": "variation",
+        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/07-robograde",
+      "title": "7. Read an Execution-Quality Evaluation",
+      "description": "Audit judging evidence beyond final success.",
+      "group": "book",
+      "source": "courses/paper-reading/07-robograde.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 7,
+      "paper": {
+        "title": "RoboGrade: Measuring Robotic Execution Quality Beyond Binary Success",
+        "url": "https://arxiv.org/abs/2611.40931v1",
+        "published": "2026-11-30",
+        "version": "v1",
+        "status": "arXiv preprint",
+        "verified": "2026-12-05"
+      },
+      "aliases": [
+        "07-robotwin"
+      ],
+      "practice": {
+        "mission": "clearance",
+        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/08-loopengine",
+      "title": "8. Read a Policy-Improvement Loop",
+      "description": "Separate a better policy from a learned improvement procedure.",
+      "group": "book",
+      "source": "courses/paper-reading/08-loopengine.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 8,
+      "paper": {
+        "title": "LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts",
+        "url": "https://arxiv.org/abs/2612.06147v1",
+        "published": "2026-12-03",
+        "version": "v1",
+        "status": "arXiv preprint",
+        "verified": "2026-12-05"
+      },
+      "aliases": [],
+      "practice": {
+        "mission": "variation",
+        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
+      }
     }
   ]
 }
