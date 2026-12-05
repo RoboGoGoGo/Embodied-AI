@@ -23,3 +23,15 @@ In a bigger setting, you can let the learner visit new situations and ask an exp
 Give one learner three labels at offset zero. Give another three labels too, one at zero and one at each nonzero offset. Test each at offsets −1, 0, and +1 with the same two-action budget. Which results follow immediately from the toy setup? What would you need to test before claiming that recovery training helps on a real tabletop?
 
 The first learner passes only at zero. The second passes at all three offsets. Those are results about coverage of an enumerated toy problem. A real test would need fresh perturbations and rollouts, a comparison at matched labeling effort, and an independent check that the object was placed successfully. A plausible next step is to make the corrections vary in size, then test a size the learner never saw.
+
+## When two demonstrations are both right
+
+Add an obstacle between the block and the tray. One person always carries the block around the left side. Another always goes right. From the same starting view, their first moves have equal forward speed and opposite sideways speeds. A model trained to minimize squared error on these two equally likely commands can do well by averaging them. The average sends the gripper straight ahead, on a path no one demonstrated.
+
+This is a different failure from missing a recovery example. Here the demonstrations contain two valid choices. If the difference comes from a fact the learner can’t see, such as a preference in the instruction, give it that information. If either route is truly fine, a policy can instead represent several plausible ways to act and commit to one. Choosing a new route independently at every step can cause hesitation. Predicting a short sequence gives the policy a way to express a consistent choice across several actions.
+
+Action Chunking with Transformers (ACT) learns a generative model over action sequences from teleoperated demonstrations. Diffusion Policy uses a diffusion model to produce action sequences conditioned on observations, then executes with a receding horizon. Both illustrate how a model can represent a trajectory rather than only a point estimate for the next action. Neither representation guarantees recovery if the demonstrations don’t cover the relevant situations. [Zhao et al., *Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware*](https://arxiv.org/abs/2304.13705), [Chi et al., *Diffusion Policy*](https://arxiv.org/abs/2303.04137)
+
+### Test the data before blaming the model
+
+Set aside two separate evaluations. In the first, a shifted block requires a correction the clean demonstrations lack. In the second, a blocker admits two valid routes. Compare nominal and recovery demonstrations at the same labeling effort. Then compare a point-action baseline with a sequence policy trained on the same data. Log recovery and route completion separately. If the sequence policy solves the obstacle but still grasps at the wrong offset, the architecture helped with one problem and the missing experience still matters for the other.
