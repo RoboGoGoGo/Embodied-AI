@@ -27,6 +27,28 @@ Combine the two scores by giving one point per near step and a bonus for placeme
 
 Five points gives `2 + 5 = 7`, which beats six. It tells us only that the change fixes this pair of trajectories. A third rollout might spend five steps hovering and then complete the task, beating a more efficient placement. Test the actual goal separately. For a simulation experiment, give competing learners the same interaction budget, retain their timeouts, and compare against a simple hand-written sorter and a random policy. A learner with no demonstrations still has supervision if the simulator supplies rewards.
 
+## Watch a learner optimize the wrong thing
+
+The [interaction lab](../labs/interaction.py) turns the six-action sorter into a small finite-state environment. The learner sees its current state and how many actions remain. It can approach, hover, grasp, carry, wait and release where those actions are defined. The environment supplies the next state and the selected reward. A tabular Q-learning update estimates the return of a state–action choice; exploration sometimes chooses another legal action.
+
+```sh
+python3 -B labs/interaction.py
+```
+
+The two conditions use the same action interface, twelve training seeds and the same maximum training episodes. Only the reward changes. At each checkpoint, evaluate the greedy policy without exploration or updates. A lucky exploratory release during training is not a successful evaluation policy.
+
+| Training episodes per seed | Greedy placement under proximity reward | Greedy placement under completion reward |
+| --- | ---: | ---: |
+| 0 | 0/12 | 0/12 |
+| 60 | 0/12 | 3/12 |
+| 120 | 0/12 | 6/12 |
+| 180 | 0/12 | 9/12 |
+| 240 | 0/12 | 10/12 |
+
+These are the lab's deterministic seeded results in an authored state machine. A policy either places or fails from its single starting state; the twelve outcomes at a checkpoint come from twelve independently seeded learning runs. They are not twelve new scenes. The proximity-trained policies earn a return of six while failing to place. The completion-trained policies that fail contribute zero to both their greedy return and task success.
+
+There are useful limits here. The environment already exposes symbolic progress states, permits only a few sensible actions, and assumes grasping works when requested from the right state. It removes perception and contact uncertainty. Learning in this world demonstrates the effect of an objective and exploration on a small decision problem, not acquisition of a real grasp from pixels. Training episodes are equal in number but may end at different times; compare actual transitions too before claiming an interaction-efficiency gain. Try reducing the exploration probability and predict which condition loses its rare successful training paths first.
+
 ## Make a failed attempt useful
 
 Suppose the task is to slide a block to a marked location. The learner aims for the right end of the tray, but stops the block in the center. For the original goal, the episode failed. For a goal of moving the block to the center, the very same actions would have succeeded.

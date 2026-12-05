@@ -22,6 +22,26 @@ Design three held-out tests for a sorter trained with arm A and an overhead came
 
 Write down which information an adapter may use before the trial. A camera transform provided with the system is a different source of information from a transform estimated from new task rollouts. The more clearly you describe that boundary, the more useful the result will be to someone deciding what they can reuse on their own robot.
 
+## Run adaptation and retention separately
+
+The [transfer lab](../labs/transfer.py) makes the retention tradeoff visible with the rover's fitted motion coefficient:
+
+```sh
+python3 -B labs/transfer.py
+```
+
+The source rover moves 20 cm under a full command; the target moves 26 cm. Each evaluation permits one movement command and checks a 2 cm tolerance at six starting gaps. Adaptation gets one full-command probe from a different starting gap of 60 cm, with exact displacement measurement.
+
+| Method | Target adaptation probes | Source successes | Target successes |
+| --- | ---: | ---: | ---: |
+| Keep the source coefficient | 0 | 6/6 | 1/6 |
+| Overwrite the coefficient with the target fit | 1 | 1/6 | 6/6 |
+| Keep one coefficient for each identified rover | 1 | 6/6 | 6/6 |
+
+The last row succeeds because it preserves the source coefficient and routes each rover to the matching model. The rover identity is supplied; discovering which body is attached is not part of the test. The extra memory and that routing information belong in the method description. If the router picks the wrong coefficient, keeping both models won't rescue the command.
+
+This example also shows why an adaptation result can be easier than it sounds. Under a constant-gain model and perfect observations, one probe determines the target coefficient. A learner starting without source experience could fit it from that same probe. The table establishes adaptation and retention under these assumptions; it doesn't establish that source experience reduced the target learning cost. Add noise, nonlinearity or a richer action interface before using it to ask harder questions about useful prior knowledge.
+
 ## Choose what to share
 
 Our pose interface shares an explicit skill description, leaving each controller to handle its own joints. Another approach shares learned model parameters and gives the network a representation of the robot’s observations and actions. CrossFormer reports a single set of learned weights used to control multiple represented kinds of robots without manually aligning all observation and action spaces. Sharing parameters across bodies in the training mix is different from executing successfully on a body excluded from that mix. To test the second claim, identify the held-out body before training and record what robot-specific setup you allowed. [Doshi et al., *Scaling Cross-Embodied Learning*](https://arxiv.org/abs/2408.11812)
