@@ -1,5 +1,7 @@
 """Chapter 5 lab. Learn the same sorter with two reward definitions."""
 
+from __future__ import annotations
+
 import argparse
 import random
 from collections import defaultdict
@@ -57,9 +59,7 @@ def episode(q, objective, rng=None):
             future = (
                 0.0
                 if terminal
-                else max(
-                    q[next_state, remaining - 1, a] for a in TRANSITIONS[next_state]
-                )
+                else max(q[next_state, remaining - 1, a] for a in TRANSITIONS[next_state])
             )
             key = (state, remaining, action)
             q[key] += 0.3 * (reward + future - q[key])
@@ -79,9 +79,7 @@ def study(objective, seeds=DEFAULT_SEEDS, checkpoints=CHECKPOINTS):
         or sorted(set(checkpoints)) != list(checkpoints)
         or checkpoints[0] < 0
     ):
-        raise ValueError(
-            "use positive seed counts and increasing, nonnegative checkpoints"
-        )
+        raise ValueError("use positive seed counts and increasing, nonnegative checkpoints")
     records = {n: [] for n in checkpoints}
     for seed in range(seeds):
         q, rng, previous = defaultdict(float), random.Random(seed), 0

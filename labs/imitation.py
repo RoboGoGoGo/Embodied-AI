@@ -1,5 +1,7 @@
 """Chapter 4 lab. Compare nominal and recovery demonstrations at equal label counts."""
 
+from __future__ import annotations
+
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -47,9 +49,7 @@ def run(policy, offset, budget):
 
 def study(budgets=(2, 3)):
     return {
-        (name, scene, budget): tuple(
-            run(fit(examples), offset, budget) for offset in offsets
-        )
+        (name, scene, budget): tuple(run(fit(examples), offset, budget) for offset in offsets)
         for name, examples in (("Nominal only", NOMINAL), ("With recovery", RECOVERY))
         for scene, offsets in SCENES.items()
         for budget in budgets

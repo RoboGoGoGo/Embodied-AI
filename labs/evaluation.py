@@ -4,6 +4,8 @@ These are authored example records, not robot measurements. Reset errors count
 as unsuccessful scheduled attempts in this explicitly chosen protocol.
 """
 
+from __future__ import annotations
+
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from typing import Optional
@@ -51,9 +53,7 @@ def score(records):
         successes=counts["pass"],
         reset_errors=counts["reset error"],
         success_rate=counts["pass"] / len(records),
-        completed_without_known_drop=sum(
-            row.success and row.dropped is False for row in records
-        ),
+        completed_without_known_drop=sum(row.success and row.dropped is False for row in records),
         unknown_drop_evidence=sum(row.dropped is None for row in records),
     )
 
@@ -63,10 +63,7 @@ def paired_difference(first, second):
     first, second = tuple(first), tuple(second)
     validate(first)
     validate(second)
-    if (
-        len({row.method for row in first}) != 1
-        or len({row.method for row in second}) != 1
-    ):
+    if len({row.method for row in first}) != 1 or len({row.method for row in second}) != 1:
         raise ValueError("supply one method per side")
     a, b = {row.key: row for row in first}, {row.key: row for row in second}
     if not a or a.keys() != b.keys():

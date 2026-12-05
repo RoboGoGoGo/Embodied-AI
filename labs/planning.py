@@ -1,5 +1,7 @@
 """Chapter 6 lab. Separate replanning from updating a rover motion model."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
 from typing import Tuple
 

@@ -44,10 +44,7 @@ class ProcedureTests(unittest.TestCase):
         self.assertGreater(
             sum(sum(t.successes) for t in large), sum(sum(t.successes) for t in small)
         )
-        a, b = [
-            improvement.adapt(rule, 30, 0, noise=0, cap=12)
-            for rule in improvement.RULES
-        ]
+        a, b = [improvement.adapt(rule, 30, 0, noise=0, cap=12) for rule in improvement.RULES]
         self.assertTrue(all(a.successes))
         self.assertFalse(any(b.successes))
 

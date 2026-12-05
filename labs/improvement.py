@@ -6,6 +6,8 @@ model starts fresh. The nonlinear counterexample deliberately violates the
 constant-gain model used during development.
 """
 
+from __future__ import annotations
+
 import random
 from dataclasses import dataclass
 from statistics import mean
@@ -48,8 +50,7 @@ def adapt(rule, gain, seed, *, noise=2.0, cap=None):
     command = RULES[rule]
     rng = random.Random(seed)
     samples = tuple(
-        (command, travel(gain, command, cap) + rng.uniform(-noise, noise))
-        for _ in range(PROBES)
+        (command, travel(gain, command, cap) + rng.uniform(-noise, noise)) for _ in range(PROBES)
     )
     try:
         estimate = fit_gain(samples)
@@ -85,17 +86,13 @@ def discover(seeds=8):
 def later(rule, seeds=12):
     if seeds < 1:
         raise ValueError("use at least one later seed")
-    return tuple(
-        adapt(rule, gain, 1000 + seed) for gain in LATER_GAINS for seed in range(seeds)
-    )
+    return tuple(adapt(rule, gain, 1000 + seed) for gain in LATER_GAINS for seed in range(seeds))
 
 
 def main():
     discovery = discover()
     print("Development only:", dict(discovery.scores))
-    print(
-        f"Retained rule: {discovery.rule}; discovery cost: {discovery.probes} calibration moves"
-    )
+    print(f"Retained rule: {discovery.rule}; discovery cost: {discovery.probes} calibration moves")
     print("Each later candidate starts from gain 20; no target fit is carried over.")
     for rule in ("Small probe", discovery.rule):
         trials = later(rule)
@@ -115,12 +112,8 @@ def main():
     print("Counterexample: travel saturates at 12 cm, gain 30, no sensor noise.")
     for rule in RULES:
         trial = adapt(rule, 30.0, 0, noise=0.0, cap=12.0)
-        print(
-            f"  {rule:12} fitted gain {trial.estimate:g}; success {sum(trial.successes)}/3"
-        )
-    print(
-        "This tests one retained calibration choice on a toy task family, not open-ended RSI."
-    )
+        print(f"  {rule:12} fitted gain {trial.estimate:g}; success {sum(trial.successes)}/3")
+    print("This tests one retained calibration choice on a toy task family, not open-ended RSI.")
 
 
 if __name__ == "__main__":

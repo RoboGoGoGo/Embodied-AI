@@ -1,0 +1,441 @@
+{
+  "schema": "embodied-ai-browser-reference-v1",
+  "source_repository": "https://github.com/RoboGoGoGo/Embodied-AI",
+  "source_sha256": {
+    "rover.py": "1dea1f880336d8c949444ba32cf942aca3a8e6d89ee30409355259e652939e87",
+    "imitation.py": "c9b1dd9c6b933d8ba406e9d566aed0e8a64aae6cf8f3baf654194ce00dc3437f",
+    "planning.py": "a6a0737049479f59880dc7ed6db906f991b8d2090cb3de73456c9ebb8284ce64"
+  },
+  "cases": [
+    {
+      "name": "feedback starter gain=20 delay=0 bias=0",
+      "lab": "feedback",
+      "preset": "starter",
+      "options": {
+        "gain": 20,
+        "delay": 0,
+        "bias": 0
+      },
+      "success": true,
+      "steps": 3,
+      "final_gap": 0.0
+    },
+    {
+      "name": "feedback reference gain=20 delay=0 bias=0",
+      "lab": "feedback",
+      "preset": "reference",
+      "options": {
+        "gain": 20,
+        "delay": 0,
+        "bias": 0
+      },
+      "success": true,
+      "steps": 3,
+      "final_gap": 0.0
+    },
+    {
+      "name": "feedback starter gain=14 delay=0 bias=0",
+      "lab": "feedback",
+      "preset": "starter",
+      "options": {
+        "gain": 14,
+        "delay": 0,
+        "bias": 0
+      },
+      "success": false,
+      "steps": 3,
+      "final_gap": 18.0
+    },
+    {
+      "name": "feedback reference gain=14 delay=0 bias=0",
+      "lab": "feedback",
+      "preset": "reference",
+      "options": {
+        "gain": 14,
+        "delay": 0,
+        "bias": 0
+      },
+      "success": true,
+      "steps": 5,
+      "final_gap": 1.62
+    },
+    {
+      "name": "feedback starter gain=20 delay=1 bias=0",
+      "lab": "feedback",
+      "preset": "starter",
+      "options": {
+        "gain": 20,
+        "delay": 1,
+        "bias": 0
+      },
+      "success": true,
+      "steps": 3,
+      "final_gap": 0.0
+    },
+    {
+      "name": "feedback reference gain=20 delay=1 bias=0",
+      "lab": "feedback",
+      "preset": "reference",
+      "options": {
+        "gain": 20,
+        "delay": 1,
+        "bias": 0
+      },
+      "success": true,
+      "steps": 3,
+      "final_gap": 0.0
+    },
+    {
+      "name": "feedback starter gain=14 delay=0 bias=4",
+      "lab": "feedback",
+      "preset": "starter",
+      "options": {
+        "gain": 14,
+        "delay": 0,
+        "bias": 4
+      },
+      "success": false,
+      "steps": 3,
+      "final_gap": 18.0
+    },
+    {
+      "name": "feedback reference gain=14 delay=0 bias=4",
+      "lab": "feedback",
+      "preset": "reference",
+      "options": {
+        "gain": 14,
+        "delay": 0,
+        "bias": 4
+      },
+      "success": false,
+      "steps": 5,
+      "final_gap": 5.26
+    },
+    {
+      "name": "recovery=False offset=-2 budget=2",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": false,
+        "offset": -2,
+        "budget": 2
+      },
+      "success": false,
+      "steps": 1,
+      "final_offset": -2
+    },
+    {
+      "name": "recovery=False offset=-2 budget=3",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": false,
+        "offset": -2,
+        "budget": 3
+      },
+      "success": false,
+      "steps": 1,
+      "final_offset": -2
+    },
+    {
+      "name": "recovery=False offset=-1 budget=2",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": false,
+        "offset": -1,
+        "budget": 2
+      },
+      "success": false,
+      "steps": 1,
+      "final_offset": -1
+    },
+    {
+      "name": "recovery=False offset=-1 budget=3",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": false,
+        "offset": -1,
+        "budget": 3
+      },
+      "success": false,
+      "steps": 1,
+      "final_offset": -1
+    },
+    {
+      "name": "recovery=False offset=0 budget=2",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": false,
+        "offset": 0,
+        "budget": 2
+      },
+      "success": true,
+      "steps": 1,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=False offset=0 budget=3",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": false,
+        "offset": 0,
+        "budget": 3
+      },
+      "success": true,
+      "steps": 1,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=False offset=1 budget=2",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": false,
+        "offset": 1,
+        "budget": 2
+      },
+      "success": false,
+      "steps": 1,
+      "final_offset": 1
+    },
+    {
+      "name": "recovery=False offset=1 budget=3",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": false,
+        "offset": 1,
+        "budget": 3
+      },
+      "success": false,
+      "steps": 1,
+      "final_offset": 1
+    },
+    {
+      "name": "recovery=False offset=2 budget=2",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": false,
+        "offset": 2,
+        "budget": 2
+      },
+      "success": false,
+      "steps": 1,
+      "final_offset": 2
+    },
+    {
+      "name": "recovery=False offset=2 budget=3",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": false,
+        "offset": 2,
+        "budget": 3
+      },
+      "success": false,
+      "steps": 1,
+      "final_offset": 2
+    },
+    {
+      "name": "recovery=True offset=-2 budget=2",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": true,
+        "offset": -2,
+        "budget": 2
+      },
+      "success": false,
+      "steps": 2,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=True offset=-2 budget=3",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": true,
+        "offset": -2,
+        "budget": 3
+      },
+      "success": true,
+      "steps": 3,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=True offset=-1 budget=2",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": true,
+        "offset": -1,
+        "budget": 2
+      },
+      "success": true,
+      "steps": 2,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=True offset=-1 budget=3",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": true,
+        "offset": -1,
+        "budget": 3
+      },
+      "success": true,
+      "steps": 2,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=True offset=0 budget=2",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": true,
+        "offset": 0,
+        "budget": 2
+      },
+      "success": true,
+      "steps": 1,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=True offset=0 budget=3",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": true,
+        "offset": 0,
+        "budget": 3
+      },
+      "success": true,
+      "steps": 1,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=True offset=1 budget=2",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": true,
+        "offset": 1,
+        "budget": 2
+      },
+      "success": true,
+      "steps": 2,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=True offset=1 budget=3",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": true,
+        "offset": 1,
+        "budget": 3
+      },
+      "success": true,
+      "steps": 2,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=True offset=2 budget=2",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": true,
+        "offset": 2,
+        "budget": 2
+      },
+      "success": false,
+      "steps": 2,
+      "final_offset": 0
+    },
+    {
+      "name": "recovery=True offset=2 budget=3",
+      "lab": "recovery",
+      "preset": "starter",
+      "options": {
+        "recovery": true,
+        "offset": 2,
+        "budget": 3
+      },
+      "success": true,
+      "steps": 3,
+      "final_offset": 0
+    },
+    {
+      "name": "planning starter gain=10",
+      "lab": "planning",
+      "preset": "starter",
+      "options": {
+        "gain": 10
+      },
+      "success": false,
+      "steps": 2,
+      "final_gap": 5.142857142857143
+    },
+    {
+      "name": "planning reference gain=10",
+      "lab": "planning",
+      "preset": "reference",
+      "options": {
+        "gain": 10
+      },
+      "success": true,
+      "steps": 2,
+      "final_gap": 0.0
+    },
+    {
+      "name": "planning starter gain=12",
+      "lab": "planning",
+      "preset": "starter",
+      "options": {
+        "gain": 12
+      },
+      "success": false,
+      "steps": 2,
+      "final_gap": 2.5714285714285716
+    },
+    {
+      "name": "planning reference gain=12",
+      "lab": "planning",
+      "preset": "reference",
+      "options": {
+        "gain": 12
+      },
+      "success": true,
+      "steps": 2,
+      "final_gap": 0.0
+    },
+    {
+      "name": "planning starter gain=16",
+      "lab": "planning",
+      "preset": "starter",
+      "options": {
+        "gain": 16
+      },
+      "success": false,
+      "steps": 2,
+      "final_gap": -2.571428571428571
+    },
+    {
+      "name": "planning reference gain=16",
+      "lab": "planning",
+      "preset": "reference",
+      "options": {
+        "gain": 16
+      },
+      "success": true,
+      "steps": 2,
+      "final_gap": 0.0
+    }
+  ]
+}

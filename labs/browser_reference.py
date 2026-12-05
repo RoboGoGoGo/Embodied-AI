@@ -22,61 +22,56 @@ def reference():
         ):
             trial = rover.run(policy, gain=gain, delay=delay, bias=bias)
             cases.append(
-                dict(
-                    name="feedback %s gain=%s delay=%s bias=%s"
-                    % (preset, gain, delay, bias),
-                    lab="feedback",
-                    preset=preset,
-                    options=dict(gain=gain, delay=delay, bias=bias),
-                    success=trial.success,
-                    steps=trial.commands,
-                    final_gap=trial.final_gap,
-                )
+                {
+                    "name": f"feedback {preset} gain={gain} delay={delay} bias={bias}",
+                    "lab": "feedback",
+                    "preset": preset,
+                    "options": {"gain": gain, "delay": delay, "bias": bias},
+                    "success": trial.success,
+                    "steps": trial.commands,
+                    "final_gap": trial.final_gap,
+                }
             )
     for recovery, examples in ((False, imitation.NOMINAL), (True, imitation.RECOVERY)):
         for offset in (-2, -1, 0, 1, 2):
             for budget in (2, 3):
                 trial = imitation.run(imitation.fit(examples), offset, budget)
                 cases.append(
-                    dict(
-                        name="recovery=%s offset=%s budget=%s"
-                        % (recovery, offset, budget),
-                        lab="recovery",
-                        preset="starter",
-                        options=dict(recovery=recovery, offset=offset, budget=budget),
-                        success=trial.success,
-                        steps=len(trial.actions),
-                        final_offset=trial.final_offset,
-                    )
+                    {
+                        "name": f"recovery={recovery} offset={offset} budget={budget}",
+                        "lab": "recovery",
+                        "preset": "starter",
+                        "options": {"recovery": recovery, "offset": offset, "budget": budget},
+                        "success": trial.success,
+                        "steps": len(trial.actions),
+                        "final_offset": trial.final_offset,
+                    }
                 )
     for gain in (10, 12, 16):
         trials = planning.compare(actual_gain=gain)
-        for preset, key in (
-            ("starter", "Fixed plan"),
-            ("reference", "Replan, updated model"),
-        ):
+        for preset, key in (("starter", "Fixed plan"), ("reference", "Replan, updated model")):
             trial = trials[key]
             cases.append(
-                dict(
-                    name="planning %s gain=%s" % (preset, gain),
-                    lab="planning",
-                    preset=preset,
-                    options=dict(gain=gain),
-                    success=abs(trial.remaining) <= 2,
-                    steps=len(trial.commands),
-                    final_gap=trial.remaining,
-                )
+                {
+                    "name": f"planning {preset} gain={gain}",
+                    "lab": "planning",
+                    "preset": preset,
+                    "options": {"gain": gain},
+                    "success": abs(trial.remaining) <= 2,
+                    "steps": len(trial.commands),
+                    "final_gap": trial.remaining,
+                }
             )
     sources = {
         name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
         for name in ("rover.py", "imitation.py", "planning.py")
     }
-    return dict(
-        schema="embodied-ai-browser-reference-v1",
-        source_repository="https://github.com/RoboGoGoGo/Embodied-AI",
-        source_sha256=sources,
-        cases=cases,
-    )
+    return {
+        "schema": "embodied-ai-browser-reference-v1",
+        "source_repository": "https://github.com/RoboGoGoGo/Embodied-AI",
+        "source_sha256": sources,
+        "cases": cases,
+    }
 
 
 def main():

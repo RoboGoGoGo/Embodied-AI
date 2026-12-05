@@ -12,21 +12,15 @@ class ImitationTests(unittest.TestCase):
     def test_label_counts_are_matched_but_coverage_is_not(self):
         self.assertEqual(len(imitation.NOMINAL), len(imitation.RECOVERY))
         results = imitation.study()
-        self.assertEqual(
-            sum(t.success for t in results["Nominal only", "Taught range", 2]), 1
-        )
-        self.assertTrue(
-            all(t.success for t in results["With recovery", "Taught range", 2])
-        )
+        self.assertEqual(sum(t.success for t in results["Nominal only", "Taught range", 2]), 1)
+        self.assertTrue(all(t.success for t in results["With recovery", "Taught range", 2]))
 
     def test_larger_offsets_require_two_moves_before_grasping(self):
         policy = imitation.fit(imitation.RECOVERY)
         timeout = imitation.run(policy, -2, 2)
         self.assertEqual(timeout.final_offset, 0)
         self.assertFalse(timeout.success)
-        self.assertEqual(
-            imitation.run(policy, -2, 3).actions, ("left", "left", "grasp")
-        )
+        self.assertEqual(imitation.run(policy, -2, 3).actions, ("left", "left", "grasp"))
         self.assertTrue(imitation.run(policy, 2, 3).success)
 
 

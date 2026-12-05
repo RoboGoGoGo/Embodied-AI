@@ -1,5 +1,7 @@
 """One-dimensional rover from Chapters 1 and 2. Distances are in centimeters."""
 
+from __future__ import annotations
+
 import argparse
 from dataclasses import dataclass
 from typing import Callable, Optional, Tuple
@@ -52,9 +54,7 @@ def compensate_for_delay(observation, history):
 def run(policy: Policy, *, gain=20.0, bias=0.0, delay=0, budget=5):
     """Roll out a policy without giving it the evaluator's true gap."""
     if delay < 0 or budget < 0 or gain <= 0:
-        raise ValueError(
-            "delay and budget must be nonnegative and gain must be positive"
-        )
+        raise ValueError("delay and budget must be nonnegative and gain must be positive")
     gaps = [60.0]
     commands = []
     trace = []

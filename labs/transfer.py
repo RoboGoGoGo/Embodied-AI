@@ -1,5 +1,7 @@
 """Chapters 8–10 lab. Evaluate a new rover and retest the original after adaptation."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
 from typing import Tuple
 
@@ -20,8 +22,7 @@ class Result:
 
 def evaluate(true_gain, estimated_gain):
     return tuple(
-        abs(gap - true_gain * command_for(gap, estimated_gain)) <= 2
-        for gap in EVALUATION_GAPS
+        abs(gap - true_gain * command_for(gap, estimated_gain)) <= 2 for gap in EVALUATION_GAPS
     )
 
 
@@ -31,25 +32,19 @@ def study():
     before, after = TARGET_PROBE_START, TARGET_PROBE_START - target
     target_fit = fit_gain(((1.0, before - after),))
     return (
-        Result(
-            "Source model only", 0, evaluate(source, source), evaluate(target, source)
-        ),
+        Result("Source model only", 0, evaluate(source, source), evaluate(target, source)),
         Result(
             "Overwrite gain",
             1,
             evaluate(source, target_fit),
             evaluate(target, target_fit),
         ),
-        Result(
-            "Keep both gains", 1, evaluate(source, source), evaluate(target, target_fit)
-        ),
+        Result("Keep both gains", 1, evaluate(source, source), evaluate(target, target_fit)),
     )
 
 
 def main():
-    print(
-        f"Evaluation starts (cm) {EVALUATION_GAPS}. One command per trial, ±2 cm tolerance."
-    )
+    print(f"Evaluation starts (cm) {EVALUATION_GAPS}. One command per trial, ±2 cm tolerance.")
     for row in study():
         print(
             f"{row.method:18}  target probes {row.probes}  "
