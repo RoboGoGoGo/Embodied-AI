@@ -55,6 +55,20 @@ After five commands, it reports a gap of 0.0126 m, inside the controller’s sto
 
 When you read about a robot experiment, ask what the robot gets to observe and what the evaluator uses to judge success. In this example, the simulator’s true position is useful for scoring the robot. Giving it to the controller would quietly remove the very sensing problem we’re trying to study.
 
+## Run the loop yourself
+
+The [rover lab](../labs/rover.py) reproduces both floors and the biased sensor. It uses only Python’s standard library. From the repository root, run:
+
+```sh
+python3 -B labs/rover.py --trace
+```
+
+Read the trace as two records side by side. The controller sees a distance reading, the step when it was captured, and its own earlier commands. The recorder also shows the true gap. A negative true gap in this one-dimensional model means the rover passed the marker. This simulated signed measurement is a simplification. An actual forward range sensor may lose sight of the target once it passes it.
+
+The rollout also records *why it ended*. On the first floor the feedback controller deliberately stops. On the second it reaches the command limit. Both can pass, because success asks where the rover finished, not why it stopped. That distinction becomes important when training. An artificial cutoff and a terminal state defined by the task can require different treatment when estimating future reward. [Gymnasium, *Handling Time Limits*](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/)
+
+Try changing the five-command budget to four for both policies on the second floor. The feedback controller still ends closer at 0.546 m, but now both miss the success tolerance. Report the final gap alongside the binary score. At this budget, the feedback policy improves the approach without completing the task. These are both useful observations. Treating them as the same claim would hide why the result changed.
+
 ## Where learning enters
 
 On the second floor, the feedback controller responds to what it sees. It never revises its assumption about how far a command will move it. A different controller could use the change in the distance reading after a full command to estimate how far such a command moves the robot on the current floor. It could then use that estimate on the next step. That would be **online adaptation** because the controller updates its estimate from experience during the trial. For a formal introduction to learning from interaction, see [Sutton and Barto’s discussion of the agent–environment interface](https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf#page=67).
