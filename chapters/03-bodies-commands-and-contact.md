@@ -22,4 +22,16 @@ Add an idealized rule that stops compression at the first point where contact fo
 
 The soft pad reaches the target at 4 N. The firm pad reaches 6 N at 3 mm, before its target. If the trace ends at 3 mm, the position error alone makes the controller look worse than it is. The force reading and limit event reveal why it stopped. In a real system, sensing delay, momentum, and the actual controller matter, so the calculation tells us nothing about a guaranteed peak force.
 
+## Use a frame, not a guess
+
+Imagine reusing the sorter with a camera that has been turned 90 degrees on its mount. On the old camera view, moving the gripper to the right meant moving right in the table frame. In the rotated view, the same image direction might correspond to moving away from you on the table. Treating a pixel offset as a table-frame command can send a capable arm in the wrong direction. If the camera moves with the wrist, even a mapping that worked at one wrist pose may be wrong at the next.
+
+A robot arm’s **forward kinematics** tells us where its hand is for a set of joint positions. The inverse problem asks which joint positions could place the hand at a desired pose. There may be several solutions or none within the robot’s limits. Kinematics can tell you whether a pose is reachable in a model. You still need to account for obstacles, motion limits, and contact along the path. This is why a shared task-space target makes skills easier to reuse but does not make all bodies interchangeable. [Lynch and Park, *Modern Robotics*, Chapter 6](https://modernrobotics.northwestern.edu/chapters/chapter6/)
+
+## Diagnose from the first disagreement
+
+If the sorter pushes a block away instead of grasping it, find the first point at which its trace diverged from what you expected. A target already off to the side points upstream to perception or to the frame conversion. A sensible target that never reaches the controller points to execution or an interface mismatch. A correct approach followed by a sudden force change points to contact. No single trace proves which mechanism is at fault. It does tell you what to isolate next.
+
+There is a useful controlled comparison here. Keep the high-level policy and scene fixed. Replay the same target first with the frame conversion you used during training, then with the camera deliberately rotated and the conversion corrected. If the behavior only returns after correcting the conversion, you have evidence about the interface. You don’t yet have evidence that the policy has learned to adapt to a camera it has never seen.
+
 For the tabletop sorter in the next chapter, we’ll command skills such as moving, grasping, and releasing. As you watch those skills succeed or fail, keep asking which layer failed. A sound goal can still be handed to the wrong coordinate frame, an unreachable grasp, or a motion controller that has reached its limit.
