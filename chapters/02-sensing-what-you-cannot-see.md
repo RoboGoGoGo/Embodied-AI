@@ -28,6 +28,12 @@ None of that corrects a persistent four-centimeter bias by itself. If you keep s
 
 Run the [rover lab](../labs/rover.py) with `--trace`. On the first floor, a one-step delay makes the rover act four times rather than three. By the time it receives the reading that said zero, it is 20 cm past the marker. The delay-aware policy subtracts the travel predicted since that reading was captured. It stops correctly on that floor. Run that same correction with `gain=14` and the nominal 20 cm model subtracts too much travel. Timing compensation and a correct motion model are separate requirements. The trace gives you a way to test them separately.
 
+### An observation can be designed
+
+Imagine the gripper’s fingertips contain a touch sensor, but its policy only accepts images and robot state. One option is to retrain the policy with a new touch input. SeeingTouch takes another route. It maps the sensor’s output to a common contact representation and displays it on a small light panel in the robot’s camera view. The model can learn to see where contact is strongest without having a separate tactile input. This is an engineered change to what the camera observes. It does not mean the robot inferred touch from ordinary images alone. [Zhang et al., *SeeingTouch*, §§III–IV](https://arxiv.org/abs/2612.06044v1)
+
+Think of this as changing the instrument rather than changing the filter. The map preserves where the sensor reports the strongest contact. Its colors are not calibrated pressures, and a small display might lose fine cues that signal slip. The authors compared the display with digital versions, but their controls did not isolate the contribution of using a physical display. A follow-up could feed the same contact stream through both paths and match update rate and view before scoring an insertion task. A difference would then be easier to attribute to the way the measurement was presented. [Zhang et al., *SeeingTouch*, §§III-A, V–VI](https://arxiv.org/abs/2612.06044v1)
+
 ## Try it on paper
 
 Suppose the 16 cm sample is one move old, and that move could have covered anywhere from 2 to 4 cm. What is the range of plausible current gaps? Would you issue another full command if it might move 14 cm? Then ask a different question. If a stationary rover reads 4 cm short at every known test distance, would you tune the motor gain or correct the measurement?
