@@ -69,6 +69,14 @@ The rollout also records *why it ended*. On the first floor the feedback control
 
 Try changing the five-command budget to four for both policies on the second floor. The feedback controller still ends closer at 0.546 m, but now both miss the success tolerance. Report the final gap alongside the binary score. At this budget, the feedback policy improves the approach without completing the task. These are both useful observations. Treating them as the same claim would hide why the result changed.
 
+## Which part of a larger robot closes the loop?
+
+A robot can use a slow model to decide which skill to try and a faster controller to decide how to move while doing it. Suppose the sorter gets the instruction “put the red block away.” The slow model identifies the block and calls a grasp skill. The fast controller tracks the target and updates from fresh sensor readings. If the block drops, a monitor can detect that the skill is no longer making progress and ask the slow model to reconsider. The slow model doesn’t need to issue each motor command for the robot to respond to feedback.
+
+A November 2026 study by Lai and colleagues makes this split observable. On the RoboMME benchmark, they compare fixed plans with executable plans that check live observations. In another comparison, they let a monitor call a vision-language model when execution stalls rather than asking the model to intervene throughout the episode. Their results show when trigger-based recovery can match more frequent consultation with fewer calls. The comparison depends on the task, monitor, and base policy. It does not show that delaying every model call helps, or that a monitor can always detect a failure. [Lai et al., *Toward Agentic Robotics*, §§4.3, 5.3](https://arxiv.org/abs/2611.34778v1)
+
+Draw the rover loop again with two clocks. Put the sensor and motor commands on the fast clock. On the slower clock, put the decision about what to do if the rover keeps coming up short. Then ask which event makes the slow clock run. A fixed timer, a missed marker, and a sequence of observations that disagrees with the rover’s model would give you three different systems.
+
 ## Where learning enters
 
 On the second floor, the feedback controller responds to what it sees. It never revises its assumption about how far a command will move it. A different controller could use the change in the distance reading after a full command to estimate how far such a command moves the robot on the current floor. It could then use that estimate on the next step. That would be **online adaptation** because the controller updates its estimate from experience during the trial. For a formal introduction to learning from interaction, see [Sutton and Barto’s discussion of the agent–environment interface](https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf#page=67).
