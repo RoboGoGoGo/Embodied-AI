@@ -8,6 +8,8 @@ This book starts with small experiments like that one. It builds toward a larger
 
 The book is for curious programmers and robotics newcomers. The chapters use arithmetic, paper exercises, and short experiment designs, with readings that connect the examples to research. No robot or GPU is required. The [book outline](OUTLINE.md) maps out what each chapter is meant to teach.
 
+The [recent research references](REFERENCES.md) point to the papers and the specific experiments discussed in the book. The latest literature pass covers work available through 5 December 2026.
+
 ## Run the rover lab
 
 The [Python lab](labs/rover.py) reproduces the first two chapters’ examples of feedback, sensor bias, and sensor delay. From the repository root, run it with Python 3.8 or newer. There are no third-party dependencies.
