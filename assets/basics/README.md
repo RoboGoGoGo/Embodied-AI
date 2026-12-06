@@ -1,6 +1,6 @@
 # Basics image assets
 
-Ten photorealistic AI-generated illustrations support the introductory course: a robot workcell with cameras, a sensor close-up, different robot bodies, hand-guided demonstrations, supported placement, changed floor conditions, language grounding, varied evaluation scenes, embodiment transfer and a research workspace.
+Ten photorealistic AI-generated illustrations support the introductory course: a robot workcell with cameras, a sensor close-up, different robot bodies, teleoperated demonstrations, supported placement, changed floor conditions, language grounding, varied evaluation scenes, embodiment transfer and a research workspace.
 
 All images were generated with the built-in **image_gen** tool using the **imagegen skill**, then encoded as WebP for the website. They contain no instructional text baked into the pixels: accessible descriptions, explanations and captions live in Markdown/HTML. The visible captions identify the images as AI-generated illustrations. They illustrate concepts rather than documenting real experiments, verified hardware models or reported performance.
 

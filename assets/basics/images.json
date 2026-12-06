@@ -34,21 +34,26 @@
     },
     {
       "file": "04-example-coverage.webp",
-      "prompt": "Edit the attached educational robotics image. Preserve the photorealistic laboratory style, collaborative robot arm, hand-guiding handle, wrist camera, external camera, red cube, blue tray and soft natural lighting. Correct the human anatomy and reframe the person completely below the shoulders: NO head, face, eyes, facial features or face reflections anywhere in the image. Show only the researcher's torso in the dark sweater and ONE visible anatomically correct hand guiding the black handle. That visible hand must have exactly five digits: four naturally curled fingers around the handle and one opposed thumb. Remove the other hand from beneath the robot arm entirely; it is outside the frame, with no residual fingers or extra limbs. Choose a close chest-down composition focused on the hand-guiding action and robot, not the person. Keep all gripper fingers clear of the human hand. No text, logos, arrows, diagrams, watermarks or cartoon styling. Landscape composition suitable for the existing Basics lesson.",
-      "sourceSha256": "0269d332e0749c622d615caad92477d7071022bd0d66c5125cccb4e6f554aa31",
-      "sha256": "47139a30392014cef1bc6b958b855ddce39203a233a782205d0dfd4ec609506e",
+      "prompt": "Edit this robotics teaching image to show TELEOPERATION instead of physically hand-guiding the task robot. Keep the photorealistic contemporary lab, blue-gray collaborative robot arm, wrist camera, red cube, blue tray and natural lighting. Change the composition: the robot arm operates by itself on the RIGHT side of the worktable, its gripper approaching the red cube. On the LEFT foreground an operator, framed completely below the shoulders with NO head or face visible, holds a separate VR-style motion controller with trigger and tracking ring. Show only ONE anatomically correct human hand with exactly four fingers and one thumb gripping that controller naturally. The controller and hand are well separated from the robot; no human touches any part of the task robot. Remove the hand-guiding handle from the task arm. A nearby monitor shows the robot camera view and a recording timeline to suggest observations and actions being recorded; no large scores or fabricated numerical claims. The human is controlling the robot through the separate device, not touching or supporting the arm. Believable joints, cables and hardware, no floating parts, extra fingers, extra limbs, face reflections, text overlays, logos, arrows, diagrams or cartoon styling. Wide landscape composition for a professional beginner robotics lesson.",
+      "sourceSha256": "be4f4556f5539e6fdbf42056653f184e9a15e43785abd64e0b01b91c61db8bf0",
+      "sha256": "d4234bc7fe2d11f038ce10b178693b18e02049dcee9d53dcdd64afec5ff40e29",
       "width": 1672,
       "height": 941,
-      "bytes": 168660,
-      "editSourceSha256": "ca2ee454558312f8da3cffb07f0011d921861dd0f51150e2ac6b1d60e7b823cb",
+      "bytes": 168594,
+      "editSourceSha256": "47139a30392014cef1bc6b958b855ddce39203a233a782205d0dfd4ec609506e",
       "previousVersions": [
         {
           "prompt": "Use case: scientific-educational. Asset: wide editorial photograph-style illustration for a beginner lesson on learning robot actions from demonstrations. Photorealistic robotics lab, close three-quarter view of an adult researcher gently hand-guiding a collaborative robot arm with a two-finger gripper toward a red cube on a gray table, with a blue tray as the destination. The person visibly uses a hand-guiding handle on the arm, not a dangerous hand between gripper fingers. A wrist camera and a second view camera are visible. Clear plausible joints, five anatomically correct fingers on each visible human hand, realistic contemporary equipment and cables, soft daylight, restrained blue-gray visual palette. The human demonstration and the robot's physical movement should be immediately readable. No text, diagrams, arrows, branding, cartoon or vector style. Landscape 16:9, professional educational photography look.",
           "sourceSha256": "8bcbf3889c904accb14696d189284739e560d42ce25a8551f764c64fe47f7a2c",
           "sha256": "ca2ee454558312f8da3cffb07f0011d921861dd0f51150e2ac6b1d60e7b823cb"
+        },
+        {
+          "prompt": "Edit the attached educational robotics image. Preserve the photorealistic laboratory style, collaborative robot arm, hand-guiding handle, wrist camera, external camera, red cube, blue tray and soft natural lighting. Correct the human anatomy and reframe the person completely below the shoulders: NO head, face, eyes, facial features or face reflections anywhere in the image. Show only the researcher's torso in the dark sweater and ONE visible anatomically correct hand guiding the black handle. That visible hand must have exactly five digits: four naturally curled fingers around the handle and one opposed thumb. Remove the other hand from beneath the robot arm entirely; it is outside the frame, with no residual fingers or extra limbs. Choose a close chest-down composition focused on the hand-guiding action and robot, not the person. Keep all gripper fingers clear of the human hand. No text, logos, arrows, diagrams, watermarks or cartoon styling. Landscape composition suitable for the existing Basics lesson.",
+          "sourceSha256": "0269d332e0749c622d615caad92477d7071022bd0d66c5125cccb4e6f554aa31",
+          "sha256": "47139a30392014cef1bc6b958b855ddce39203a233a782205d0dfd4ec609506e"
         }
       ],
-      "editedAt": "2026-12-06T02:16:52.872Z"
+      "editedAt": "2026-12-06T02:24:32.172Z"
     },
     {
       "file": "05-reward-and-goal.webp",
