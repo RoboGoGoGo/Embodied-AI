@@ -2,7 +2,7 @@
 
 Execute a multi-seed neural baseline, audit exact candidates and defend a controlled research protocol.
 
-**Course:** Embodied AI Advanced. **Week:** 16 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 16 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -113,7 +113,7 @@ evaluation updates enabled=False
 
 Run the three-seed PPO study. Reconstruct one actor from its checkpoint, verify candidate identity and reproduce frozen evaluation. Plot individual seed results and report all three initial/trained pairs without selecting the best seed. Extend one mechanism with a matched ablation and an independently defined later condition. Submit code, manifests, derivation, failure analysis and a clear implemented/proposed evidence table.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 16 --seed 0 --output runs/graduate/week-16-seed-0.json

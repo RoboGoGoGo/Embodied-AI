@@ -2,7 +2,7 @@
 
 Derive denoising and flow objectives, train a conditional chunk generator and budget replanning latency.
 
-**Course:** Embodied AI Advanced. **Week:** 9 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 9 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -108,7 +108,7 @@ synchronous cycle=0.350 s
 
 Train the conditional flow reference, record its loss and sample-chunk error, then repeat sampling with 10, 20 and 40 solver steps while holding initial noise fixed. Add a direct regression baseline and a two-mode extension. Report generation cost, validity and mode coverage separately. A native diffusion policy is optional and must use its own dataset/runtime and evaluation rather than relabel this small flow model.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 9 --seed 0 --output runs/graduate/week-09-seed-0.json

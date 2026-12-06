@@ -2,7 +2,7 @@
 
 Compute information gain for a robot probe and separate identification from unsupervised skill discovery.
 
-**Course:** Embodied AI Advanced. **Week:** 12 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 12 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -110,7 +110,7 @@ posterior variance=0.038462
 
 Run the authored probe sequence and retain posterior means and variances. Implement candidate-action selection using information gain minus a declared quadratic cost. Compare fixed and adaptive probing on repeated independently generated noise sequences under matched costs. Add a nonlinear actuator condition to test misspecification. State explicitly that the supplied baseline chooses no probes autonomously and learns no manipulation skill.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 12 --seed 0 --output runs/graduate/week-12-seed-0.json

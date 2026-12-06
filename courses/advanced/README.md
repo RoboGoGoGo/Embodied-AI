@@ -1,8 +1,8 @@
 # Embodied AI Advanced
 
-A 16-week graduate semester on robot decision-making under uncertainty, estimation, control, neural RL, action generation, world models, transfer and reproducible research.
+A 16-week advanced semester on robot decision-making under uncertainty, estimation, control, neural RL, action generation, world models, transfer and reproducible research.
 
-**Learning and Controlling Robots Under Uncertainty.** **Level:** Graduate. **Duration:** 16 weeks. **Workload:** about 3 guided hours and 6–9 independent hours per week. First teaching edition, open for revision; no accredited certificate.
+**Learning and Controlling Robots Under Uncertainty.** **Level:** Advanced. **Duration:** 16 weeks. **Workload:** about 3 guided hours and 6–9 independent hours per week. First teaching edition, open for revision; no accredited certificate.
 
 ## Prerequisites and bridge work
 

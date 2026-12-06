@@ -138,7 +138,7 @@ class GraduatePublicationTests(unittest.TestCase):
         manifest=json.loads((ROOT/'docs/site.json').read_text())
         course=next(c for c in manifest['courses'] if c['id']=='embodied-ai-advanced')
         self.assertEqual(course['durationWeeks'],16)
-        self.assertEqual(course['level'],'Graduate')
+        self.assertEqual(course['level'],'Advanced')
         pages=[next(p for p in manifest['pages'] if p['slug']==slug) for slug in course['lessons']]
         self.assertEqual([p['lesson'] for p in pages],list(range(1,17)))
         self.assertEqual({a for p in pages for a in p.get('aliases',[])},{'01-partial-observability','02-sequence-policies','03-world-model-shift','04-transfer-and-retention','05-learning-to-improve','06-research-capstone'})

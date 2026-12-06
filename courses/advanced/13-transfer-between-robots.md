@@ -2,7 +2,7 @@
 
 Declare embodiment changes, adaptation budgets and target exposure before claiming transfer.
 
-**Course:** Embodied AI Advanced. **Week:** 13 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 13 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -112,7 +112,7 @@ desired displacement=0.160; achieved=0.100
 
 Run the context-conditioned transfer reference. Report source/target errors, frozen-source target error and every exposure budget. Add a replay control with the same number of processed examples as target-only adaptation; preserve independent training seeds. Propose a native two-body extension with exact source/target interfaces and test conditions. Do not call the scalar context bit a real robot embodiment.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 13 --seed 0 --output runs/graduate/week-13-seed-0.json

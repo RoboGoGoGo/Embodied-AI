@@ -2,7 +2,7 @@
 
 Train a bounded neural policy with PPO-Clip, a value critic and on-policy rollout diagnostics.
 
-**Course:** Embodied AI Advanced. **Week:** 6 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 6 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -115,7 +115,7 @@ log density=-0.271251
 
 Train the complete 40-update PPO reference. Save its JSON and checkpoint, compare initial/trained evaluation and repeat at three or more training seeds. Verify that actor tensors change during training and remain unchanged during evaluation. Ablate clipping or GAE in a disposable copy at the same transition budget, preserving optimizer differences and divergence failures. The later capstone provides a three-seed study command.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 6 --seed 0 --output runs/graduate/week-06-seed-0.json

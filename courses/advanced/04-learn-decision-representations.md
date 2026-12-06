@@ -2,7 +2,7 @@
 
 Train recurrent state on a hidden-cue task and separate prediction, representation and control evidence.
 
-**Course:** Embodied AI Advanced. **Week:** 4 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 4 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -107,7 +107,7 @@ gradient=-1.600000; finite difference=-1.600000
 
 Train the six-step GRU baseline and report its final-cue accuracy next to the analytical 0.5 memoryless bound. The default training sequences exhaust two repeated cue patterns; clearly label this as an optimization check. Your extension must vary cue timing/noise and evaluate independent sequences. Compare frozen-encoder and end-to-end heads without using evaluation labels for representation selection.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 4 --seed 0 --output runs/graduate/week-04-seed-0.json

@@ -2,7 +2,7 @@
 
 Measure interference and retention, then compare replay with declared memory and optimization costs.
 
-**Course:** Embodied AI Advanced. **Week:** 14 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 14 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -117,7 +117,7 @@ change from acquisition=-0.200
 
 Run the target-only/replay comparison and plot source error against target error. Add an equal-example replay control and at least three training seeds. Log memory bytes, example identities, processed examples and updates. Measure a two-task retention matrix before adaptation, during adaptation and after it. Parameter regularization and a separate-adapter route are optional extensions with their own memory accounting.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 14 --seed 0 --output runs/graduate/week-14-seed-0.json

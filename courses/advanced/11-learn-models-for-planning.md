@@ -2,7 +2,7 @@
 
 Train a latent transition with reconstruction, plan through its predictions and test changed dynamics.
 
-**Course:** Embodied AI Advanced. **Week:** 11 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 11 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -112,7 +112,7 @@ predicted cost=0.161025
 
 Train the latent dynamics reference and inspect nominal/shifted closed-loop trajectories. Add exact-dynamics and no-model feedback controls. Validate errors on planner-selected actions, then implement a three-step beam or random-shooting extension with identical action bounds. Preserve model checkpoint, candidate actions, selected action and measured next state. Report one-step versus multi-step scope explicitly.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 11 --seed 0 --output runs/graduate/week-11-seed-0.json

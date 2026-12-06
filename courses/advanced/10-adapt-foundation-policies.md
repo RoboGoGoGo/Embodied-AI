@@ -2,7 +2,7 @@
 
 Audit vision-language-action interfaces and train a low-rank action adapter with a frozen reference path.
 
-**Course:** Embodied AI Advanced. **Week:** 10 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 10 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -107,7 +107,7 @@ incorrect direct displacement=0.500000 m
 
 Train the synthetic rank-one adapter and verify that the frozen base is bitwise unchanged while adapter parameters update. Compare against a dense action-map fit on the same authored features. Prepare a public pretrained-policy integration manifest as a separate deliverable. Running a real VLA is optional and requires a separately provisioned environment, public model identity and native task evaluation; it is not implemented by this CPU adapter.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 10 --seed 0 --output runs/graduate/week-10-seed-0.json

@@ -2,7 +2,7 @@
 
 Fit IQL value, critic and policy objectives while auditing dataset support and evaluation exposure.
 
-**Course:** Embodied AI Advanced. **Week:** 8 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 8 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -112,7 +112,7 @@ capped weight=2.000000
 
 Run the IQL trainer with its fixed 640-transition dataset. Add an actor-only behavior-cloning control using identical data and architecture, then compare candidates on frozen fresh resets. Remove one action region from the training data and audit extrapolation. Keep held-out interaction out of gradient updates. State that the supplied reference includes IQL and initial-policy controls; a matched BC/CQL study is your extension.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 8 --seed 0 --output runs/graduate/week-08-seed-0.json

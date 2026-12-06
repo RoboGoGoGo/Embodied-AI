@@ -59,8 +59,8 @@
     {
       "id": "embodied-ai-advanced",
       "title": "Embodied AI Advanced",
-      "level": "Graduate",
-      "description": "A 16-week graduate semester on robot decision-making under uncertainty, estimation, control, neural RL, action generation, world models, transfer and reproducible research.",
+      "level": "Advanced",
+      "description": "A 16-week advanced semester on robot decision-making under uncertainty, estimation, control, neural RL, action generation, world models, transfer and reproducible research.",
       "prerequisites": "Complete Intermediate; linear algebra, multivariable calculus, probability and Python. Basic PyTorch is useful; bridge exercises and an isolated CPU setup are provided.",
       "overview": "book/embodied-ai-advanced",
       "lessons": [
@@ -676,7 +676,7 @@
     {
       "slug": "book/embodied-ai-advanced",
       "title": "Embodied AI Advanced",
-      "description": "A 16-week graduate semester on robot decision-making under uncertainty, estimation, control, neural RL, action generation, world models, transfer and reproducible research.",
+      "description": "A 16-week advanced semester on robot decision-making under uncertainty, estimation, control, neural RL, action generation, world models, transfer and reproducible research.",
       "group": "book",
       "source": "courses/advanced/README.md",
       "course": "embodied-ai-advanced"

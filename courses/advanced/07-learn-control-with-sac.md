@@ -2,7 +2,7 @@
 
 Train an entropy-regularized actor with replay, twin critics and slowly updated target networks.
 
-**Course:** Embodied AI Advanced. **Week:** 7 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 7 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -106,7 +106,7 @@ online fraction=0.10; retained target fraction=0.90
 
 Train SAC and inspect the retained actor, both critics and both targets. Check transformed-density gradients against finite differences at a nonsaturated action. Compare fixed alpha values under unchanged reward scale, retaining the same transition budget. Inspect whether final control improves across independent training seeds; report failures. The checkpoint is an inspection artifact, not a complete resumable replay snapshot.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 7 --seed 0 --output runs/graduate/week-07-seed-0.json

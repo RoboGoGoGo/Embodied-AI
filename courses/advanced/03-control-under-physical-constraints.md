@@ -2,7 +2,7 @@
 
 Derive finite-horizon LQR, formulate constrained MPC and diagnose actuator saturation.
 
-**Course:** Embodied AI Advanced. **Week:** 3 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 3 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -119,7 +119,7 @@ cost=0.430000
 
 Run the saturated LQR reference. Implement the three-step finite-grid optimizer, compare its cost with every sequence, then change the action grid resolution. Derive an arm Jacobian and compare it with finite differences in a smooth configuration. For a native extension, log desired and actual control, period, saturation, joint limits and collision observations separately. No native simulator is launched by the CPU reference.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 3 --seed 0 --output runs/graduate/week-03-seed-0.json

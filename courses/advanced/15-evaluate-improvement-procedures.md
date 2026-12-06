@@ -2,7 +2,7 @@
 
 Freeze a procedure selected on earlier experience, test later acquisition and account for selection overhead.
 
-**Course:** Embodied AI Advanced. **Week:** 15 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 15 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -112,7 +112,7 @@ later evaluation cannot change this selection
 
 Run the earlier-selection/later-task reference. Report all earlier scores, selected rate, 90 selection updates, later fixed/selected errors and source exposure. Repeat with independent source training seeds. Add an equal-search-budget fixed-procedure control and an acquisition-threshold analysis. State that the reference performs one bounded selection stage and does not implement a recursive autonomous robot loop.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 15 --seed 0 --output runs/graduate/week-15-seed-0.json

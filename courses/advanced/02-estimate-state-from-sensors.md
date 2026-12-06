@@ -2,7 +2,7 @@
 
 Derive Gaussian filtering, linearize a nonlinear sensor and test consistency under calibration error.
 
-**Course:** Embodied AI Advanced. **Week:** 2 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 2 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -111,7 +111,7 @@ absolute error < 1e-8: True
 
 Run the scalar filter and retain its covariance trace. Implement a two-dimensional EKF extension and compare its analytic measurement Jacobian with central differences. Generate independent-noise and constant-bias conditions separately, then compare empirical squared error with reported covariance. Test covariance symmetry and positive semidefiniteness after every update. The supplied scalar lab is the executable baseline, not a full EKF implementation.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 2 --seed 0 --output runs/graduate/week-02-seed-0.json

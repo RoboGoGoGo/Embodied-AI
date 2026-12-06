@@ -2,7 +2,7 @@
 
 Derive a belief update and identify which observations are available when a robot acts.
 
-**Course:** Embodied AI Advanced. **Week:** 1 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 1 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -103,7 +103,7 @@ best memoryless success=0.5
 
 Run the fixed-hidden-bit filter. Change the sensor model and compare a genuinely new reading with an accidentally reused reading. Extend the model with a hidden-state flip probability and implement prediction before correction. Report posterior calibration over many generated sequences, not just confidence on one trace. The supplied reference executes the no-transition case; the flip model is your assessed extension.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 1 --seed 0 --output runs/graduate/week-01-seed-0.json

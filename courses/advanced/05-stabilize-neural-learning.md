@@ -2,7 +2,7 @@
 
 Derive actor–critic estimators, implement GAE and diagnose neural optimization before scaling.
 
-**Course:** Embodied AI Advanced. **Week:** 5 of 16. **Level:** Graduate. **Format:** Derivation, numerical checks, CPU lab and research discussion.
+**Course:** Embodied AI Advanced. **Week:** 5 of 16. **Level:** Advanced. **Format:** Derivation, numerical checks, CPU lab and research discussion.
 
 ## What you will learn
 
@@ -110,7 +110,7 @@ single-sample divergence diagnostic=0.017678
 
 Run eight PPO updates and inspect every diagnostic, not only final return. Deliberately remove the terminal mask in a disposable copy and compare targets for the final step. Write a finite-difference test for one actor parameter on a fixed raw action, holding observations and old log densities constant. Restore the correct implementation before interpreting learning. Keep all failed diagnostic runs.
 
-From the repository root, after the [isolated graduate lab setup](README.md#cpu-lab-setup):
+From the repository root, after the [isolated Advanced lab setup](README.md#cpu-lab-setup):
 
 ```sh
 python -B labs/graduate.py --week 5 --seed 0 --output runs/graduate/week-05-seed-0.json
