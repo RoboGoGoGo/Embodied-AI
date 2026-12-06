@@ -22,7 +22,7 @@ Prerequisites: Complete Intermediate; linear algebra, multivariable calculus, pr
 
 ## [Embodied AI Paper Reading](courses/paper-reading/README.md)
 
-8 lessons · Reading seminar. Read eight November–December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.
+8 weeks · Reading seminar. An 8-week robotics reading seminar with five 2026 papers per week: two close readings, three comparison readings and a weekly evidence synthesis.
 
 Prerequisites: Complete Basics; Intermediate is useful. Read methods, tables and simple mathematical notation.
 

@@ -90,25 +90,29 @@
       "id": "embodied-ai-paper-reading",
       "title": "Embodied AI Paper Reading",
       "level": "Reading seminar",
-      "description": "Read eight November–December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
+      "description": "An 8-week robotics reading seminar with five 2026 papers per week: two close readings, three comparison readings and a weekly evidence synthesis.",
       "prerequisites": "Complete Basics; Intermediate is useful. Read methods, tables and simple mathematical notation.",
       "overview": "book/embodied-ai-paper-reading",
       "lessons": [
-        "book/embodied-ai-paper-reading/01-seeing-touch",
-        "book/embodied-ai-paper-reading/02-oopsie-recover",
-        "book/embodied-ai-paper-reading/03-diwali",
-        "book/embodied-ai-paper-reading/04-relate2act",
-        "book/embodied-ai-paper-reading/05-manipscope",
-        "book/embodied-ai-paper-reading/06-iclworld",
-        "book/embodied-ai-paper-reading/07-robograde",
-        "book/embodied-ai-paper-reading/08-loopengine"
+        "book/embodied-ai-paper-reading/01-sensing-touch-and-representations",
+        "book/embodied-ai-paper-reading/02-recovery-correction-and-retention",
+        "book/embodied-ai-paper-reading/03-world-models-and-executable-actions",
+        "book/embodied-ai-paper-reading/04-long-horizon-and-coordinated-control",
+        "book/embodied-ai-paper-reading/05-instruction-fidelity-and-benchmarks",
+        "book/embodied-ai-paper-reading/06-in-context-learning-and-memory",
+        "book/embodied-ai-paper-reading/07-reward-models-and-evaluation",
+        "book/embodied-ai-paper-reading/08-autonomous-improvement-and-research"
       ],
       "status": "First teaching edition",
       "readingWindow": {
-        "from": "2026-11-01",
-        "through": "2026-12-05",
-        "checkedAt": "2026-12-05"
-      }
+        "from": "2026-01-01",
+        "through": "2026-12-06",
+        "checkedAt": "2026-12-06"
+      },
+      "durationWeeks": 8,
+      "papersPerWeek": 5,
+      "subtitle": "Read, Compare and Challenge Robot-Learning Research",
+      "studyTime": "8 weeks; about 6 hours of preparation and a 2-hour seminar per week. Two close readings and three targeted comparison readings each week."
     }
   ],
   "pages": [
@@ -684,7 +688,7 @@
     {
       "slug": "book/embodied-ai-paper-reading",
       "title": "Embodied AI Paper Reading",
-      "description": "Read eight November–December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
+      "description": "An 8-week robotics reading seminar with five 2026 papers per week: two close readings, three comparison readings and a weekly evidence synthesis.",
       "group": "book",
       "source": "courses/paper-reading/README.md",
       "course": "embodied-ai-paper-reading"
@@ -704,195 +708,596 @@
       "source": "CODING_TASKS.md"
     },
     {
-      "slug": "book/embodied-ai-paper-reading/01-seeing-touch",
-      "title": "1. Read a Sensor-Transfer Claim",
-      "description": "Distinguish tactile representation, policy training and sensor adaptation.",
+      "slug": "book/embodied-ai-paper-reading/01-sensing-touch-and-representations",
+      "title": "1. Sensing, Touch and Transferable Representations",
+      "description": "What information must cross a sensor interface for contact-aware behavior to transfer?",
       "group": "book",
-      "source": "courses/paper-reading/01-seeing-touch.md",
+      "source": "courses/paper-reading/01-sensing-touch-and-representations.md",
       "course": "embodied-ai-paper-reading",
       "lesson": 1,
-      "paper": {
-        "title": "SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation",
-        "url": "https://arxiv.org/abs/2612.06044v1",
-        "published": "2026-12-03",
-        "version": "v1",
-        "status": "arXiv preprint",
-        "verified": "2026-12-05"
-      },
       "aliases": [
+        "01-seeing-touch",
         "03-octo"
       ],
       "practice": {
         "mission": "precision",
-        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
-      }
+        "focus": "Use a frozen hand-written program to illustrate the weekly comparison question: What information must cross a sensor interface for contact-aware behavior to transfer? Keep its kinematic evidence separate from the five reviewed methods."
+      },
+      "papers": [
+        {
+          "title": "SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation",
+          "url": "https://arxiv.org/abs/2612.06044v1",
+          "published": "2026-12-03",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Trace the tactile display path and the training-only predictive objective. Mark which components change for a new sensor.",
+          "question": "Would a frozen-policy result survive if display calibration or camera placement had to be redone?"
+        },
+        {
+          "title": "Learning Heterogeneous Tactile Representation for General Dexterous Manipulation",
+          "url": "https://arxiv.org/abs/2611.12806v1",
+          "published": "2026-11-09",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Locate how heterogeneous sensor measurements enter the representation, then inspect a policy integration and a sensor-transfer comparison.",
+          "question": "Which invariance is learned, and which alignment is supplied by engineering or sensor metadata?"
+        },
+        {
+          "title": "Tacinf: A Unified Tactile Infrastructure for Robot Manipulation",
+          "url": "https://arxiv.org/abs/2611.29240v1",
+          "published": "2026-11-22",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Draw the data paths between collection, synthetic data, policy training and evaluation. Separate force compliance from task completion.",
+          "question": "Does agreement in average simulator/robot ranking establish accurate force control on each task?"
+        },
+        {
+          "title": "Ego2Contact: Predicting Touch from Egocentric Human Video for Contact-Rich Robot Manipulation",
+          "url": "https://arxiv.org/abs/2610.22932v1",
+          "published": "2026-10-16",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Track measured glove signals, predicted contact and robot-policy inputs. Identify where the human-to-robot mapping is learned or calibrated.",
+          "question": "What control isolates useful tactile prediction from merely adding another visual feature?"
+        },
+        {
+          "title": "T-Rex: Tactile-Reactive Dexterous Manipulation",
+          "url": "https://arxiv.org/abs/2606.17055v1",
+          "published": "2026-06-15",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Inspect the temporal representation, action update rate and tactile ablation. Compare latency and contact response with visual task success.",
+          "question": "Does the reported benefit come from information content, reaction speed or both?"
+        }
+      ]
     },
     {
-      "slug": "book/embodied-ai-paper-reading/02-oopsie-recover",
-      "title": "2. Read a Recovery Mechanism",
-      "description": "Track corrective supervision and test where a correction transfers.",
+      "slug": "book/embodied-ai-paper-reading/02-recovery-correction-and-retention",
+      "title": "2. Recovery, Correction and Retention",
+      "description": "What evidence separates recovery learning from a retry or a better recovery trigger?",
       "group": "book",
-      "source": "courses/paper-reading/02-oopsie-recover.md",
+      "source": "courses/paper-reading/02-recovery-correction-and-retention.md",
       "course": "embodied-ai-paper-reading",
       "lesson": 2,
-      "paper": {
-        "title": "OopsieRecover: Learning Transferable VLA Corrections from Semantic Interventions",
-        "url": "https://arxiv.org/abs/2611.08462v1",
-        "published": "2026-11-05",
-        "version": "v1",
-        "status": "arXiv preprint",
-        "verified": "2026-12-05"
-      },
       "aliases": [
+        "02-oopsie-recover",
         "01-dagger"
       ],
       "practice": {
         "mission": "grasp",
-        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
-      }
+        "focus": "Use a frozen hand-written program to illustrate the weekly comparison question: What evidence separates recovery learning from a retry or a better recovery trigger? Keep its kinematic evidence separate from the five reviewed methods."
+      },
+      "papers": [
+        {
+          "title": "OopsieRecover: Learning Transferable VLA Corrections from Semantic Interventions",
+          "url": "https://arxiv.org/abs/2611.08462v1",
+          "published": "2026-11-05",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Trace corrective examples into the retained costs or representations. Distinguish corrective data, semantic inference and policy changes.",
+          "question": "What new failure would falsify the claimed transfer of a correction?"
+        },
+        {
+          "title": "RePO-VLA: Recovery-Driven Policy Optimization for Vision-Language-Action Models",
+          "url": "https://arxiv.org/abs/2605.09410v1",
+          "published": "2026-05-10",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Inspect recovery-aware slicing, progress supervision and policy refinement. Write down which trajectory prefixes and suffixes enter each objective.",
+          "question": "Could a gain be explained by more corrective data rather than the proposed training mechanism?"
+        },
+        {
+          "title": "Imagining Recovery: Inference-Time Counterfactual Realignment for Vision-Language-Action Models",
+          "url": "https://arxiv.org/abs/2608.14822v1",
+          "published": "2026-08-14",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Track the trigger, imagined continuation and physical realignment action. Count model calls and the observations used to decide recovery.",
+          "question": "What remains autonomous if the trigger or viable state is supplied externally?"
+        },
+        {
+          "title": "RECALL: Recovery Experience Collection for Active Lifelong Learning in Vision-Language-Action Models",
+          "url": "https://arxiv.org/abs/2606.23617v1",
+          "published": "2026-06-22",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Inspect uncertainty-guided demonstration selection and the source-task checks after adaptation. Compare replay and regularization budgets.",
+          "question": "Can better target recovery coexist with worse overall robot capability?"
+        },
+        {
+          "title": "Back to the Familiar Future: Failure Recovery for VLA Policies via Pre-Imagined Milestone Selection",
+          "url": "https://arxiv.org/abs/2606.09258v1",
+          "published": "2026-06-08",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Locate milestone construction and the recoverability selector. Check the evaluation protocol for injected failure timing.",
+          "question": "Would the same comparison hold with an independently learned failure detector?"
+        }
+      ]
     },
     {
-      "slug": "book/embodied-ai-paper-reading/03-diwali",
-      "title": "3. Read a Video-to-Action Learning System",
-      "description": "Audit action supervision and distinguish imagined improvement from fresh execution.",
+      "slug": "book/embodied-ai-paper-reading/03-world-models-and-executable-actions",
+      "title": "3. World Models and Executable Actions",
+      "description": "When does predicting a plausible future help a robot choose a useful physical action?",
       "group": "book",
-      "source": "courses/paper-reading/03-diwali.md",
+      "source": "courses/paper-reading/03-world-models-and-executable-actions.md",
       "course": "embodied-ai-paper-reading",
       "lesson": 3,
-      "paper": {
-        "title": "DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play",
-        "url": "https://arxiv.org/abs/2611.24836v1",
-        "published": "2026-11-18",
-        "version": "v1",
-        "status": "arXiv preprint",
-        "verified": "2026-12-05"
-      },
       "aliases": [
+        "03-diwali",
         "06-dreamer"
       ],
       "practice": {
-        "mission": "variation",
-        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
-      }
+        "mission": "clearance",
+        "focus": "Use a frozen hand-written program to illustrate the weekly comparison question: When does predicting a plausible future help a robot choose a useful physical action? Keep its kinematic evidence separate from the five reviewed methods."
+      },
+      "papers": [
+        {
+          "title": "DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play",
+          "url": "https://arxiv.org/abs/2611.24836v1",
+          "published": "2026-11-18",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Separate the inverse model, action decoder, world-model training and imagined policy updates. Mark every source of robot action labels.",
+          "question": "Which part of the system remains action-supervised even when the human video is action-free?"
+        },
+        {
+          "title": "Simulator-as-Proxy World Model for Robot Manipulation",
+          "url": "https://arxiv.org/abs/2611.32786v1",
+          "published": "2026-11-24",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Inspect the frozen-object intervention and compare simulated state with the rendered video. Identify what the video model can ignore.",
+          "question": "Can a plausible pickup video be inconsistent with the supplied object-state trajectory?"
+        },
+        {
+          "title": "Qwen-RobotWorld Technical Report: Unifying Embodied World Modeling through Language-Conditioned Video Generation",
+          "url": "https://arxiv.org/abs/2606.17030v1",
+          "published": "2026-06-15",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Inspect the language/action encoding and separate video quality, evaluation proxies and downstream control experiments.",
+          "question": "When is a language-conditioned future a controllable simulator rather than a plausible forecast?"
+        },
+        {
+          "title": "Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts",
+          "url": "https://arxiv.org/abs/2611.28732v1",
+          "published": "2026-11-21",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Read the paired-data construction and contrastive context objective. Inspect tests that change context while avoiding a task-identity shortcut.",
+          "question": "Would a policy that recognizes the task but ignores the demonstrated variation pass the reported test?"
+        },
+        {
+          "title": "World Action Models are Zero-shot Policies",
+          "url": "https://arxiv.org/abs/2602.15922v1",
+          "published": "2026-02-17",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Trace observations to video/action outputs and inspect execution frequency, target exposure and adaptation conditions.",
+          "question": "What evidence distinguishes zero-shot task generalization from few-shot embodiment adaptation?"
+        }
+      ]
     },
     {
-      "slug": "book/embodied-ai-paper-reading/04-relate2act",
-      "title": "4. Read a Long-Horizon Policy",
-      "description": "Separate object grounding, progress tracking and physical control.",
+      "slug": "book/embodied-ai-paper-reading/04-long-horizon-and-coordinated-control",
+      "title": "4. Long-Horizon and Coordinated Control",
+      "description": "Which mechanism keeps a robot on the correct stage over a long manipulation task?",
       "group": "book",
-      "source": "courses/paper-reading/04-relate2act.md",
+      "source": "courses/paper-reading/04-long-horizon-and-coordinated-control.md",
       "course": "embodied-ai-paper-reading",
       "lesson": 4,
-      "paper": {
-        "title": "Relate2Act: A Relationship-Conditioned Policy for Long-Horizon Manipulation",
-        "url": "https://arxiv.org/abs/2612.02433v1",
-        "published": "2026-12-01",
-        "version": "v1",
-        "status": "arXiv preprint",
-        "verified": "2026-12-05"
-      },
       "aliases": [
+        "04-relate2act",
         "02-diffusion-policy"
       ],
       "practice": {
         "mission": "sorting",
-        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
-      }
+        "focus": "Use a frozen hand-written program to illustrate the weekly comparison question: Which mechanism keeps a robot on the correct stage over a long manipulation task? Keep its kinematic evidence separate from the five reviewed methods."
+      },
+      "papers": [
+        {
+          "title": "Relate2Act: A Relationship-Conditioned Policy for Long-Horizon Manipulation",
+          "url": "https://arxiv.org/abs/2612.02433v1",
+          "published": "2026-12-01",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Identify the active command, source/destination grounding and relation checker. Inspect a novel-combination comparison.",
+          "question": "Can correct geometry with the wrong active relation still produce a plausible action?"
+        },
+        {
+          "title": "PILOT: Guiding Long-Horizon World-Model Planning for Robot Manipulation with Visual Subgoals and Policy Priors",
+          "url": "https://arxiv.org/abs/2610.14335v1",
+          "published": "2026-10-09",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Separate visual-subgoal generation, policy initialization and action-conditioned optimization. Compare the corresponding ablations at equal sampling budgets.",
+          "question": "Which gain persists when optimization is given the same initial action proposals?"
+        },
+        {
+          "title": "LAMP: Long-Horizon Adaptive Manipulation Planning for Multi-Robot Collaboration in Cluttered Space",
+          "url": "https://arxiv.org/abs/2606.29358v1",
+          "published": "2026-06-28",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Inspect the coupled object/robot search and the deferred-evaluation variant. Identify where a learned manipulation model replaces physical computation.",
+          "question": "Which claim depends on the learned surrogate being accurate in cluttered contact configurations?"
+        },
+        {
+          "title": "Temporally Coherent Imitation Learning via Latent Action Flow Matching for Robotic Manipulation",
+          "url": "https://arxiv.org/abs/2601.23087v1",
+          "published": "2026-01-30",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Compare continuous latent flow with the discrete/no-latent variants. Inspect execution smoothness and inference time independently.",
+          "question": "Could lower action jitter make progress slower or hide delayed corrections?"
+        },
+        {
+          "title": "VLCP: Vision Language Control Policy Closed-Loop Code Replanning for Robot Manipulation",
+          "url": "https://arxiv.org/abs/2608.16978v1",
+          "published": "2026-08-17",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Trace generated code, measured feedback and replanning boundaries. Count external calls and time spent between corrections.",
+          "question": "Is the task solved by the model, an engineered control interface or their combination?"
+        }
+      ]
     },
     {
-      "slug": "book/embodied-ai-paper-reading/05-manipscope",
-      "title": "5. Read an Instruction-Following Diagnostic",
-      "description": "Distinguish completing a familiar routine from following the requested goal.",
+      "slug": "book/embodied-ai-paper-reading/05-instruction-fidelity-and-benchmarks",
+      "title": "5. Instruction Fidelity and Robot Benchmarks",
+      "description": "Does a successful rollout show that the robot followed the requested instruction?",
       "group": "book",
-      "source": "courses/paper-reading/05-manipscope.md",
+      "source": "courses/paper-reading/05-instruction-fidelity-and-benchmarks.md",
       "course": "embodied-ai-paper-reading",
       "lesson": 5,
-      "paper": {
-        "title": "ManipScope: A Diagnostic Benchmark for Instruction Following and Generalization in Robotic Manipulation",
-        "url": "https://arxiv.org/abs/2611.27305v1",
-        "published": "2026-11-20",
-        "version": "v1",
-        "status": "arXiv preprint",
-        "verified": "2026-12-05"
-      },
       "aliases": [
+        "05-manipscope",
         "04-openvla"
       ],
       "practice": {
         "mission": "sorting",
-        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
-      }
+        "focus": "Use a frozen hand-written program to illustrate the weekly comparison question: Does a successful rollout show that the robot followed the requested instruction? Keep its kinematic evidence separate from the five reviewed methods."
+      },
+      "papers": [
+        {
+          "title": "ManipScope: A Diagnostic Benchmark for Instruction Following and Generalization in Robotic Manipulation",
+          "url": "https://arxiv.org/abs/2611.27305v1",
+          "published": "2026-11-20",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Read the same-state target reassignment and failure diagnostics. Separate task completion, target choice and motor capability.",
+          "question": "What result would rule out a simple instruction-blind object preference?"
+        },
+        {
+          "title": "RoboInF: A Benchmark for Instruction Fidelity in Robotic Manipulation",
+          "url": "https://arxiv.org/abs/2611.30555v1",
+          "published": "2026-11-23",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Inspect instruction branches and the trajectory/contact checkers. Identify criteria that cannot be decided from the final image.",
+          "question": "Can two successful trajectories differ in whether they followed the requested procedure?"
+        },
+        {
+          "title": "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments",
+          "url": "https://arxiv.org/abs/2610.10409v1",
+          "published": "2026-10-07",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Choose its manipulation subset for this comparison. Inspect tool access, reset conditions, success checks and interaction budgets.",
+          "question": "Could an agent appear stronger simply because its interface supplies more useful state or control primitives?"
+        },
+        {
+          "title": "RoboARCade: Benchmarking Agentic Robot Control",
+          "url": "https://arxiv.org/abs/2611.08209v1",
+          "published": "2026-11-05",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Inspect embodiment coverage, interface comparisons and task traces. Separate stated completion from executable success checks.",
+          "question": "What control isolates memory/reasoning from a more informative or more expensive interface?"
+        },
+        {
+          "title": "Auditing Instruction-Trajectory Mismatches in Multimodal Robot Demonstrations",
+          "url": "https://arxiv.org/abs/2608.07895v1",
+          "published": "2026-08-08",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Inspect mismatch detection, multimodal evidence and counterfactual evaluation. Separate training-data quality from policy capability.",
+          "question": "Would a visually successful but wrongly labelled demonstration pass a success-only data filter?"
+        }
+      ]
     },
     {
-      "slug": "book/embodied-ai-paper-reading/06-iclworld",
-      "title": "6. Read an In-Context Learning Benchmark",
-      "description": "Separate rule recognition, contextual adaptation and successful action.",
+      "slug": "book/embodied-ai-paper-reading/06-in-context-learning-and-memory",
+      "title": "6. In-Context Robot Learning and Memory",
+      "description": "What changes when a robot learns from context without updating its action-policy weights?",
       "group": "book",
-      "source": "courses/paper-reading/06-iclworld.md",
+      "source": "courses/paper-reading/06-in-context-learning-and-memory.md",
       "course": "embodied-ai-paper-reading",
       "lesson": 6,
-      "paper": {
-        "title": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
-        "url": "https://arxiv.org/abs/2611.32649v1",
-        "published": "2026-11-24",
-        "version": "v1",
-        "status": "arXiv preprint",
-        "verified": "2026-12-05"
-      },
       "aliases": [
+        "06-iclworld",
         "05-pi05",
         "08-iclworld"
       ],
       "practice": {
         "mission": "variation",
-        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
-      }
+        "focus": "Use a frozen hand-written program to illustrate the weekly comparison question: What changes when a robot learns from context without updating its action-policy weights? Keep its kinematic evidence separate from the five reviewed methods."
+      },
+      "papers": [
+        {
+          "title": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
+          "url": "https://arxiv.org/abs/2611.32649v1",
+          "published": "2026-11-24",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Compare no-context controls, rule variants and transfer levels. Inspect robot tasks rather than importing digital-agent scores.",
+          "question": "Can correct answers about the rule coexist with failed physical execution?"
+        },
+        {
+          "title": "World In-Context Learning for Agentic Robot Manipulation",
+          "url": "https://arxiv.org/abs/2611.12885v1",
+          "published": "2026-11-09",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Trace demonstration, rehearsal feedback and frozen task memory. Audit what deployment inputs remain available outside simulation.",
+          "question": "Does no gradient update mean no task-specific learning cost or target exposure?"
+        },
+        {
+          "title": "MXI-MemICL: Towards In-Context Robot Manipulation through Self-Retrieved Interaction Memory",
+          "url": "https://arxiv.org/abs/2611.32564v1",
+          "published": "2026-11-24",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Locate the causal encoder, intention query and memory gate. Distinguish training of those components from inference-time memory use.",
+          "question": "Which parameters or artifacts are fixed when the paper calls an evaluation in-context?"
+        },
+        {
+          "title": "Zero-WAM: In-Context World-Action Modeling from Human Videos for Open-Ended Task Generalization",
+          "url": "https://arxiv.org/abs/2608.26103v1",
+          "published": "2026-08-26",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Inspect paired human/robot data generation and the future-chunk objective. Compare prompt-following with task recognition.",
+          "question": "What happens when a visually similar prompt requests a different action order or object role?"
+        },
+        {
+          "title": "In-context Robot Learning Made Simple: A Democratized Recipe for Manipulation Tasks",
+          "url": "https://arxiv.org/abs/2609.38173v1",
+          "published": "2026-09-29",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Read the prompt-ambiguity definition and discrimination tests. Identify which action, semantic, composition or affordance change is evaluated.",
+          "question": "Are the five papers testing the same meaning of in-context learning?"
+        }
+      ]
     },
     {
-      "slug": "book/embodied-ai-paper-reading/07-robograde",
-      "title": "7. Read an Execution-Quality Evaluation",
-      "description": "Audit judging evidence beyond final success.",
+      "slug": "book/embodied-ai-paper-reading/07-reward-models-and-evaluation",
+      "title": "7. Reward Models and Trustworthy Evaluation",
+      "description": "What decision can a learned score reliably support: ranking, completion, progress or control?",
       "group": "book",
-      "source": "courses/paper-reading/07-robograde.md",
+      "source": "courses/paper-reading/07-reward-models-and-evaluation.md",
       "course": "embodied-ai-paper-reading",
       "lesson": 7,
-      "paper": {
-        "title": "RoboGrade: Measuring Robotic Execution Quality Beyond Binary Success",
-        "url": "https://arxiv.org/abs/2611.40931v1",
-        "published": "2026-11-30",
-        "version": "v1",
-        "status": "arXiv preprint",
-        "verified": "2026-12-05"
-      },
       "aliases": [
+        "07-robograde",
         "07-robotwin"
       ],
       "practice": {
-        "mission": "clearance",
-        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
-      }
+        "mission": "precision",
+        "focus": "Use a frozen hand-written program to illustrate the weekly comparison question: What decision can a learned score reliably support: ranking, completion, progress or control? Keep its kinematic evidence separate from the five reviewed methods."
+      },
+      "papers": [
+        {
+          "title": "RoboGrade: Measuring Robotic Execution Quality Beyond Binary Success",
+          "url": "https://arxiv.org/abs/2611.40931v1",
+          "published": "2026-11-30",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Inspect annotation dimensions and the aggregate score. Compare component judgments with pairwise human preferences.",
+          "question": "Can a single scalar rank conceal a decisive harmful event?"
+        },
+        {
+          "title": "RoboReward: General-Purpose Vision-Language Reward Models for Robotics",
+          "url": "https://arxiv.org/abs/2601.00675v1",
+          "published": "2026-01-02",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Trace negative/near-miss construction and reward-model splits. Separate offline scoring accuracy from actual policy-learning gains.",
+          "question": "Could temporally clipped successful videos fail to represent real physical failure modes?"
+        },
+        {
+          "title": "Robotic Reward Models in the Foundation-Model Era",
+          "url": "https://arxiv.org/abs/2611.20741v1",
+          "published": "2026-11-16",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Use the semantic taxonomy to classify all five readings. Inspect the task-state versus chronology contrasts and missing-view tests.",
+          "question": "Can good whole-episode ranking justify dense step-by-step credit assignment?"
+        },
+        {
+          "title": "Intrinsic Robot Rewarding: Reusing VLA Representations for Autonomous Evaluation and Policy Improvement",
+          "url": "https://arxiv.org/abs/2609.17115v1",
+          "published": "2026-09-15",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Locate the reference bank and scoring rule. Separate a proposed improvement pathway from an executed closed-loop learning experiment.",
+          "question": "Which task changes break an endpoint-similarity reward even when image features are stable?"
+        },
+        {
+          "title": "ReCoVLA: VLM-Guided Reward Compilation for Failure Recovery in Vision-Language-Action Policies",
+          "url": "https://arxiv.org/abs/2606.09630v1",
+          "published": "2026-06-08",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Trace the failure descriptor, reward mask, residual-policy training and deployment interface. Identify privileged simulator signals.",
+          "question": "Does freezing the base VLA mean the recovery system itself is training-free?"
+        }
+      ]
     },
     {
-      "slug": "book/embodied-ai-paper-reading/08-loopengine",
-      "title": "8. Read a Policy-Improvement Loop",
-      "description": "Separate a better policy from a learned improvement procedure.",
+      "slug": "book/embodied-ai-paper-reading/08-autonomous-improvement-and-research",
+      "title": "8. Autonomous Improvement and Research Claims",
+      "description": "What changes and transfers when a robot system improves over repeated experience?",
       "group": "book",
-      "source": "courses/paper-reading/08-loopengine.md",
+      "source": "courses/paper-reading/08-autonomous-improvement-and-research.md",
       "course": "embodied-ai-paper-reading",
       "lesson": 8,
-      "paper": {
-        "title": "LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts",
-        "url": "https://arxiv.org/abs/2612.06147v1",
-        "published": "2026-12-03",
-        "version": "v1",
-        "status": "arXiv preprint",
-        "verified": "2026-12-05"
-      },
-      "aliases": [],
+      "aliases": [
+        "08-loopengine"
+      ],
       "practice": {
         "mission": "variation",
-        "focus": "Use the browser trace to illustrate the diagnostic question in this lesson. Identify exactly which paper components the exercise omits."
-      }
+        "focus": "Use a frozen hand-written program to illustrate the weekly comparison question: What changes and transfers when a robot system improves over repeated experience? Keep its kinematic evidence separate from the five reviewed methods."
+      },
+      "papers": [
+        {
+          "title": "LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts",
+          "url": "https://arxiv.org/abs/2612.06147v1",
+          "published": "2026-12-03",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Inspect grouped outcome comparisons and previous-round feedback. Track collection, optimization and evaluator access across rounds.",
+          "question": "Does improved policy performance show that the improvement procedure itself became better?"
+        },
+        {
+          "title": "ReSkill: Selective Self-Improvement for Robot Manipulation",
+          "url": "https://arxiv.org/abs/2611.10510v1",
+          "published": "2026-11-07",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Close reading",
+          "focus": "Trace task-graph failure localization, candidate revisions and adoption tests. Separate development-set gains from later-task reuse.",
+          "question": "Can local test passes accumulate without improving full-task execution?"
+        },
+        {
+          "title": "Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware",
+          "url": "https://arxiv.org/abs/2611.39816v1",
+          "published": "2026-11-29",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Identify the hardware-design representation, feedback loop and family-level reuse tests. Count redesign and physical evaluation cost.",
+          "question": "Does repeated redesign establish a generally improved redesign procedure?"
+        },
+        {
+          "title": "How Far Can a Robot Agent Recursively Improve Its Own Harness?",
+          "url": "https://arxiv.org/abs/2611.39595v1",
+          "published": "2026-11-29",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Inspect proposer rules, adoption gates, held-out task families and uncertainty across runs. Read the unresolved or negative findings.",
+          "question": "Is an apparent gain due to body knowledge, request economy or procedure improvement?"
+        },
+        {
+          "title": "What Stops Recursive Self-Improvement in Robotics? Lessons from 123 Rounds of Agentic Skill Discovery",
+          "url": "https://arxiv.org/abs/2609.31760v1",
+          "published": "2026-09-23",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-06",
+          "readingMode": "Comparison reading",
+          "focus": "Reconstruct evaluator weaknesses, early-stage evidence concentration and retained-memory failure. Track the final task outcome.",
+          "question": "Which full-task check would have detected that many locally accepted changes were not adding up?"
+        }
+      ]
     }
   ]
 }

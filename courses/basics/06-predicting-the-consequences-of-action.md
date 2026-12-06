@@ -175,6 +175,6 @@ Explain a model-based movement using the model’s inputs and outputs, fitting d
 
 ## Optional deeper reading
 
-[MuJoCo’s computation documentation](https://mujoco.readthedocs.io/en/stable/computation/) is an optional technical reference for physical modeling. The [recent world-model reading guide](../paper-reading/03-diwali.md) examines a much larger learning system; this lesson’s arithmetic does not reproduce it.
+[MuJoCo’s computation documentation](https://mujoco.readthedocs.io/en/stable/computation/) is an optional technical reference for physical modeling. The [recent world-model reading guide](../paper-reading/03-world-models-and-executable-actions.md) examines a much larger learning system; this lesson’s arithmetic does not reproduce it.
 
 [Original extended notes](../../chapters/06-predicting-the-consequences-of-action.md) provide additional discussion. The explanation, calculations and questions above stand on their own; software exercises remain separate lab activities.
