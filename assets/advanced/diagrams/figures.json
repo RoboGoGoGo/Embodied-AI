@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "data_sha256": "f082a6e6bf71cbee616bbc546d024af1bde4338cdd32f66f2654d20909718d7d",
+  "generator_sha256": "76c5523d469c3b2568d43f56545b617e73d07f4feb5ddc220e6c15399cc23069",
+  "figures": [
+    {
+      "week": 1,
+      "file": "01-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 56041,
+      "sha256": "d1aac661b00f9435d2585d700e1b34ecd7c1130624ca6db3f17beefbcd4cb694",
+      "description": "A belief update separates dynamics prediction from measurement correction; duplicated frames are not independent evidence."
+    },
+    {
+      "week": 1,
+      "file": "01-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 70863,
+      "sha256": "5ffe6fce9555bb6efb083a9f41ffdfb42882c7190deb12e45ca69beda495a8d6",
+      "description": "The exact fixed-bit Bayesian posterior changes over four independent readings under a known 0.8-accurate observation model."
+    },
+    {
+      "week": 2,
+      "file": "02-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 65628,
+      "sha256": "67cc4bd44177e15c536f03052bb8c3b6b4090d8b39de7846a27fce391a7ff763",
+      "description": "The filter propagates uncertainty under a declared noise model; biased calibration is a different error source."
+    },
+    {
+      "week": 2,
+      "file": "02-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 70597,
+      "sha256": "1864ec43345eb0ea112392c366049070c868a968b094efdb3e6c6b06c0a9d8b6",
+      "description": "Four executed scalar Kalman updates show posterior means and model-based plus-or-minus-one-standard-deviation bars."
+    },
+    {
+      "week": 3,
+      "file": "03-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 68208,
+      "sha256": "6032f2a015fd73cb7fce8bbf6887bd1e1e98d481a107801e41c0afa41bd5c7a9",
+      "description": "An unconstrained Riccati solution can violate action bounds; saturation and constrained optimization have different meanings."
+    },
+    {
+      "week": 3,
+      "file": "03-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 76253,
+      "sha256": "7b58547bdca875d3a6ccd901c9f93ede18fc33da1e32f365424fd55ad04bdec0",
+      "description": "A saturated finite-horizon scalar LQR controller reduces observed state error; this is not a constrained-optimal solution."
+    },
+    {
+      "week": 4,
+      "file": "04-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 66789,
+      "sha256": "bfbfa93c504c6400ade51fbd003cbb4e4ae4b0475b8b56f0baeeeeb6536bb683",
+      "description": "A recurrent state can retain an earlier cue that a current-observation classifier cannot recover."
+    },
+    {
+      "week": 4,
+      "file": "04-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 85627,
+      "sha256": "22a8f516fdfb7bb29d05a79a2137bb39c77368f8e90a0d6fd076e58f0b818350",
+      "description": "An executed recurrent hidden-cue learner reduces training loss on two repeated six-step patterns; no unseen visual task is tested."
+    },
+    {
+      "week": 5,
+      "file": "05-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 71687,
+      "sha256": "41b5a7f56f6ea17945e6c501ea0b720843b6cc06a74f5719b424144f2819e125",
+      "description": "Bootstrapped advantages depend on genuine termination masks and a declared rollout boundary."
+    },
+    {
+      "week": 5,
+      "file": "05-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 79379,
+      "sha256": "27999fdc7e11589dbec6a03a258dfabae508ddee27110b1809c796036a3ba09c",
+      "description": "A short neural PPO inspection run changes frozen-evaluation return on 128 scalar-integrator resets under one training seed."
+    },
+    {
+      "week": 6,
+      "file": "06-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 68789,
+      "sha256": "4037a223a8ca818b4bc9403e2b39c33abdc02395947ddca733c0af15ba096b89",
+      "description": "PPO reuses on-policy rollouts with stored old densities, measured divergence and independent frozen evaluation."
+    },
+    {
+      "week": 6,
+      "file": "06-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 74179,
+      "sha256": "ef0eeb0812221308f5deaa25d7ee5e2ffd30898209ee770b60dd110b3863f589",
+      "description": "An executed neural PPO curve reports frozen-evaluation return against environment transitions for a single training seed."
+    },
+    {
+      "week": 7,
+      "file": "07-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 63677,
+      "sha256": "f2d089ff84f84d30a4c9b1342ca4c6e28e4ad541a420013c85fcf8c91ffae8f9",
+      "description": "SAC separates detached critic targets from differentiable action-to-value gradients and slowly averaged target weights."
+    },
+    {
+      "week": 7,
+      "file": "07-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 78450,
+      "sha256": "b5019a3fb6ea54618b41b4353ab3c4753f50e8dcf2d9424ad9e8596201170d9b",
+      "description": "An executed SAC curve reports frozen-evaluation return against optimization updates in the fully observed scalar plant."
+    },
+    {
+      "week": 8,
+      "file": "08-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 64763,
+      "sha256": "5a7eace53810ee555714cc592e2060009927c7108cf773947bb5461848706395",
+      "description": "IQL uses dataset action values during fitting; coverage and function approximation still limit generalization."
+    },
+    {
+      "week": 8,
+      "file": "08-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 74569,
+      "sha256": "b272c5956860dc3cb6645295b6e98b000f4a96726ef3398f7ed41be2e2de1afe",
+      "description": "An executed IQL curve reports frozen-evaluation return after updates on the fixed 640-transition authored reach dataset."
+    },
+    {
+      "week": 9,
+      "file": "09-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 70662,
+      "sha256": "0f53be5a1ac38861b8cc30d7a6e749a7c28033322f81c38cf6e391b7726015ed",
+      "description": "The conditional-flow lab trains a velocity field and samples with an explicit numerical solver; it is not a diffusion reproduction."
+    },
+    {
+      "week": 9,
+      "file": "09-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 83077,
+      "sha256": "1bb44d59a9c3aff0db80eab672bb8ac08dec7c7aca6f0b0407c039ee95073da7",
+      "description": "Conditional flow training loss decreases on authored four-action chunks; separate samples use forty explicit Euler steps."
+    },
+    {
+      "week": 10,
+      "file": "10-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 68935,
+      "sha256": "1fc8b40c036d0bc03a184c6a0eb2bde4ae9888e1213c456486256d347dac95b0",
+      "description": "A low-rank adapter changes a mapping while preserving frozen weights; tensor compatibility alone does not establish robot compatibility."
+    },
+    {
+      "week": 10,
+      "file": "10-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 85369,
+      "sha256": "aea91c3795351db5b5e4ba183f9ecee9bafcd9b4b1bcf30ed877e8875c25979d",
+      "description": "A rank-one adapter learns an authored action mapping while base weights stay frozen; no pretrained vision-language model is used."
+    },
+    {
+      "week": 11,
+      "file": "11-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 67909,
+      "sha256": "0f67b70a1acc4dfc679a9731a00a4828feea6215c162125c9b8e4ea48426c4dd",
+      "description": "A reconstruction-trained latent model supplies a one-step grid planner, with measured trajectories under nominal and changed dynamics."
+    },
+    {
+      "week": 11,
+      "file": "11-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 99832,
+      "sha256": "7a4c99432ffb5a9d339e0850c1bd5812115aacadd899c90bc3b89b1beea04dc5",
+      "description": "A frozen learned latent model replans in nominal and reduced-action-gain scalar dynamics; plotted states are executed observations."
+    },
+    {
+      "week": 12,
+      "file": "12-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 66614,
+      "sha256": "117152cae697057fa6b9f784527da12c0358794541a09c3717cec231bdf67b2e",
+      "description": "A larger probe increases Gaussian-model information but also consumes a separately declared physical or interaction cost."
+    },
+    {
+      "week": 12,
+      "file": "12-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 77716,
+      "sha256": "9faeff5bb9616d5ca26274990b0da935515e60cdd61162ba271c652ab3edfa6c",
+      "description": "Posterior action-gain variance shrinks under an authored sequence of two small probes and four larger linear-Gaussian probes."
+    },
+    {
+      "week": 13,
+      "file": "13-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 70246,
+      "sha256": "ec2cc87848cdc1ed8c9a6f35871fcc6f83472b9dc9685018056f48f414d1f41d",
+      "description": "Cross-body claims need actual embodiment changes and exposure accounting; the CPU reference is context-conditioned regression."
+    },
+    {
+      "week": 13,
+      "file": "13-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 80964,
+      "sha256": "9e6a8a73fb92205eb030b24b90e981fd86ed349cf48f769c047edb61f6eb043a",
+      "description": "Target-only and replay adaptation report both source and target synthetic regression errors with an explicitly unequal example budget."
+    },
+    {
+      "week": 14,
+      "file": "14-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 80050,
+      "sha256": "b3a47f63eda8a5fd75c4246105ea892d6403732c29fe3d0598da433aadc0f75a",
+      "description": "Replay and target-only updates can use different example budgets; the retention comparison discloses that difference."
+    },
+    {
+      "week": 14,
+      "file": "14-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 80599,
+      "sha256": "71fbf85bbe5194de6a966147a11f5fc4f649fcf50a6eb066a1d786e588dca7c1",
+      "description": "The retained source and target errors compare target-only adaptation with source replay; equal steps do not imply equal processed data."
+    },
+    {
+      "week": 15,
+      "file": "15-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 66864,
+      "sha256": "3419fc47a9aedfa9438fe50cb6956d12c1d41d69ce3095585e3c1c760274a509",
+      "description": "A retained learning-rate choice is tested later with its selection overhead included; it is not recursive robot improvement."
+    },
+    {
+      "week": 15,
+      "file": "15-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 72303,
+      "sha256": "136700325533a866474fbf1ed429bb3e6607e5887e51372c1f466dd4d49f0dbb",
+      "description": "A learning rate selected on an earlier mapping helps one later mapping and hurts another relative to the fixed-rate control."
+    },
+    {
+      "week": 16,
+      "file": "16-mechanism.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 68213,
+      "sha256": "109c1d9ae82ce04f9824c3072e1142dd4c17eaa7958bf8fc3181ac0ecca129c0",
+      "description": "Independent training seeds, evaluation resets and distinct target tasks are separate units of experimental evidence."
+    },
+    {
+      "week": 16,
+      "file": "16-example.png",
+      "width": 1040,
+      "height": 940,
+      "bytes": 68806,
+      "sha256": "943666155477c5ac59d2cf21910399de59ab444ac39a3a42d3b188d39dc3d3af",
+      "description": "Three independently trained neural PPO candidates are compared with their initial actors on fresh same-dynamics scalar resets."
+    }
+  ]
+}

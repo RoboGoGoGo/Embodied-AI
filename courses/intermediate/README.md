@@ -61,4 +61,4 @@ Submit a reproducible bundle containing task and robot interfaces, hypothesis, c
 
 ## Progression to Advanced
 
-Intermediate establishes explicit interfaces and small implementations of imitation, temporal-difference learning, policy gradients and model fitting/planning. Advanced can develop neural actor–critic algorithms such as PPO/SAC, offline learning, deeper estimation and control, latent models and cross-task adaptation. Those are a proposed later revision; the current Advanced course emphasizes research-study design.
+Intermediate establishes explicit interfaces and small implementations of imitation, temporal-difference learning, policy gradients and model fitting/planning. The 16-week graduate Advanced course develops neural actor–critic algorithms (PPO/SAC), offline IQL, deeper estimation and control, action generation, latent models and cross-task adaptation. It includes isolated CPU PyTorch reference labs, derivations and research comparisons; native robot and pretrained-model extensions have separate evidence requirements.

@@ -1,0 +1,50 @@
+{
+  "checked_at_utc": "2026-12-06T11:29:29.642005+00:00",
+  "course": "embodied-ai-advanced",
+  "weeks": 16,
+  "figures": 32,
+  "numerical_python_examples": 32,
+  "legacy_lesson_aliases": 6,
+  "graduate_math_expressions": 36,
+  "source_python_tests": 41,
+  "source_python_skipped": 0,
+  "browser_engine_node_tests": 5,
+  "all_courses_verified_snippets": 84,
+  "python": "3.12.16",
+  "torch": "2.9.1+cpu",
+  "source_sha256": "e3ade0beb1b51631a1a15074b682d58fc4f4fe485e1991e5578e8168a1983831",
+  "executed_reference_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "capstone_training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "evidence_scope": "Small CPU teaching experiments; no native simulator/hardware or pretrained VLA results. Procedure-selection result is mixed and retained.",
+  "checkpoint_scope": "Model and available optimizer state for inspection; no complete resume path.",
+  "commands": [
+    "python -B -m unittest discover -s labs -q",
+    "node --test labs/test_robot_workbench.mjs",
+    "python3 -B tools/check_basics_snippets.py",
+    "python3 -B tools/check_intermediate_snippets.py",
+    "python3 -B tools/check_graduate_snippets.py",
+    "python -B tools/run_graduate_reference.py",
+    "python tools/render_graduate_diagrams.py"
+  ]
+}

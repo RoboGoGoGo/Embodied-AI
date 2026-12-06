@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "course": "embodied-ai-advanced",
+  "weeks": [
+    {
+      "week": 1,
+      "slug": "01-decide-with-incomplete-observations",
+      "title": "Make Decisions with Incomplete Robot Observations",
+      "summary": "Derive a belief update and identify which observations are available when a robot acts.",
+      "mechanism": [
+        "Available sensor history",
+        "Predict hidden state",
+        "Condition on new evidence"
+      ],
+      "figures": [
+        "A belief update separates dynamics prediction from measurement correction; duplicated frames are not independent evidence.",
+        "The exact fixed-bit Bayesian posterior changes over four independent readings under a known 0.8-accurate observation model."
+      ]
+    },
+    {
+      "week": 2,
+      "slug": "02-estimate-state-from-sensors",
+      "title": "Estimate Robot State from Imperfect Sensors",
+      "summary": "Derive Gaussian filtering, linearize a nonlinear sensor and test consistency under calibration error.",
+      "mechanism": [
+        "Motion and covariance prediction",
+        "Innovation and Kalman gain",
+        "Mean and Joseph covariance update"
+      ],
+      "figures": [
+        "The filter propagates uncertainty under a declared noise model; biased calibration is a different error source.",
+        "Four executed scalar Kalman updates show posterior means and model-based plus-or-minus-one-standard-deviation bars."
+      ]
+    },
+    {
+      "week": 3,
+      "slug": "03-control-under-physical-constraints",
+      "title": "Control Motion Under Physical Constraints",
+      "summary": "Derive finite-horizon LQR, formulate constrained MPC and diagnose actuator saturation.",
+      "mechanism": [
+        "Linearize robot dynamics",
+        "Backward quadratic optimization",
+        "Execute a bounded action and observe"
+      ],
+      "figures": [
+        "An unconstrained Riccati solution can violate action bounds; saturation and constrained optimization have different meanings.",
+        "A saturated finite-horizon scalar LQR controller reduces observed state error; this is not a constrained-optimal solution."
+      ]
+    },
+    {
+      "week": 4,
+      "slug": "04-learn-decision-representations",
+      "title": "Learn Representations That Support Robot Decisions",
+      "summary": "Train recurrent state on a hidden-cue task and separate prediction, representation and control evidence.",
+      "mechanism": [
+        "Early cue and later observations",
+        "Recurrent hidden-state update",
+        "Predict information needed for action"
+      ],
+      "figures": [
+        "A recurrent state can retain an earlier cue that a current-observation classifier cannot recover.",
+        "An executed recurrent hidden-cue learner reduces training loss on two repeated six-step patterns; no unseen visual task is tested."
+      ]
+    },
+    {
+      "week": 5,
+      "slug": "05-stabilize-neural-learning",
+      "title": "Stabilize Neural Robot Learning",
+      "summary": "Derive actor–critic estimators, implement GAE and diagnose neural optimization before scaling.",
+      "mechanism": [
+        "Reward and fitted value estimates",
+        "Temporal residuals and GAE",
+        "Detached targets and actor gradients"
+      ],
+      "figures": [
+        "Bootstrapped advantages depend on genuine termination masks and a declared rollout boundary.",
+        "A short neural PPO inspection run changes frozen-evaluation return on 128 scalar-integrator resets under one training seed."
+      ]
+    },
+    {
+      "week": 6,
+      "slug": "06-improve-policy-with-ppo",
+      "title": "Improve a Robot Policy with PPO",
+      "summary": "Train a bounded neural policy with PPO-Clip, a value critic and on-policy rollout diagnostics.",
+      "mechanism": [
+        "Collect with frozen old actor",
+        "Signed clipped policy surrogate",
+        "Update actor and critic; evaluate"
+      ],
+      "figures": [
+        "PPO reuses on-policy rollouts with stored old densities, measured divergence and independent frozen evaluation.",
+        "An executed neural PPO curve reports frozen-evaluation return against environment transitions for a single training seed."
+      ]
+    },
+    {
+      "week": 7,
+      "slug": "07-learn-control-with-sac",
+      "title": "Learn Continuous Robot Control with SAC",
+      "summary": "Train an entropy-regularized actor with replay, twin critics and slowly updated target networks.",
+      "mechanism": [
+        "Retain observed transitions",
+        "Fit twin soft-value critics",
+        "Reparameterized bounded actor update"
+      ],
+      "figures": [
+        "SAC separates detached critic targets from differentiable action-to-value gradients and slowly averaged target weights.",
+        "An executed SAC curve reports frozen-evaluation return against optimization updates in the fully observed scalar plant."
+      ]
+    },
+    {
+      "week": 8,
+      "slug": "08-learn-from-collected-experience",
+      "title": "Learn from Previously Collected Robot Experience",
+      "summary": "Fit IQL value, critic and policy objectives while auditing dataset support and evaluation exposure.",
+      "mechanism": [
+        "Fixed behavior dataset",
+        "Expectile value and Bellman fit",
+        "Advantage-weighted action likelihood"
+      ],
+      "figures": [
+        "IQL uses dataset action values during fitting; coverage and function approximation still limit generalization.",
+        "An executed IQL curve reports frozen-evaluation return after updates on the fixed 640-transition authored reach dataset."
+      ]
+    },
+    {
+      "week": 9,
+      "slug": "09-generate-action-sequences",
+      "title": "Generate Coordinated Action Sequences",
+      "summary": "Derive denoising and flow objectives, train a conditional chunk generator and budget replanning latency.",
+      "mechanism": [
+        "Noise, target context and time",
+        "Learn conditional path velocity",
+        "Integrate a coordinated action chunk"
+      ],
+      "figures": [
+        "The conditional-flow lab trains a velocity field and samples with an explicit numerical solver; it is not a diffusion reproduction.",
+        "Conditional flow training loss decreases on authored four-action chunks; separate samples use forty explicit Euler steps."
+      ]
+    },
+    {
+      "week": 10,
+      "slug": "10-adapt-foundation-policies",
+      "title": "Adapt Multimodal Robot Foundation Policies",
+      "summary": "Audit vision-language-action interfaces and train a low-rank action adapter with a frozen reference path.",
+      "mechanism": [
+        "Declared model/action contract",
+        "Frozen base plus low-rank residual",
+        "Decode and test physical action units"
+      ],
+      "figures": [
+        "A low-rank adapter changes a mapping while preserving frozen weights; tensor compatibility alone does not establish robot compatibility.",
+        "A rank-one adapter learns an authored action mapping while base weights stay frozen; no pretrained vision-language model is used."
+      ]
+    },
+    {
+      "week": 11,
+      "slug": "11-learn-models-for-planning",
+      "title": "Learn Predictive Models for Robot Planning",
+      "summary": "Train a latent transition with reconstruction, plan through its predictions and test changed dynamics.",
+      "mechanism": [
+        "Encode and reconstruct state",
+        "Learn latent action transition",
+        "Plan through predictions; observe again"
+      ],
+      "figures": [
+        "A reconstruction-trained latent model supplies a one-step grid planner, with measured trajectories under nominal and changed dynamics.",
+        "A frozen learned latent model replans in nominal and reduced-action-gain scalar dynamics; plotted states are executed observations."
+      ]
+    },
+    {
+      "week": 12,
+      "slug": "12-choose-informative-experience",
+      "title": "Choose Informative Robot Experience",
+      "summary": "Compute information gain for a robot probe and separate identification from unsupervised skill discovery.",
+      "mechanism": [
+        "Prior over unknown action gain",
+        "Probe and observe displacement",
+        "Posterior precision and probe cost"
+      ],
+      "figures": [
+        "A larger probe increases Gaussian-model information but also consumes a separately declared physical or interaction cost.",
+        "Posterior action-gain variance shrinks under an authored sequence of two small probes and four larger linear-Gaussian probes."
+      ]
+    },
+    {
+      "week": 13,
+      "slug": "13-transfer-between-robots",
+      "title": "Transfer Skills Across Robots and Environments",
+      "summary": "Declare embodiment changes, adaptation budgets and target exposure before claiming transfer.",
+      "mechanism": [
+        "Source candidate and body contract",
+        "Budgeted target adaptation",
+        "Target acquisition and source retention"
+      ],
+      "figures": [
+        "Cross-body claims need actual embodiment changes and exposure accounting; the CPU reference is context-conditioned regression.",
+        "Target-only and replay adaptation report both source and target synthetic regression errors with an explicitly unequal example budget."
+      ]
+    },
+    {
+      "week": 14,
+      "slug": "14-retain-skills-while-learning",
+      "title": "Retain Skills While Learning New Ones",
+      "summary": "Measure interference and retention, then compare replay with declared memory and optimization costs.",
+      "mechanism": [
+        "Source skill and retained examples",
+        "Target gradients with or without replay",
+        "Measure old and new task performance"
+      ],
+      "figures": [
+        "Replay and target-only updates can use different example budgets; the retention comparison discloses that difference.",
+        "The retained source and target errors compare target-only adaptation with source replay; equal steps do not imply equal processed data."
+      ]
+    },
+    {
+      "week": 15,
+      "slug": "15-evaluate-improvement-procedures",
+      "title": "Evaluate Autonomous Improvement Procedures",
+      "summary": "Freeze a procedure selected on earlier experience, test later acquisition and account for selection overhead.",
+      "mechanism": [
+        "Earlier task procedure selection",
+        "Freeze the retained learning rule",
+        "Evaluate acquisition on later tasks"
+      ],
+      "figures": [
+        "A retained learning-rate choice is tested later with its selection overhead included; it is not recursive robot improvement.",
+        "A learning rate selected on an earlier mapping helps one later mapping and hurts another relative to the fixed-rate control."
+      ]
+    },
+    {
+      "week": 16,
+      "slug": "16-defend-reproducible-study",
+      "title": "Defend a Reproducible Robot-Learning Study",
+      "summary": "Execute a multi-seed neural baseline, audit exact candidates and defend a controlled research protocol.",
+      "mechanism": [
+        "Freeze question, controls and budget",
+        "Train independent seeded candidates",
+        "Retain identities and defend evidence"
+      ],
+      "figures": [
+        "Independent training seeds, evaluation resets and distinct target tasks are separate units of experimental evidence.",
+        "Three independently trained neural PPO candidates are compared with their initial actors on fresh same-dynamics scalar resets."
+      ]
+    }
+  ]
+}

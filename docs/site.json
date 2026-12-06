@@ -24,7 +24,7 @@
       ],
       "status": "First teaching edition",
       "presentation": "illustrated",
-      "studyTime": "About 5\u20137 hours across ten lessons and a synthesis exercise; self-paced."
+      "studyTime": "About 5–7 hours across ten lessons and a synthesis exercise; self-paced."
     },
     {
       "id": "embodied-ai-intermediate",
@@ -54,30 +54,43 @@
       "status": "First teaching edition",
       "durationWeeks": 16,
       "subtitle": "How Robots Sense, Move and Learn",
-      "studyTime": "16 weeks; about 3 guided hours and 3\u20135 independent hours per week."
+      "studyTime": "16 weeks; about 3 guided hours and 3–5 independent hours per week."
     },
     {
       "id": "embodied-ai-advanced",
       "title": "Embodied AI Advanced",
-      "level": "Advanced",
-      "description": "Design controlled studies of sensing, sequence policies, models, transfer and learning procedures, with explicit resource and evidence boundaries.",
-      "prerequisites": "Complete Intermediate. Comfort with probability, vectors, model fitting and reading learning-system diagrams.",
+      "level": "Graduate",
+      "description": "A 16-week graduate semester on robot decision-making under uncertainty, estimation, control, neural RL, action generation, world models, transfer and reproducible research.",
+      "prerequisites": "Complete Intermediate; linear algebra, multivariable calculus, probability and Python. Basic PyTorch is useful; bridge exercises and an isolated CPU setup are provided.",
       "overview": "book/embodied-ai-advanced",
       "lessons": [
-        "book/embodied-ai-advanced/01-partial-observability",
-        "book/embodied-ai-advanced/02-sequence-policies",
-        "book/embodied-ai-advanced/03-world-model-shift",
-        "book/embodied-ai-advanced/04-transfer-and-retention",
-        "book/embodied-ai-advanced/05-learning-to-improve",
-        "book/embodied-ai-advanced/06-research-capstone"
+        "book/embodied-ai-advanced/01-decide-with-incomplete-observations",
+        "book/embodied-ai-advanced/02-estimate-state-from-sensors",
+        "book/embodied-ai-advanced/03-control-under-physical-constraints",
+        "book/embodied-ai-advanced/04-learn-decision-representations",
+        "book/embodied-ai-advanced/05-stabilize-neural-learning",
+        "book/embodied-ai-advanced/06-improve-policy-with-ppo",
+        "book/embodied-ai-advanced/07-learn-control-with-sac",
+        "book/embodied-ai-advanced/08-learn-from-collected-experience",
+        "book/embodied-ai-advanced/09-generate-action-sequences",
+        "book/embodied-ai-advanced/10-adapt-foundation-policies",
+        "book/embodied-ai-advanced/11-learn-models-for-planning",
+        "book/embodied-ai-advanced/12-choose-informative-experience",
+        "book/embodied-ai-advanced/13-transfer-between-robots",
+        "book/embodied-ai-advanced/14-retain-skills-while-learning",
+        "book/embodied-ai-advanced/15-evaluate-improvement-procedures",
+        "book/embodied-ai-advanced/16-defend-reproducible-study"
       ],
-      "status": "First teaching edition"
+      "status": "First teaching edition",
+      "subtitle": "Learning and Controlling Robots Under Uncertainty",
+      "durationWeeks": 16,
+      "studyTime": "16 weeks; about 3 guided hours and 6–9 independent hours per week. CPU core labs; optional native/GPU extensions require additional resources."
     },
     {
       "id": "embodied-ai-paper-reading",
       "title": "Embodied AI Paper Reading",
       "level": "Reading seminar",
-      "description": "Read eight November\u2013December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
+      "description": "Read eight November–December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
       "prerequisites": "Complete Basics; Intermediate is useful. Read methods, tables and simple mathematical notation.",
       "overview": "book/embodied-ai-paper-reading",
       "lessons": [
@@ -360,7 +373,7 @@
       "lesson": 12,
       "practice": {
         "mission": "reach",
-        "focus": "Specify how a bounded robot command would differ from the Gaussian teaching action; inspect the browser\u2019s waypoint contract without calling it a trained policy."
+        "focus": "Specify how a bounded robot command would differ from the Gaussian teaching action; inspect the browser’s waypoint contract without calling it a trained policy."
       }
     },
     {
@@ -435,89 +448,235 @@
       "course": "embodied-ai-intermediate"
     },
     {
-      "slug": "book/embodied-ai-advanced/01-partial-observability",
-      "title": "1. Partial Observability and Sensor Changes",
-      "description": "Design a belief-state experiment with sensor ablations.",
+      "slug": "book/embodied-ai-advanced/01-decide-with-incomplete-observations",
+      "title": "1. Make Decisions with Incomplete Robot Observations",
+      "description": "Derive a belief update and identify which observations are available when a robot acts.",
       "group": "book",
-      "source": "courses/advanced/01-partial-observability.md",
+      "source": "courses/advanced/01-decide-with-incomplete-observations.md",
       "course": "embodied-ai-advanced",
       "lesson": 1,
-      "lab": "feedback",
       "practice": {
         "mission": "precision",
-        "focus": "Compare uncorrected and calibrated observations. Explain how a known offset differs from an inferred belief state."
-      }
+        "focus": "Use a frozen hand-written program to examine derive a belief update and identify which observations are available when a robot acts. Keep the browser trace separate from the neural CPU lab."
+      },
+      "aliases": [
+        "01-partial-observability"
+      ]
     },
     {
-      "slug": "book/embodied-ai-advanced/02-sequence-policies",
-      "title": "2. Sequence Policies and Action Interfaces",
-      "description": "Analyze action chunks, replanning and controller compatibility.",
+      "slug": "book/embodied-ai-advanced/02-estimate-state-from-sensors",
+      "title": "2. Estimate Robot State from Imperfect Sensors",
+      "description": "Derive Gaussian filtering, linearize a nonlinear sensor and test consistency under calibration error.",
       "group": "book",
-      "source": "courses/advanced/02-sequence-policies.md",
+      "source": "courses/advanced/02-estimate-state-from-sensors.md",
       "course": "embodied-ai-advanced",
       "lesson": 2,
       "practice": {
-        "mission": "sorting",
-        "focus": "Compare an eight-waypoint transfer with stage-conditioned decisions. Specify when replanning can occur."
+        "mission": "precision",
+        "focus": "Use a frozen hand-written program to examine derive Gaussian filtering, linearize a nonlinear sensor and test consistency under calibration error. Keep the browser trace separate from the neural CPU lab."
       }
     },
     {
-      "slug": "book/embodied-ai-advanced/03-world-model-shift",
-      "title": "3. World Models Under Distribution Shift",
-      "description": "Test whether imagined improvements survive real environment evaluation.",
+      "slug": "book/embodied-ai-advanced/03-control-under-physical-constraints",
+      "title": "3. Control Motion Under Physical Constraints",
+      "description": "Derive finite-horizon LQR, formulate constrained MPC and diagnose actuator saturation.",
       "group": "book",
-      "source": "courses/advanced/03-world-model-shift.md",
+      "source": "courses/advanced/03-control-under-physical-constraints.md",
       "course": "embodied-ai-advanced",
       "lesson": 3,
-      "lab": "planning",
       "practice": {
         "mission": "clearance",
-        "focus": "Tune a clearance model on one condition, freeze it and test a changed obstacle-height hypothesis outside this fixed-world exercise."
+        "focus": "Use a frozen hand-written program to examine derive finite-horizon LQR, formulate constrained MPC and diagnose actuator saturation. Keep the browser trace separate from the neural CPU lab."
       }
     },
     {
-      "slug": "book/embodied-ai-advanced/04-transfer-and-retention",
-      "title": "4. Transfer, Adaptation and Retention",
-      "description": "Define target exposure and evaluate both new and old capabilities.",
+      "slug": "book/embodied-ai-advanced/04-learn-decision-representations",
+      "title": "4. Learn Representations That Support Robot Decisions",
+      "description": "Train recurrent state on a hidden-cue task and separate prediction, representation and control evidence.",
       "group": "book",
-      "source": "courses/advanced/04-transfer-and-retention.md",
+      "source": "courses/advanced/04-learn-decision-representations.md",
       "course": "embodied-ai-advanced",
       "lesson": 4,
       "practice": {
-        "mission": "shelf",
-        "focus": "Compare table and shelf placement formulas, then recheck the source task. Separate interface adaptation from weight learning."
+        "mission": "precision",
+        "focus": "Use a frozen hand-written program to examine train recurrent state on a hidden-cue task and separate prediction, representation and control evidence. Keep the browser trace separate from the neural CPU lab."
       }
     },
     {
-      "slug": "book/embodied-ai-advanced/05-learning-to-improve",
-      "title": "5. Evaluate a Learning-to-Improve Claim",
-      "description": "Distinguish policy selection, procedure learning and evaluation leakage.",
+      "slug": "book/embodied-ai-advanced/05-stabilize-neural-learning",
+      "title": "5. Stabilize Neural Robot Learning",
+      "description": "Derive actor–critic estimators, implement GAE and diagnose neural optimization before scaling.",
       "group": "book",
-      "source": "courses/advanced/05-learning-to-improve.md",
+      "source": "courses/advanced/05-stabilize-neural-learning.md",
       "course": "embodied-ai-advanced",
       "lesson": 5,
       "practice": {
         "mission": "variation",
-        "focus": "Retain a correction rule, test later starts and compare with a fixed hand-written control at equal attempt cost."
+        "focus": "Use a frozen hand-written program to examine derive actor–critic estimators, implement GAE and diagnose neural optimization before scaling. Keep the browser trace separate from the neural CPU lab."
       }
     },
     {
-      "slug": "book/embodied-ai-advanced/06-research-capstone",
-      "title": "6. Design an Advanced Research Capstone",
-      "description": "Write a feasible preregistered experiment with an auditable evidence plan.",
+      "slug": "book/embodied-ai-advanced/06-improve-policy-with-ppo",
+      "title": "6. Improve a Robot Policy with PPO",
+      "description": "Train a bounded neural policy with PPO-Clip, a value critic and on-policy rollout diagnostics.",
       "group": "book",
-      "source": "courses/advanced/06-research-capstone.md",
+      "source": "courses/advanced/06-improve-policy-with-ppo.md",
       "course": "embodied-ai-advanced",
       "lesson": 6,
       "practice": {
-        "mission": "sorting",
-        "focus": "Preregister one failure mechanism, a matched control and all three scene starts. Export both successes and failures."
+        "mission": "reach",
+        "focus": "Use a frozen hand-written program to examine train a bounded neural policy with PPO-Clip, a value critic and on-policy rollout diagnostics. Keep the browser trace separate from the neural CPU lab."
       }
+    },
+    {
+      "slug": "book/embodied-ai-advanced/07-learn-control-with-sac",
+      "title": "7. Learn Continuous Robot Control with SAC",
+      "description": "Train an entropy-regularized actor with replay, twin critics and slowly updated target networks.",
+      "group": "book",
+      "source": "courses/advanced/07-learn-control-with-sac.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 7,
+      "practice": {
+        "mission": "variation",
+        "focus": "Use a frozen hand-written program to examine train an entropy-regularized actor with replay, twin critics and slowly updated target networks. Keep the browser trace separate from the neural CPU lab."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-advanced/08-learn-from-collected-experience",
+      "title": "8. Learn from Previously Collected Robot Experience",
+      "description": "Fit IQL value, critic and policy objectives while auditing dataset support and evaluation exposure.",
+      "group": "book",
+      "source": "courses/advanced/08-learn-from-collected-experience.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 8,
+      "practice": {
+        "mission": "reach",
+        "focus": "Use a frozen hand-written program to examine fit IQL value, critic and policy objectives while auditing dataset support and evaluation exposure. Keep the browser trace separate from the neural CPU lab."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-advanced/09-generate-action-sequences",
+      "title": "9. Generate Coordinated Action Sequences",
+      "description": "Derive denoising and flow objectives, train a conditional chunk generator and budget replanning latency.",
+      "group": "book",
+      "source": "courses/advanced/09-generate-action-sequences.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 9,
+      "practice": {
+        "mission": "transfer",
+        "focus": "Use a frozen hand-written program to examine derive denoising and flow objectives, train a conditional chunk generator and budget replanning latency. Keep the browser trace separate from the neural CPU lab."
+      },
+      "aliases": [
+        "02-sequence-policies"
+      ]
+    },
+    {
+      "slug": "book/embodied-ai-advanced/10-adapt-foundation-policies",
+      "title": "10. Adapt Multimodal Robot Foundation Policies",
+      "description": "Audit vision-language-action interfaces and train a low-rank action adapter with a frozen reference path.",
+      "group": "book",
+      "source": "courses/advanced/10-adapt-foundation-policies.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 10,
+      "practice": {
+        "mission": "transfer",
+        "focus": "Use a frozen hand-written program to examine audit vision-language-action interfaces and train a low-rank action adapter with a frozen reference path. Keep the browser trace separate from the neural CPU lab."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-advanced/11-learn-models-for-planning",
+      "title": "11. Learn Predictive Models for Robot Planning",
+      "description": "Train a latent transition with reconstruction, plan through its predictions and test changed dynamics.",
+      "group": "book",
+      "source": "courses/advanced/11-learn-models-for-planning.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 11,
+      "practice": {
+        "mission": "clearance",
+        "focus": "Use a frozen hand-written program to examine train a latent transition with reconstruction, plan through its predictions and test changed dynamics. Keep the browser trace separate from the neural CPU lab."
+      },
+      "aliases": [
+        "03-world-model-shift"
+      ]
+    },
+    {
+      "slug": "book/embodied-ai-advanced/12-choose-informative-experience",
+      "title": "12. Choose Informative Robot Experience",
+      "description": "Compute information gain for a robot probe and separate identification from unsupervised skill discovery.",
+      "group": "book",
+      "source": "courses/advanced/12-choose-informative-experience.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 12,
+      "practice": {
+        "mission": "variation",
+        "focus": "Use a frozen hand-written program to examine compute information gain for a robot probe and separate identification from unsupervised skill discovery. Keep the browser trace separate from the neural CPU lab."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-advanced/13-transfer-between-robots",
+      "title": "13. Transfer Skills Across Robots and Environments",
+      "description": "Declare embodiment changes, adaptation budgets and target exposure before claiming transfer.",
+      "group": "book",
+      "source": "courses/advanced/13-transfer-between-robots.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 13,
+      "practice": {
+        "mission": "shelf",
+        "focus": "Use a frozen hand-written program to examine declare embodiment changes, adaptation budgets and target exposure before claiming transfer. Keep the browser trace separate from the neural CPU lab."
+      },
+      "aliases": [
+        "04-transfer-and-retention"
+      ]
+    },
+    {
+      "slug": "book/embodied-ai-advanced/14-retain-skills-while-learning",
+      "title": "14. Retain Skills While Learning New Ones",
+      "description": "Measure interference and retention, then compare replay with declared memory and optimization costs.",
+      "group": "book",
+      "source": "courses/advanced/14-retain-skills-while-learning.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 14,
+      "practice": {
+        "mission": "transfer",
+        "focus": "Use a frozen hand-written program to examine measure interference and retention, then compare replay with declared memory and optimization costs. Keep the browser trace separate from the neural CPU lab."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-advanced/15-evaluate-improvement-procedures",
+      "title": "15. Evaluate Autonomous Improvement Procedures",
+      "description": "Freeze a procedure selected on earlier experience, test later acquisition and account for selection overhead.",
+      "group": "book",
+      "source": "courses/advanced/15-evaluate-improvement-procedures.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 15,
+      "practice": {
+        "mission": "variation",
+        "focus": "Use a frozen hand-written program to examine freeze a procedure selected on earlier experience, test later acquisition and account for selection overhead. Keep the browser trace separate from the neural CPU lab."
+      },
+      "aliases": [
+        "05-learning-to-improve"
+      ]
+    },
+    {
+      "slug": "book/embodied-ai-advanced/16-defend-reproducible-study",
+      "title": "16. Defend a Reproducible Robot-Learning Study",
+      "description": "Execute a multi-seed neural baseline, audit exact candidates and defend a controlled research protocol.",
+      "group": "book",
+      "source": "courses/advanced/16-defend-reproducible-study.md",
+      "course": "embodied-ai-advanced",
+      "lesson": 16,
+      "practice": {
+        "mission": "sorting",
+        "focus": "Use a frozen hand-written program to examine execute a multi-seed neural baseline, audit exact candidates and defend a controlled research protocol. Keep the browser trace separate from the neural CPU lab."
+      },
+      "aliases": [
+        "06-research-capstone"
+      ]
     },
     {
       "slug": "book/embodied-ai-advanced",
       "title": "Embodied AI Advanced",
-      "description": "Design controlled studies of sensing, sequence policies, models, transfer and learning procedures, with explicit resource and evidence boundaries.",
+      "description": "A 16-week graduate semester on robot decision-making under uncertainty, estimation, control, neural RL, action generation, world models, transfer and reproducible research.",
       "group": "book",
       "source": "courses/advanced/README.md",
       "course": "embodied-ai-advanced"
@@ -525,7 +684,7 @@
     {
       "slug": "book/embodied-ai-paper-reading",
       "title": "Embodied AI Paper Reading",
-      "description": "Read eight November\u2013December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
+      "description": "Read eight November–December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
       "group": "book",
       "source": "courses/paper-reading/README.md",
       "course": "embodied-ai-paper-reading"

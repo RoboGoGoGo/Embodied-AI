@@ -42,7 +42,7 @@ class CoursePublicationTests(unittest.TestCase):
         provenance = json.loads((ROOT / 'assets/basics/images.json').read_text())
         self.assertEqual(len(provenance['images']), 10)
         lessons = [p for p in manifest['pages'] if p.get('lesson')]
-        self.assertEqual(len(lessons), 40)
+        self.assertEqual(len(lessons), 50)
         for page in lessons:
             text = (ROOT / page['source']).read_text()
             for heading in ('What you will learn', 'The idea', 'Work it through', 'Check your understanding'):
@@ -130,3 +130,52 @@ class SemesterPublicationTests(unittest.TestCase):
                 record=next(f for f in inventory['figures'] if f['file']==file.name)
                 self.assertEqual(record['week'],page['lesson'])
                 self.assertEqual(hashlib.sha256(file.read_bytes()).hexdigest(),record['sha256'])
+
+class GraduatePublicationTests(unittest.TestCase):
+    def test_graduate_sequence_figures_provenance_and_six_old_readers(self):
+        import hashlib
+        import struct
+        manifest=json.loads((ROOT/'docs/site.json').read_text())
+        course=next(c for c in manifest['courses'] if c['id']=='embodied-ai-advanced')
+        self.assertEqual(course['durationWeeks'],16)
+        self.assertEqual(course['level'],'Graduate')
+        pages=[next(p for p in manifest['pages'] if p['slug']==slug) for slug in course['lessons']]
+        self.assertEqual([p['lesson'] for p in pages],list(range(1,17)))
+        self.assertEqual({a for p in pages for a in p.get('aliases',[])},{'01-partial-observability','02-sequence-policies','03-world-model-shift','04-transfer-and-retention','05-learning-to-improve','06-research-capstone'})
+        overview=next(p for p in manifest['pages'] if p['slug']==course['overview'])
+        self.assertEqual((ROOT/overview['source']).read_text().split('\n\n')[1],course['description'])
+        self.assertEqual(overview['description'],course['description'])
+        inventory=json.loads((ROOT/'assets/advanced/diagrams/figures.json').read_text())
+        data=ROOT/'assets/advanced/diagrams/lab-results.json'
+        self.assertEqual(hashlib.sha256(data.read_bytes()).hexdigest(),inventory['data_sha256'])
+        report=json.loads(data.read_text())
+        source_hash=hashlib.sha256((ROOT/'labs/graduate.py').read_bytes()).hexdigest()
+        self.assertEqual(report['source_sha256'],source_hash)
+        self.assertEqual(len(inventory['figures']),32)
+        for page in pages:
+            text=(ROOT/page['source']).read_text()
+            self.assertGreater(len(text.split()),1100)
+            self.assertIn('$$',text)
+            self.assertEqual(text.count('```python\n'),2)
+            self.assertEqual(text.count('**Trace one input.**'),2)
+            self.assertIn('### Compare your reasoning',text)
+            self.assertIn('--week '+str(page['lesson'])+' ',text)
+            self.assertIn('## Primary reading',text)
+            self.assertIn('## Reference observation',text)
+            entry=report['weeks'][str(page['lesson'])]
+            self.assertEqual(entry['source_sha256'],source_hash)
+            self.assertRegex(entry['candidate_sha256'],r'^[a-f0-9]{64}$')
+            images=re.findall(r'!\[([^]]+)\]\(([^)]+)\)',text)
+            self.assertEqual(len(images),2)
+            for alt,relative in images:
+                self.assertGreater(len(alt),50)
+                file=(ROOT/page['source']).parent/relative
+                record=next(f for f in inventory['figures'] if f['file']==file.name)
+                pixels=file.read_bytes()
+                self.assertEqual(record['week'],page['lesson'])
+                self.assertEqual(pixels[:8],b'\x89PNG\r\n\x1a\n')
+                self.assertEqual(hashlib.sha256(pixels).hexdigest(),record['sha256'])
+                self.assertEqual(struct.unpack('>II',pixels[16:24]),(record['width'],record['height']))
+        study=report['weeks']['16']['result']['study']
+        self.assertEqual([r['seed'] for r in study],[0,1,2])
+        self.assertEqual(len({r['candidate_sha256'] for r in study}),3)
