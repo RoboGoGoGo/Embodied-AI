@@ -1,5 +1,15 @@
 # Recent Research References
 
+## New reading connections · 6 December 2026
+
+- [FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback](https://arxiv.org/abs/2612.04960v1) — connect training behavior, sensing and controlled comparisons. Read alongside Basics 3/8 and Advanced 12.
+- [3D Manipulation Sketches Make Robot Data Generation Controllable](https://arxiv.org/abs/2612.01057v1) — connect a visual plan, recovered actions and student learning. Read alongside Intermediate 4/14.
+- [World-as-Prompt: Rewriting Robot Observations for Robust Policy Execution](https://arxiv.org/abs/2612.03472v1) — distinguish a frozen policy from an adapted observation pipeline; relate deployment assumptions to Advanced 3/10.
+- [Agent as Policy for Robotic Manipulation](https://arxiv.org/abs/2609.12541v1) — distinguish runtime programs and experience reuse from model-weight updates. The official project site includes a December update; the linked paper is its inspected primary version.
+
+These are optional primary readings. Course calculations use authored teaching examples and do not reproduce the papers. The weekly reader keeps its existing five-paper format.
+
+
 Research checked through **5 December 2026**. This reading list covers the recent papers woven into the chapter text. It is selective, not a survey of every new robotics paper. Dates refer to the arXiv versions linked below. These are preprints. Their reported experiments are not independent replications. Foundational readings remain cited in the chapters.
 
 ## December 2026

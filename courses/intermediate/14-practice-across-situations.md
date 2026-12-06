@@ -111,6 +111,32 @@ scheduled: 100
 
 **Trace one input.** The sets have no shared identifiers, but their semantic distribution can still match. Adding all attempt categories keeps the collection denominator visible.
 
+## Successful-only data can change the problem
+
+The following numbers are an authored arithmetic example, not a measured experiment. Request 80 easy layouts and 20 difficult layouts. Suppose the teacher succeeds on 72 easy layouts and four difficult layouts.
+
+| Layout group | Requested attempts | Successful teacher episodes |
+|---|---:|---:|
+| Easy | 80 | 72 |
+| Difficult | 20 | 4 |
+| Total | 100 | 76 |
+
+Difficult layouts were 20% of the requested practice but only about 5.3% of the successful episodes. Keeping only successful demonstrations therefore changes the learning distribution. Saving the 24 unsuccessful attempts still matters for understanding that change, even when their actions are not imitation targets.
+
+**Work it through.** A student succeeds on 90% of easy test layouts and 30% of difficult ones. With equally common groups, success is
+
+$$
+0.5(0.9)+0.5(0.3)=0.60.
+$$
+
+If a test instead uses the teacher's successful-layout proportions, the same student appears to achieve
+
+$$
+\frac{72}{76}(0.9)+\frac{4}{76}(0.3)\approx0.868.
+$$
+
+The policy did not change. The test distribution did. Report collection yield by condition and test on the intended deployment distribution, rather than using the successful training pool as the final benchmark.
+
 ## Your task
 
 Run the reference from the repository root using Python and its standard library. No robot, GPU or external package is required:

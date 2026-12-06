@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-06",
+  "scope": "Six targeted lesson improvements across three course levels; no browser/simulator or trainer behavior change.",
+  "lessons": [
+    "courses/basics/03-bodies-commands-and-contact.md",
+    "courses/basics/08-measuring-robot-learning.md",
+    "courses/intermediate/04-program-robot-skills.md",
+    "courses/intermediate/14-practice-across-situations.md",
+    "courses/advanced/03-control-under-physical-constraints.md",
+    "courses/advanced/12-choose-informative-experience.md"
+  ],
+  "primary_readings": [
+    "https://arxiv.org/abs/2612.04960v1",
+    "https://arxiv.org/abs/2612.01057v1",
+    "https://arxiv.org/abs/2612.03472v1",
+    "https://arxiv.org/abs/2609.12541v1"
+  ],
+  "numbers": "New course arithmetic is authored, not external empirical data.",
+  "weekly_reader": "Existing five papers retained; broader discoveries belong to optional references and resource directories."
+}

@@ -83,6 +83,20 @@ These distinctions explain why a rendered movement, a valid pose request and suc
 
 Suppose the estimated divider height could be up to 1 cm higher and the actual centre could be up to 0.5 cm lower than intended. A commanded centre of 16.5 cm then leaves a worst-case geometric margin of 16.5 − 0.5 − 2.5 − 13 = 0.5 cm under those stated bounds. This is an arithmetic illustration, not a qualified physical operating margin. The rest of the arm, the path, object orientation and tracking still need consideration.
 
+### Worked example: knowing a correction and sensing when to use it
+
+Imagine inserting a square peg into a matching opening. A demonstration can show a useful recovery: withdraw slightly, change alignment and try again. A force sensor can reveal that the peg is currently pressing against an edge. These are different sources of help.
+
+| Source | What it supplies | What it does not supply by itself |
+|---|---|---|
+| A recovery demonstration | An example of an action sequence that worked | A measurement of the contact happening now |
+| A force measurement | Evidence about current interaction | The complete action sequence that will solve the task |
+| Both together | An opportunity to select a learned correction using current evidence | A guarantee of success on every shape or clearance |
+
+**Try it.** A robot has watched many successful insertions, but its camera cannot see the contact point. What extra information could distinguish gentle contact from a jam?
+
+**Reasoning.** A suitably interpreted force/torque measurement can help distinguish those conditions. The controller still needs an appropriate response and a completion check. Adding data and adding a sensor address different parts of the problem.
+
 ## Read the code
 
 These short Python examples are explained on the page. Their inputs and outputs are provided, so you can follow them without running anything.

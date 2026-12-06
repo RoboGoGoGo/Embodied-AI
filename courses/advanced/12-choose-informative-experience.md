@@ -59,6 +59,20 @@ For a native robot extension, use supported simulation limits first and record a
 
 *Reference figure: Read its axes and scope label. The underlying executed values and source hash are retained in the repository’s figure data.*
 
+## Selection changes the experience distribution
+
+A teacher that accepts only successful episodes can unintentionally remove the conditions where a learner most needs practice. Let $q(x)$ be the requested scene distribution and $v(x)$ the teacher's probability of producing an accepted episode. The accepted distribution is
+
+$$
+q_{\mathrm{accepted}}(x)=\frac{q(x)v(x)}{\int q(x')v(x')\,dx'}.
+$$
+
+An intrinsic objective, teacher competence and acceptance rule therefore play different roles. An informative scene may have high epistemic uncertainty but very low teacher yield. High accepted-episode throughput can also come from repeatedly selecting easy scenes.
+
+**Proposed ablation.** Hold the teacher and student fixed. Compare uniform scene requests, uncertainty-driven requests, and a curriculum constrained to preserve coverage of difficult strata. Report all requested episodes, accepted yield within each stratum, student learning curves and independent final outcomes. Equal accepted data counts should be accompanied by total collection cost; equal requested attempts answer a different resource question.
+
+A new camera or force channel is another intervention. Keep it fixed when comparing collection strategies. [FINEST](https://arxiv.org/abs/2612.04960v1) and [Sketch](https://arxiv.org/abs/2612.01057v1) offer recent optional contexts for distinguishing how experience is generated from what an eventual student can observe. Their results are not reproduced by the scalar probing lab below.
+
 ## Reference observation
 
 The first two authored low-amplitude probes reduce posterior variance less than the later large probes. This follows the linear-Gaussian precision contribution a²/R. The experiment does not autonomously select probes and does not include a physical cost or nonlinear actuator model.

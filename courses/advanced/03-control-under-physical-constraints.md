@@ -61,6 +61,26 @@ When moving to a native arm, specify joint order, radians versus metres, control
 
 *Reference figure: Read its axes and scope label. The underlying executed values and source hash are retained in the repository’s figure data.*
 
+## Observation age belongs in the control problem
+
+A policy can receive an accurate image of a state that no longer exists. Let $\tau$ be the age of the observation when an action begins, and suppose an object's speed is bounded by $v_{\max}$ over that interval. A simple displacement bound is
+
+$$
+\|x(t+\tau)-x(t)\|\le v_{\max}\tau.
+$$
+
+This bounds object displacement under the stated assumption; it is not a collision-safety certificate. Camera capture, transfer, perception, policy inference and command dispatch all contribute to observation age.
+
+**Authored numerical example.** With $v_{\max}=0.08\,\mathrm{m/s}$ and $\tau=0.25\,\mathrm{s}$, the state can move by 0.02 m. A plan with only a 5 mm geometric allowance cannot justify ignoring that 20 mm uncertainty. To keep this displacement term below 5 mm, the corresponding latency bound is
+
+$$
+\tau\le\frac{0.005}{0.08}=0.0625\,\mathrm{s}.
+$$
+
+Compare a paused-simulation result with a continuously advancing world before treating reasoning time as free. A slower high-level planner may need a separately tested local controller or an explicit stationary-state assumption; increasing a model's reasoning budget alone does not supply either.
+
+[World-as-Prompt](https://arxiv.org/abs/2612.03472v1) is an optional recent case for discussing observation transformation, inference cost and preserved task geometry. It is not evidence that this course implements that method.
+
 ## Reference observation
 
 The reference state error decreases under its executed saturated scalar feedback. That trajectory validates the declared calculation/execution path; it does not prove that clipping an LQR action solves a constrained multi-step problem. Compare costs with the exhaustive short-horizon grid control.

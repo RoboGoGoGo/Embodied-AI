@@ -89,6 +89,19 @@ Now compare two learning methods. A reaches 7/10 task successes after 100 collec
 
 Finally, suppose a video evaluator labels a placement successful, but the object disappears behind the tray wall before release. The video may not establish supported placement. Preserve the uncertain judgment and seek additional evidence rather than converting an unseen event into an exact success label.
 
+### Worked example: change one cause at a time
+
+Suppose a new robot succeeds after you both add recovery examples and enable a force sensor. The result alone cannot tell you which change helped. Use four conditions instead:
+
+| Training examples | Without force feedback | With force feedback |
+|---|---|---|
+| Direct successful motions | Condition A | Condition B |
+| Motions that include recovery | Condition C | Condition D |
+
+Compare A with C to study the examples while holding sensing fixed. Compare C with D to study force feedback with the same kind of examples. Compare the size of those improvements to ask whether the two changes work together. These are proposed conditions, not measured results.
+
+Keep the task, test layouts and evaluation rule comparable. If testing starts with a peg already grasped, the result concerns insertion; it does not also show that the robot can find and pick up the peg. [FINEST](https://arxiv.org/abs/2612.04960v1) provides a recent research example of separating demonstration behavior from execution-time sensing. The table above stands on its own without reading the paper.
+
 ## Read the code
 
 These short Python examples are explained on the page. Their inputs and outputs are provided, so you can follow them without running anything.
