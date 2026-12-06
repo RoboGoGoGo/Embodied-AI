@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "generator": "tools/render_semester_diagrams.py",
+  "matplotlib": "3.11.2",
+  "data": "lab-results.json",
+  "data_sha256": "967cfe338ca42d1b81196c5f6984d8be701e01329abd8cba79bde92bcdc01aab",
+  "figures": [
+    {
+      "file": "01-mechanism.png",
+      "week": 1,
+      "kind": "mechanism",
+      "description": "The measurement, estimate, policy, controller and physical outcome have distinct roles in a feedback system.",
+      "width": 960,
+      "height": 974,
+      "bytes": 45202,
+      "sha256": "559569493525550010c279096e7b3bdbbfee42895ce464b995ba6ce0efbcf0e1"
+    },
+    {
+      "file": "02-mechanism.png",
+      "week": 2,
+      "kind": "mechanism",
+      "description": "The body, controller, task and sensing interface jointly determine what a requested action can mean.",
+      "width": 960,
+      "height": 974,
+      "bytes": 44354,
+      "sha256": "891fe6477d9be927a034f392fca77a617edc26140941b7092426319dff6ec5e5"
+    },
+    {
+      "file": "03-mechanism.png",
+      "week": 3,
+      "kind": "mechanism",
+      "description": "Appearance, depth, joint sensing and contact provide different information that requires geometric and temporal alignment.",
+      "width": 960,
+      "height": 974,
+      "bytes": 44205,
+      "sha256": "c18986faf5133cddedab70da2acd07c13a1a323e44ae73f31be3fba55a4a9722"
+    },
+    {
+      "file": "04-mechanism.png",
+      "week": 4,
+      "kind": "mechanism",
+      "description": "A skill transition requires a meaningful postcondition, with inspection or recovery when evidence is missing.",
+      "width": 960,
+      "height": 816,
+      "bytes": 39807,
+      "sha256": "7c4744ac1ad8349c1e2b6772e8dfde3cee0eb7c5f3b98f273b3b7c3369090e6b"
+    },
+    {
+      "file": "05-mechanism.png",
+      "week": 5,
+      "kind": "mechanism",
+      "description": "A rotated camera frame and translated origin express one physical point in two coordinate systems.",
+      "width": 960,
+      "height": 816,
+      "bytes": 37636,
+      "sha256": "050f4aaa29f27bcbb04e81672c93fdd43df81014e1d98dc618eaa340d3296b0d"
+    },
+    {
+      "file": "06-mechanism.png",
+      "week": 6,
+      "kind": "mechanism",
+      "description": "A prior, likelihood and observation combine to update a hypothesis rather than treating a detector score as certainty.",
+      "width": 960,
+      "height": 974,
+      "bytes": 46966,
+      "sha256": "fad16c5cbb05d34397573730f313fd25d062516f6a42fb8ddef8330df57272e8"
+    },
+    {
+      "file": "07-mechanism.png",
+      "week": 7,
+      "kind": "mechanism",
+      "description": "Tracking error produces a velocity request that must be interpreted through a timestep, limits and actual actuator response.",
+      "width": 960,
+      "height": 974,
+      "bytes": 46750,
+      "sha256": "faff758cdba1f7bbe32b7909f40601d0b9adb1b4247d3b56985775bd8c814837"
+    },
+    {
+      "file": "08-mechanism.png",
+      "week": 8,
+      "kind": "mechanism",
+      "description": "Recorded observation-action pairs define a supervised loss, and a retained parameter update changes the predicted action.",
+      "width": 960,
+      "height": 974,
+      "bytes": 46173,
+      "sha256": "b60e768998dceb41b2dd374b916a8afa2c77e9c04e481582f1b98decc064d86f"
+    },
+    {
+      "file": "09-mechanism.png",
+      "week": 9,
+      "kind": "mechanism",
+      "description": "A neural predictor maps an authored feature through a hidden tanh activation to an action-like scalar output, with gradients following the computation backward.",
+      "width": 960,
+      "height": 974,
+      "bytes": 49560,
+      "sha256": "60b6b1f2f7d336eec71bc261728cefad24a990d54b91ebdb964bd008319b4a81"
+    },
+    {
+      "file": "10-mechanism.png",
+      "week": 10,
+      "kind": "mechanism",
+      "description": "A policy interacts through actions, transitions and rewards under an explicitly defined state and observation interface.",
+      "width": 960,
+      "height": 974,
+      "bytes": 44746,
+      "sha256": "59c3ec26cdb2ecfb611dc9cf4ca4a79bec6778b215b52b341538eaf307e322b8"
+    },
+    {
+      "file": "11-mechanism.png",
+      "week": 11,
+      "kind": "mechanism",
+      "description": "An observed transition produces a reward-plus-next-value target, followed by a retained action-value update.",
+      "width": 960,
+      "height": 816,
+      "bytes": 48177,
+      "sha256": "5247fb9cdb6608cb0b8f643b73e2426d8fd8654276fbcf526df948a479d5c522"
+    },
+    {
+      "file": "12-mechanism.png",
+      "week": 12,
+      "kind": "mechanism",
+      "description": "A stochastic action distribution receives a score-weighted reward update; the action transform and baseline are part of the definition.",
+      "width": 960,
+      "height": 974,
+      "bytes": 47085,
+      "sha256": "b1faac594bc91cafd721484a845f5ed57ff00e0d8e93071f2702f9cd37b28fa7"
+    },
+    {
+      "file": "13-mechanism.png",
+      "week": 13,
+      "kind": "mechanism",
+      "description": "Observed action-response records fit a dynamics model; planning objectives and fresh feedback have separate roles.",
+      "width": 960,
+      "height": 974,
+      "bytes": 45459,
+      "sha256": "ac4ded08261fea5a5ef3f352844e9edfc5bc46e9340937850b764b811c51c86d"
+    },
+    {
+      "file": "14-mechanism.png",
+      "week": 14,
+      "kind": "mechanism",
+      "description": "Seeded configurations, executable behavior, recorded episodes and learning updates are distinct stages with explicit lineage.",
+      "width": 960,
+      "height": 974,
+      "bytes": 51967,
+      "sha256": "bbba304d01af2157d0761cd1e84d352cf99c56dbceaeda26e55414a362ab3e2a"
+    },
+    {
+      "file": "15-mechanism.png",
+      "week": 15,
+      "kind": "mechanism",
+      "description": "Candidate identity, data separation, condition groups and declared resource budgets support an interpretable comparison.",
+      "width": 960,
+      "height": 974,
+      "bytes": 52813,
+      "sha256": "d45400ba748e9b81ade6f636a032815fd72de229ea2b5ad2f54f24288785cdaf"
+    },
+    {
+      "file": "16-mechanism.png",
+      "week": 16,
+      "kind": "mechanism",
+      "description": "A capstone connects a falsifiable question to matched conditions, exact candidates, raw outcomes and a reproducible report.",
+      "width": 960,
+      "height": 974,
+      "bytes": 48141,
+      "sha256": "a8e77e173b4e14f8f6e99db43cf5c7c795e5e2a61bc5d637759a8bb226ae8aba"
+    },
+    {
+      "file": "01-example.png",
+      "week": 1,
+      "kind": "example",
+      "description": "A capture before the decision is a possible input; a later capture is feedback rather than causal training input.",
+      "width": 960,
+      "height": 920,
+      "bytes": 45532,
+      "sha256": "2499885c71df0508185ec1fe89f9679988c288ffce45b90ec8ad4b41d4ff6886"
+    },
+    {
+      "file": "02-example.png",
+      "week": 2,
+      "kind": "example",
+      "description": "The two-link radial workspace extends from 0.10 to 0.50 metres; a target at 0.60 metres is outside the ideal range.",
+      "width": 960,
+      "height": 920,
+      "bytes": 56922,
+      "sha256": "2962628ee7f8a80cf08e3446cece1d822ab4ac4fa03157737cc28168d7f12a96"
+    },
+    {
+      "file": "03-example.png",
+      "week": 3,
+      "kind": "example",
+      "description": "Two differently scaled three-dimensional points project to the same pixel in the ideal pinhole camera model.",
+      "width": 960,
+      "height": 920,
+      "bytes": 58194,
+      "sha256": "b7e1d3bcb5fb73cfaea4c18dcbb8e487117ef936cac5398925da69dafd62549b"
+    },
+    {
+      "file": "04-example.png",
+      "week": 4,
+      "kind": "example",
+      "description": "A five-centimetre carried block needs its centre above 0.145 metres to clear a twelve-centimetre divider geometrically.",
+      "width": 960,
+      "height": 920,
+      "bytes": 51377,
+      "sha256": "b786508712ab4141be0e5a6b884b42989740439b700f09cbb773d2456aaa4550"
+    },
+    {
+      "file": "05-example.png",
+      "week": 5,
+      "kind": "example",
+      "description": "A two-link planar arm with lengths 0.30 and 0.20 metres reaches (0.30, 0.20) metres at shoulder zero and elbow pi over two.",
+      "width": 960,
+      "height": 920,
+      "bytes": 44263,
+      "sha256": "b63d0cf073b137d4b73051e2ccd1945474e2ef4b625b6b40d35e0bb5331d352e"
+    },
+    {
+      "file": "06-example.png",
+      "week": 6,
+      "kind": "example",
+      "description": "Independent Gaussian measurements at 0.30 and 0.34 metres combine at 0.308 metres with a narrower stated error distribution.",
+      "width": 960,
+      "height": 920,
+      "bytes": 89606,
+      "sha256": "2c1a8af0f2a38240ae5daab877b2e2407fc900278879b71474c39618e13ebfa2"
+    },
+    {
+      "file": "07-example.png",
+      "week": 7,
+      "kind": "example",
+      "description": "Executed bounded-integrator position traces compare gains 0.5 and 2.0 under the same timestep and velocity limit.",
+      "width": 960,
+      "height": 920,
+      "bytes": 69564,
+      "sha256": "5985aff8b61b818c4b2f6faf542c673a62b904b9185c05783d061005333e8b41"
+    },
+    {
+      "file": "08-example.png",
+      "week": 8,
+      "kind": "example",
+      "description": "The actual CPU linear-policy training run reduces its squared-error objective on the authored mapping; this is not a native robot success curve.",
+      "width": 960,
+      "height": 920,
+      "bytes": 65916,
+      "sha256": "85155b886233b1065de61e3a32aee2af43bb7dd6dae80c05cd383df0dd3ae721"
+    },
+    {
+      "file": "09-example.png",
+      "week": 9,
+      "kind": "example",
+      "description": "The CPU one-hidden-unit model reduces its measured training loss on scalar feature pairs; this is not an image-perception experiment.",
+      "width": 960,
+      "height": 920,
+      "bytes": 59924,
+      "sha256": "df03d8eaccf124cce6a02e3001b2f0a2d59fe88cd71fb3a333cc2f110f8c470e"
+    },
+    {
+      "file": "10-example.png",
+      "week": 10,
+      "kind": "example",
+      "description": "The four authored reward contributions at discount 0.9 are minus 1, minus 0.9, minus 0.81 and plus 7.29, summing to 4.58.",
+      "width": 960,
+      "height": 920,
+      "bytes": 53739,
+      "sha256": "5b35c837890c26d1cd9c20ae264eeeb589db29e5bfb7f581d97ecf27c2d64bbb"
+    },
+    {
+      "file": "11-example.png",
+      "week": 11,
+      "kind": "example",
+      "description": "The executed tabular learner is evaluated at fixed transition budgets across eight seeds; shading denotes between-seed standard deviation, not a confidence interval.",
+      "width": 960,
+      "height": 920,
+      "bytes": 58926,
+      "sha256": "0c24388b4a43dbfd99598954136175549a4bcf4a13c33a6ecd443ebe025218eb"
+    },
+    {
+      "file": "12-example.png",
+      "week": 12,
+      "kind": "example",
+      "description": "Actual Gaussian policy-gradient runs reduce mean-action error across eight seeds; the fixed sampling variance remains part of expected stochastic return.",
+      "width": 960,
+      "height": 920,
+      "bytes": 67032,
+      "sha256": "cbf21cde1fb747d0d3f6859c90bcf56961dd39df1d8defe9c8f56771720772e3"
+    },
+    {
+      "file": "13-example.png",
+      "week": 13,
+      "kind": "example",
+      "description": "The authored command-travel pairs fit gain 14, while a held-out command under gain 10 reveals a minus-three-centimetre residual.",
+      "width": 960,
+      "height": 920,
+      "bytes": 68418,
+      "sha256": "743817261b301a3388e9d1c727d9b856216edb124ace051fa188396817bf1772"
+    },
+    {
+      "file": "14-example.png",
+      "week": 14,
+      "kind": "example",
+      "description": "Development and held-out seeds sample the same declared object-position and divider-height ranges; fresh seeds alone do not establish a new embodiment.",
+      "width": 960,
+      "height": 920,
+      "bytes": 58861,
+      "sha256": "f6e3816eb7e4b7b1bf5c328d597d5e3f603c7773e9e39ccef8fd0e520dfe5b47"
+    },
+    {
+      "file": "15-example.png",
+      "week": 15,
+      "kind": "example",
+      "description": "Five successes in eight authored independent trials give an approximate Wilson interval from 0.306 to 0.863 under the stated binomial model.",
+      "width": 960,
+      "height": 920,
+      "bytes": 51757,
+      "sha256": "87cb65e3ac6a92a1d596476f790fa18952c5b78a54b9742acb04211cffba780c"
+    },
+    {
+      "file": "16-example.png",
+      "week": 16,
+      "kind": "example",
+      "description": "The executed eight-seed toy-chain comparison shows success for updated tables and failure for frozen zero tables under equal 1,200-transition collection budgets.",
+      "width": 960,
+      "height": 920,
+      "bytes": 52092,
+      "sha256": "08df2818b557688a4ea45bb76a8d2454058e38d78c1c90d8c00bfda79aea1492"
+    }
+  ]
+}

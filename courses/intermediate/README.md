@@ -1,36 +1,64 @@
 # Embodied AI Intermediate
 
-Specify robot/data interfaces; compare imitation, interaction and model-based baselines; produce a reproducible experiment bundle.
+A 16-week robot-first semester: sensing, bodies and skills lead into geometry, control, neural learning, reinforcement learning, world models and reproducible experiments.
 
-**Level:** Intermediate. **Status:** First teaching edition, open for revision.
+**How Robots Sense, Move and Learn** · 16-week semester · First teaching edition.
 
 ## Prerequisites
 
-Complete Basics or explain feedback, episodes, reward and evaluation. Read and edit basic Python.
+Complete Basics; algebra and basic Python. Vectors, probability and derivatives are introduced through robot problems. No calculus course, robot hardware or GPU is assumed. Optional extensions develop the derivations further; the main path combines algebra, numerical examples and explained Python.
 
-## How to study
+## How the semester works
 
-Read a lesson, write a prediction, complete its task and check your explanation. Work at your own pace. The core exercises use a browser, paper or Python 3.8+ and its standard library. No robot or GPU is required. Advanced lessons teach research design; they do not pretend that CPU toy labs reproduce large models.
+Plan for about three guided hours and three to five independent hours each week. Use one concept session, one worked-example session and one lab. Keep reference files unchanged during experiments: use a separate driver or copy under `runs/semester/`, and record its source identity. The first four weeks establish a task, body, observation interface and programmed skill baseline. From week five, introduce mathematical tools as answers to those concrete robot problems.
 
-## Practice path
+A recurring manipulation task connects sensing, grasping, carrying and supported release. A small reaching task isolates feedback and learning updates. Do not assume that success in one teaching model establishes capability in another body or environment.
 
-Use transfer → varied starts → clearance → two-object sorting in the [robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=transfer). Each lesson names a different comparison and submission. First make the contract explicit, then freeze controls, then export every evaluated attempt. The browser is sufficient for the bounded exercises; use the Python labs when studying actual tabular or model-fitting updates.
+Each week includes learning goals, two explanatory diagrams, equations with defined symbols, a numerical example, two annotated Python snippets with checked outputs and input traces, a complete CPU reference exercise, a separate browser analogy and questions with answer guides. Later learning curves are generated from executed seeded runs and identify the model and budget.
 
-Do not count a hand-written repair as trained imitation or reward learning. Identify the artifact that changed and the experience used to change it. Separate development starts from evaluation starts before selecting a candidate.
+## Semester schedule
 
-## Lessons
+| Week | Robot problem | Focus |
+| --- | --- | --- |
+| 1 | [Give a Robot a Task](01-give-a-robot-a-task.md) | Turn a manipulation request into observable goals, action contracts and an auditable episode. |
+| 2 | [Choose a Body and Its Capabilities](02-choose-a-body.md) | Relate joints, reach, tools, action units and coordinated bodies to the task a robot can execute. |
+| 3 | [Help a Robot See Its Workspace](03-see-the-workspace.md) | Connect camera measurements, depth, calibration and timestamps to usable robot observations. |
+| 4 | [Program Reach, Grasp, Move and Release](04-program-robot-skills.md) | Build a traceable programmed baseline with skill preconditions, postconditions and recovery. |
+| 5 | [Describe Where the Robot and Objects Are](05-describe-robot-motion.md) | Use vectors, rotations and kinematics to connect sensor coordinates to robot motion. |
+| 6 | [Let a Robot Reason About Uncertain Measurements](06-reason-about-uncertain-readings.md) | Use probability, conditional information and simple fusion to interpret incomplete robot observations. |
+| 7 | [Make a Robot Follow a Motion](07-follow-a-motion.md) | Connect tracking error, timestep, bounded commands and simple dynamics to closed-loop robot motion. |
+| 8 | [Teach a Robot Through Demonstrations](08-learn-from-demonstrations.md) | Fit an action predictor from recorded robot experience and test its coverage in execution. |
+| 9 | [Learn Useful Features from Robot Experience](09-learn-useful-features.md) | Understand neural prediction, backpropagation and representation objectives through a small executable model. |
+| 10 | [Teach a Robot Using Rewards](10-teach-using-rewards.md) | Define a robot reinforcement-learning problem through states, observations, policies, returns and value. |
+| 11 | [Improve Actions Through Trial and Error](11-improve-actions-through-experience.md) | Implement temporal-difference updates, exploration and finite-horizon tabular Q-learning. |
+| 12 | [Learn Smooth, Continuous Robot Actions](12-learn-continuous-actions.md) | Derive a small stochastic-policy update and distinguish sampled actions, mean actions and executable control. |
+| 13 | [Predict What Will Happen Before Acting](13-predict-before-acting.md) | Fit a response model, validate its predictions and separate replanning from model learning. |
+| 14 | [Practice Across Different Situations](14-practice-across-situations.md) | Generate traceable task variations and distinguish coverage, curricula, adaptation and simulation evidence. |
+| 15 | [Find Out Whether the Robot Actually Learned](15-evaluate-robot-learning.md) | Use independent evidence, uncertainty, matched comparisons and clear denominators to evaluate robot learning. |
+| 16 | [Present a Reproducible Robot-Learning Project](16-present-a-learning-project.md) | Assemble a complete comparison connecting robot interfaces, learning mechanisms and retained evidence. |
 
-1. [Specify an Episode Before Training](01-episode-contracts.md) — Define compatible observations, actions, timing and outcomes.
-2. [Build an Imitation Baseline](02-imitation-baselines.md) — Compare label coverage under matched training and action budgets.
-3. [Train from Rewards Without Confusing the Goal](03-reward-and-exploration.md) — Separate reward shaping, interaction cost and independent task checks.
-4. [Fit and Validate a Dynamics Model](04-system-identification.md) — Measure prediction error and control usefulness separately.
-5. [Create Experience with Task Programs](05-programmatic-experience.md) — Specify skill preconditions, postconditions and diverse scene splits.
-6. [Run a Reproducible Comparison](06-reproducible-comparisons.md) — Build an auditable result bundle and a small ablation.
+## The mathematical progression
+
+Coordinate vectors answer where a robot should move. Probability answers what a sensor observation supports. Derivatives explain tracking and parameter updates. Bellman relationships connect actions to delayed outcomes. Statistics explains what repeated evidence can establish. Every equation should be read together with its variables, units, assumptions and code example.
+
+Keep a notation sheet: s is model state; o is available observation; a is a declared action; r is reward after an action; pi is a policy; gamma discounts later rewards; theta collects trainable parameters. A time index in an episode differs from an optimizer-update index. The lessons introduce each symbol locally rather than requiring this list to be memorized first.
+
+## CPU exercises and separate browser practice
+
+The reference [semester exercises](../../labs/semester.py) use Python’s standard library. Select `--week 1` through `--week 16`. The `--seed` argument controls the single-run policy-gradient trace and exported Q candidate; multi-seed studies deliberately use seeds 0–7, and configuration groups use their listed seeds. Use `--output` to preserve a JSON record containing the source hash, seed and result. Weeks 8–9 fit small predictors, week 11 updates Q tables and week 12 trains a Gaussian policy using sampled rewards. These are actual updates in explicitly small teaching models, not native manipulation or image-perception results.
+
+The [separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/) supplies structured-state kinematic activities. Each week links a relevant comparison. Its editor does not execute the Python reference learner or establish full robot physics. Existing feedback, recovery, planning and workcell labs remain available, and saved browser drafts are preserved.
+
+## Assessment
+
+A suggested weighting is 40% weekly calculations, code and reasoning; 20% the week-8 baseline project; 30% the final comparison bundle; and 10% the final explanation and peer reproduction. Teachers can adapt the weighting. There is no accredited certificate or automated mastery claim.
+
+The week-8 project must establish an episode contract, programmed baseline, small fitted predictor, split and failure analysis. The final project must isolate one learning or planning mechanism under declared resources, retain exact candidates and all outcomes, and explain what remains untested. Negative results can receive full credit when the protocol and reasoning are sound.
 
 ## Completion task
 
-Produce a reproducible comparison bundle for one imitation, reward or dynamics experiment. Include a contract, matched control, held-out split, candidate identity, raw outcomes and resource accounting.
+Submit a reproducible bundle containing task and robot interfaces, hypothesis, code/source revision, data split, seeds, budgets, exact candidates, raw outcomes, figures and a limitation statement. The week-16 exercise provides an inspectable example with equal transition budgets and frozen evaluation. Its tiny-chain success is not a demonstration of general robot intelligence.
 
-## Assessment rubric
+## Progression to Advanced
 
-Assess conceptual accuracy, whether the task can be independently followed, whether the comparison controls its claimed mechanism, and whether limitations match the evidence. A polished result without traceable conditions is incomplete. This course issues no accredited certificate or automated mastery claim.
+Intermediate establishes explicit interfaces and small implementations of imitation, temporal-difference learning, policy gradients and model fitting/planning. Advanced can develop neural actor–critic algorithms such as PPO/SAC, offline learning, deeper estimation and control, latent models and cross-task adaptation. Those are a proposed later revision; the current Advanced course emphasizes research-study design.

@@ -10,9 +10,9 @@ Prerequisites: No robotics, programming or machine-learning background. Basic ar
 
 ## [Embodied AI Intermediate](courses/intermediate/README.md)
 
-6 lessons · Intermediate. Specify robot/data interfaces; compare imitation, interaction and model-based baselines; produce a reproducible experiment bundle.
+16 weeks · Intermediate. A 16-week robot-first semester: sensing, bodies and skills lead into geometry, control, neural learning, reinforcement learning, world models and reproducible experiments.
 
-Prerequisites: Complete Basics or explain feedback, episodes, reward and evaluation. Read and edit basic Python.
+Prerequisites: Complete Basics; algebra and basic Python. Vectors, probability and derivatives are introduced through robot problems.
 
 ## [Embodied AI Advanced](courses/advanced/README.md)
 
@@ -33,6 +33,7 @@ On the lab website, open **Resources → Learning Center** at `/resource/learnin
 ```sh
 python3 -B -m unittest discover -s labs -v
 python3 -B tools/check_basics_snippets.py
+python3 -B tools/check_intermediate_snippets.py
 ```
 
 The original [extended book drafts](OUTLINE.md), [research reading list](REFERENCES.md) and existing experiments are retained. They are optional background rather than prerequisites for the Basics course. The advanced and reading courses provide teaching material and proposed experiments, not claims of reproduced frontier-model or physical-robot results.

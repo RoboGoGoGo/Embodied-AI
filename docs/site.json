@@ -30,18 +30,31 @@
       "id": "embodied-ai-intermediate",
       "title": "Embodied AI Intermediate",
       "level": "Intermediate",
-      "description": "Specify robot/data interfaces; compare imitation, interaction and model-based baselines; produce a reproducible experiment bundle.",
-      "prerequisites": "Complete Basics or explain feedback, episodes, reward and evaluation. Read and edit basic Python.",
+      "description": "A 16-week robot-first semester: sensing, bodies and skills lead into geometry, control, neural learning, reinforcement learning, world models and reproducible experiments.",
+      "prerequisites": "Complete Basics; algebra and basic Python. Vectors, probability and derivatives are introduced through robot problems.",
       "overview": "book/embodied-ai-intermediate",
       "lessons": [
-        "book/embodied-ai-intermediate/01-episode-contracts",
-        "book/embodied-ai-intermediate/02-imitation-baselines",
-        "book/embodied-ai-intermediate/03-reward-and-exploration",
-        "book/embodied-ai-intermediate/04-system-identification",
-        "book/embodied-ai-intermediate/05-programmatic-experience",
-        "book/embodied-ai-intermediate/06-reproducible-comparisons"
+        "book/embodied-ai-intermediate/01-give-a-robot-a-task",
+        "book/embodied-ai-intermediate/02-choose-a-body",
+        "book/embodied-ai-intermediate/03-see-the-workspace",
+        "book/embodied-ai-intermediate/04-program-robot-skills",
+        "book/embodied-ai-intermediate/05-describe-robot-motion",
+        "book/embodied-ai-intermediate/06-reason-about-uncertain-readings",
+        "book/embodied-ai-intermediate/07-follow-a-motion",
+        "book/embodied-ai-intermediate/08-learn-from-demonstrations",
+        "book/embodied-ai-intermediate/09-learn-useful-features",
+        "book/embodied-ai-intermediate/10-teach-using-rewards",
+        "book/embodied-ai-intermediate/11-improve-actions-through-experience",
+        "book/embodied-ai-intermediate/12-learn-continuous-actions",
+        "book/embodied-ai-intermediate/13-predict-before-acting",
+        "book/embodied-ai-intermediate/14-practice-across-situations",
+        "book/embodied-ai-intermediate/15-evaluate-robot-learning",
+        "book/embodied-ai-intermediate/16-present-a-learning-project"
       ],
-      "status": "First teaching edition"
+      "status": "First teaching edition",
+      "durationWeeks": 16,
+      "subtitle": "How Robots Sense, Move and Learn",
+      "studyTime": "16 weeks; about 3 guided hours and 3\u20135 independent hours per week."
     },
     {
       "id": "embodied-ai-advanced",
@@ -185,90 +198,238 @@
       "course": "embodied-ai-basics"
     },
     {
-      "slug": "book/embodied-ai-intermediate/01-episode-contracts",
-      "title": "1. Specify an Episode Before Training",
-      "description": "Define compatible observations, actions, timing and outcomes.",
+      "slug": "book/embodied-ai-intermediate/01-give-a-robot-a-task",
+      "title": "1. Give a Robot a Task",
+      "description": "Turn a manipulation request into observable goals, action contracts and an auditable episode.",
       "group": "book",
-      "source": "courses/intermediate/01-episode-contracts.md",
+      "source": "courses/intermediate/01-give-a-robot-a-task.md",
       "course": "embodied-ai-intermediate",
       "lesson": 1,
       "practice": {
         "mission": "transfer",
-        "focus": "Write the observation/action contract, then export a trial and identify the command, swept frames and final-state checks."
-      }
+        "focus": "Specify the observation/action contract, then export a starter trial and identify which observations establish grasp and supported release."
+      },
+      "aliases": [
+        "01-episode-contracts"
+      ]
     },
     {
-      "slug": "book/embodied-ai-intermediate/02-imitation-baselines",
-      "title": "2. Build an Imitation Baseline",
-      "description": "Compare label coverage under matched training and action budgets.",
+      "slug": "book/embodied-ai-intermediate/02-choose-a-body",
+      "title": "2. Choose a Body and Its Capabilities",
+      "description": "Relate joints, reach, tools, action units and coordinated bodies to the task a robot can execute.",
       "group": "book",
-      "source": "courses/intermediate/02-imitation-baselines.md",
+      "source": "courses/intermediate/02-choose-a-body.md",
       "course": "embodied-ai-intermediate",
       "lesson": 2,
-      "lab": "recovery",
       "practice": {
-        "mission": "variation",
-        "focus": "Compare hardcoded and observation-conditioned pickup under identical seeds and move budgets."
+        "mission": "reach",
+        "focus": "Inspect the teaching hand workspace and units, then distinguish its waypoint contract from a real arm joint-space model."
       }
     },
     {
-      "slug": "book/embodied-ai-intermediate/03-reward-and-exploration",
-      "title": "3. Train from Rewards Without Confusing the Goal",
-      "description": "Separate reward shaping, interaction cost and independent task checks.",
+      "slug": "book/embodied-ai-intermediate/03-see-the-workspace",
+      "title": "3. Help a Robot See Its Workspace",
+      "description": "Connect camera measurements, depth, calibration and timestamps to usable robot observations.",
       "group": "book",
-      "source": "courses/intermediate/03-reward-and-exploration.md",
+      "source": "courses/intermediate/03-see-the-workspace.md",
       "course": "embodied-ai-intermediate",
       "lesson": 3,
       "practice": {
-        "mission": "transfer",
-        "focus": "Define a reach-based reward proxy and compare it with supported-placement success on an incomplete program."
+        "mission": "precision",
+        "focus": "Compare the declared sensor-offset exercise with real image calibration; list which quantities the teaching workbench supplies directly."
       }
     },
     {
-      "slug": "book/embodied-ai-intermediate/04-system-identification",
-      "title": "4. Fit and Validate a Dynamics Model",
-      "description": "Measure prediction error and control usefulness separately.",
+      "slug": "book/embodied-ai-intermediate/04-program-robot-skills",
+      "title": "4. Program Reach, Grasp, Move and Release",
+      "description": "Build a traceable programmed baseline with skill preconditions, postconditions and recovery.",
       "group": "book",
-      "source": "courses/intermediate/04-system-identification.md",
+      "source": "courses/intermediate/04-program-robot-skills.md",
       "course": "embodied-ai-intermediate",
       "lesson": 4,
-      "lab": "planning",
       "practice": {
         "mission": "clearance",
-        "focus": "Sweep carry heights 0.13, 0.145 and 0.18 m. Predict clearance using the block half-size before running."
+        "focus": "Write grasp and carry preconditions, inspect a missed grasp or clearance failure, and export the frozen program with the event trace."
       }
     },
     {
-      "slug": "book/embodied-ai-intermediate/05-programmatic-experience",
-      "title": "5. Create Experience with Task Programs",
-      "description": "Specify skill preconditions, postconditions and diverse scene splits.",
+      "slug": "book/embodied-ai-intermediate/05-describe-robot-motion",
+      "title": "5. Describe Where the Robot and Objects Are",
+      "description": "Use vectors, rotations and kinematics to connect sensor coordinates to robot motion.",
       "group": "book",
-      "source": "courses/intermediate/05-programmatic-experience.md",
+      "source": "courses/intermediate/05-describe-robot-motion.md",
       "course": "embodied-ai-intermediate",
       "lesson": 5,
-      "lab": "workcell",
       "practice": {
-        "mission": "sorting",
-        "focus": "Write preconditions and postconditions for grasp, carry and release; generate episodes over three seeds."
+        "mission": "reach",
+        "focus": "Transform a target between declared frames on paper, then inspect the teaching waypoints; distinguish its hand coordinates from the planar joint model."
       }
     },
     {
-      "slug": "book/embodied-ai-intermediate/06-reproducible-comparisons",
-      "title": "6. Run a Reproducible Comparison",
-      "description": "Build an auditable result bundle and a small ablation.",
+      "slug": "book/embodied-ai-intermediate/06-reason-about-uncertain-readings",
+      "title": "6. Let a Robot Reason About Uncertain Measurements",
+      "description": "Use probability, conditional information and simple fusion to interpret incomplete robot observations.",
       "group": "book",
-      "source": "courses/intermediate/06-reproducible-comparisons.md",
+      "source": "courses/intermediate/06-reason-about-uncertain-readings.md",
       "course": "embodied-ai-intermediate",
       "lesson": 6,
       "practice": {
+        "mission": "precision",
+        "focus": "Compare a supplied calibration offset with an inferred uncertainty model. State which missing quantities would be needed to test probabilistic sensor fusion."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/07-follow-a-motion",
+      "title": "7. Make a Robot Follow a Motion",
+      "description": "Connect tracking error, timestep, bounded commands and simple dynamics to closed-loop robot motion.",
+      "group": "book",
+      "source": "courses/intermediate/07-follow-a-motion.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 7,
+      "practice": {
+        "mission": "reach",
+        "focus": "Compare two waypoint spacings or action budgets while keeping starts fixed; distinguish the kinematic teaching steps from the separate velocity-integrator lab."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/08-learn-from-demonstrations",
+      "title": "8. Teach a Robot Through Demonstrations",
+      "description": "Fit an action predictor from recorded robot experience and test its coverage in execution.",
+      "group": "book",
+      "source": "courses/intermediate/08-learn-from-demonstrations.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 8,
+      "practice": {
         "mission": "variation",
-        "focus": "Freeze two programs before the checks. Report success, distance and move count without tuning on test seeds."
+        "focus": "Compare centred-only and recovery-covered decisions on matched starts; report which labels or human-written rules supply the correction."
+      },
+      "aliases": [
+        "02-imitation-baselines"
+      ],
+      "lab": "recovery"
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/09-learn-useful-features",
+      "title": "9. Learn Useful Features from Robot Experience",
+      "description": "Understand neural prediction, backpropagation and representation objectives through a small executable model.",
+      "group": "book",
+      "source": "courses/intermediate/09-learn-useful-features.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 9,
+      "practice": {
+        "mission": "variation",
+        "focus": "Identify the structured features supplied by the browser and compare them with the observations an image-based learner would need to infer."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/10-teach-using-rewards",
+      "title": "10. Teach a Robot Using Rewards",
+      "description": "Define a robot reinforcement-learning problem through states, observations, policies, returns and value.",
+      "group": "book",
+      "source": "courses/intermediate/10-teach-using-rewards.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 10,
+      "practice": {
+        "mission": "transfer",
+        "focus": "Define a proximity reward and an independent placement predicate, then inspect a program that reaches the tray without completing supported release."
+      },
+      "aliases": [
+        "03-reward-and-exploration"
+      ]
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/11-improve-actions-through-experience",
+      "title": "11. Improve Actions Through Trial and Error",
+      "description": "Implement temporal-difference updates, exploration and finite-horizon tabular Q-learning.",
+      "group": "book",
+      "source": "courses/intermediate/11-improve-actions-through-experience.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 11,
+      "practice": {
+        "mission": "reach",
+        "focus": "Use a frozen hand-written reach program as an execution comparison; keep its design assistance separate from the CPU Q-learning experiment."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/12-learn-continuous-actions",
+      "title": "12. Learn Smooth, Continuous Robot Actions",
+      "description": "Derive a small stochastic-policy update and distinguish sampled actions, mean actions and executable control.",
+      "group": "book",
+      "source": "courses/intermediate/12-learn-continuous-actions.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 12,
+      "practice": {
+        "mission": "reach",
+        "focus": "Specify how a bounded robot command would differ from the Gaussian teaching action; inspect the browser\u2019s waypoint contract without calling it a trained policy."
+      }
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/13-predict-before-acting",
+      "title": "13. Predict What Will Happen Before Acting",
+      "description": "Fit a response model, validate its predictions and separate replanning from model learning.",
+      "group": "book",
+      "source": "courses/intermediate/13-predict-before-acting.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 13,
+      "practice": {
+        "mission": "clearance",
+        "focus": "Predict block clearance, freeze candidate heights and inspect actual teaching-world outcomes; keep geometric checks separate from the scalar response-fitting exercise."
+      },
+      "aliases": [
+        "04-system-identification"
+      ],
+      "lab": "planning"
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/14-practice-across-situations",
+      "title": "14. Practice Across Different Situations",
+      "description": "Generate traceable task variations and distinguish coverage, curricula, adaptation and simulation evidence.",
+      "group": "book",
+      "source": "courses/intermediate/14-practice-across-situations.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 14,
+      "practice": {
+        "mission": "sorting",
+        "focus": "Execute the declared two-object program across the three teaching seeds, export outcomes and distinguish its episodes from the CPU configuration samples."
+      },
+      "aliases": [
+        "05-programmatic-experience"
+      ],
+      "lab": "workcell"
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/15-evaluate-robot-learning",
+      "title": "15. Find Out Whether the Robot Actually Learned",
+      "description": "Use independent evidence, uncertainty, matched comparisons and clear denominators to evaluate robot learning.",
+      "group": "book",
+      "source": "courses/intermediate/15-evaluate-robot-learning.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 15,
+      "practice": {
+        "mission": "variation",
+        "focus": "Freeze two programs before the checks, export all seed outcomes and state what these deterministic cases can and cannot establish statistically."
+      },
+      "aliases": [
+        "06-reproducible-comparisons"
+      ]
+    },
+    {
+      "slug": "book/embodied-ai-intermediate/16-present-a-learning-project",
+      "title": "16. Present a Reproducible Robot-Learning Project",
+      "description": "Assemble a complete comparison connecting robot interfaces, learning mechanisms and retained evidence.",
+      "group": "book",
+      "source": "courses/intermediate/16-present-a-learning-project.md",
+      "course": "embodied-ai-intermediate",
+      "lesson": 16,
+      "practice": {
+        "mission": "sorting",
+        "focus": "Choose one declared intervention, freeze the program, retain every teaching-world seed result and defend the scope of the comparison."
       }
     },
     {
       "slug": "book/embodied-ai-intermediate",
       "title": "Embodied AI Intermediate",
-      "description": "Specify robot/data interfaces; compare imitation, interaction and model-based baselines; produce a reproducible experiment bundle.",
+      "description": "A 16-week robot-first semester: sensing, bodies and skills lead into geometry, control, neural learning, reinforcement learning, world models and reproducible experiments.",
       "group": "book",
       "source": "courses/intermediate/README.md",
       "course": "embodied-ai-intermediate"

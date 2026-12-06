@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "course": "embodied-ai-intermediate",
+  "weeks": [
+    {
+      "week": 1,
+      "slug": "01-give-a-robot-a-task",
+      "title": "Give a Robot a Task",
+      "summary": "Turn a manipulation request into observable goals, action contracts and an auditable episode.",
+      "figures": [
+        "The measurement, estimate, policy, controller and physical outcome have distinct roles in a feedback system.",
+        "A capture before the decision is a possible input; a later capture is feedback rather than causal training input."
+      ]
+    },
+    {
+      "week": 2,
+      "slug": "02-choose-a-body",
+      "title": "Choose a Body and Its Capabilities",
+      "summary": "Relate joints, reach, tools, action units and coordinated bodies to the task a robot can execute.",
+      "figures": [
+        "The body, controller, task and sensing interface jointly determine what a requested action can mean.",
+        "The two-link radial workspace extends from 0.10 to 0.50 metres; a target at 0.60 metres is outside the ideal range."
+      ]
+    },
+    {
+      "week": 3,
+      "slug": "03-see-the-workspace",
+      "title": "Help a Robot See Its Workspace",
+      "summary": "Connect camera measurements, depth, calibration and timestamps to usable robot observations.",
+      "figures": [
+        "Appearance, depth, joint sensing and contact provide different information that requires geometric and temporal alignment.",
+        "Two differently scaled three-dimensional points project to the same pixel in the ideal pinhole camera model."
+      ]
+    },
+    {
+      "week": 4,
+      "slug": "04-program-robot-skills",
+      "title": "Program Reach, Grasp, Move and Release",
+      "summary": "Build a traceable programmed baseline with skill preconditions, postconditions and recovery.",
+      "figures": [
+        "A skill transition requires a meaningful postcondition, with inspection or recovery when evidence is missing.",
+        "A five-centimetre carried block needs its centre above 0.145 metres to clear a twelve-centimetre divider geometrically."
+      ]
+    },
+    {
+      "week": 5,
+      "slug": "05-describe-robot-motion",
+      "title": "Describe Where the Robot and Objects Are",
+      "summary": "Use vectors, rotations and kinematics to connect sensor coordinates to robot motion.",
+      "figures": [
+        "A rotated camera frame and translated origin express one physical point in two coordinate systems.",
+        "A two-link planar arm with lengths 0.30 and 0.20 metres reaches (0.30, 0.20) metres at shoulder zero and elbow pi over two."
+      ]
+    },
+    {
+      "week": 6,
+      "slug": "06-reason-about-uncertain-readings",
+      "title": "Let a Robot Reason About Uncertain Measurements",
+      "summary": "Use probability, conditional information and simple fusion to interpret incomplete robot observations.",
+      "figures": [
+        "A prior, likelihood and observation combine to update a hypothesis rather than treating a detector score as certainty.",
+        "Independent Gaussian measurements at 0.30 and 0.34 metres combine at 0.308 metres with a narrower stated error distribution."
+      ]
+    },
+    {
+      "week": 7,
+      "slug": "07-follow-a-motion",
+      "title": "Make a Robot Follow a Motion",
+      "summary": "Connect tracking error, timestep, bounded commands and simple dynamics to closed-loop robot motion.",
+      "figures": [
+        "Tracking error produces a velocity request that must be interpreted through a timestep, limits and actual actuator response.",
+        "Executed bounded-integrator position traces compare gains 0.5 and 2.0 under the same timestep and velocity limit."
+      ]
+    },
+    {
+      "week": 8,
+      "slug": "08-learn-from-demonstrations",
+      "title": "Teach a Robot Through Demonstrations",
+      "summary": "Fit an action predictor from recorded robot experience and test its coverage in execution.",
+      "figures": [
+        "Recorded observation-action pairs define a supervised loss, and a retained parameter update changes the predicted action.",
+        "The actual CPU linear-policy training run reduces its squared-error objective on the authored mapping; this is not a native robot success curve."
+      ]
+    },
+    {
+      "week": 9,
+      "slug": "09-learn-useful-features",
+      "title": "Learn Useful Features from Robot Experience",
+      "summary": "Understand neural prediction, backpropagation and representation objectives through a small executable model.",
+      "figures": [
+        "A neural predictor maps an authored feature through a hidden tanh activation to an action-like scalar output, with gradients following the computation backward.",
+        "The CPU one-hidden-unit model reduces its measured training loss on scalar feature pairs; this is not an image-perception experiment."
+      ]
+    },
+    {
+      "week": 10,
+      "slug": "10-teach-using-rewards",
+      "title": "Teach a Robot Using Rewards",
+      "summary": "Define a robot reinforcement-learning problem through states, observations, policies, returns and value.",
+      "figures": [
+        "A policy interacts through actions, transitions and rewards under an explicitly defined state and observation interface.",
+        "The four authored reward contributions at discount 0.9 are minus 1, minus 0.9, minus 0.81 and plus 7.29, summing to 4.58."
+      ]
+    },
+    {
+      "week": 11,
+      "slug": "11-improve-actions-through-experience",
+      "title": "Improve Actions Through Trial and Error",
+      "summary": "Implement temporal-difference updates, exploration and finite-horizon tabular Q-learning.",
+      "figures": [
+        "An observed transition produces a reward-plus-next-value target, followed by a retained action-value update.",
+        "The executed tabular learner is evaluated at fixed transition budgets across eight seeds; shading denotes between-seed standard deviation, not a confidence interval."
+      ]
+    },
+    {
+      "week": 12,
+      "slug": "12-learn-continuous-actions",
+      "title": "Learn Smooth, Continuous Robot Actions",
+      "summary": "Derive a small stochastic-policy update and distinguish sampled actions, mean actions and executable control.",
+      "figures": [
+        "A stochastic action distribution receives a score-weighted reward update; the action transform and baseline are part of the definition.",
+        "Actual Gaussian policy-gradient runs reduce mean-action error across eight seeds; the fixed sampling variance remains part of expected stochastic return."
+      ]
+    },
+    {
+      "week": 13,
+      "slug": "13-predict-before-acting",
+      "title": "Predict What Will Happen Before Acting",
+      "summary": "Fit a response model, validate its predictions and separate replanning from model learning.",
+      "figures": [
+        "Observed action-response records fit a dynamics model; planning objectives and fresh feedback have separate roles.",
+        "The authored command-travel pairs fit gain 14, while a held-out command under gain 10 reveals a minus-three-centimetre residual."
+      ]
+    },
+    {
+      "week": 14,
+      "slug": "14-practice-across-situations",
+      "title": "Practice Across Different Situations",
+      "summary": "Generate traceable task variations and distinguish coverage, curricula, adaptation and simulation evidence.",
+      "figures": [
+        "Seeded configurations, executable behavior, recorded episodes and learning updates are distinct stages with explicit lineage.",
+        "Development and held-out seeds sample the same declared object-position and divider-height ranges; fresh seeds alone do not establish a new embodiment."
+      ]
+    },
+    {
+      "week": 15,
+      "slug": "15-evaluate-robot-learning",
+      "title": "Find Out Whether the Robot Actually Learned",
+      "summary": "Use independent evidence, uncertainty, matched comparisons and clear denominators to evaluate robot learning.",
+      "figures": [
+        "Candidate identity, data separation, condition groups and declared resource budgets support an interpretable comparison.",
+        "Five successes in eight authored independent trials give an approximate Wilson interval from 0.306 to 0.863 under the stated binomial model."
+      ]
+    },
+    {
+      "week": 16,
+      "slug": "16-present-a-learning-project",
+      "title": "Present a Reproducible Robot-Learning Project",
+      "summary": "Assemble a complete comparison connecting robot interfaces, learning mechanisms and retained evidence.",
+      "figures": [
+        "A capstone connects a falsifiable question to matched conditions, exact candidates, raw outcomes and a reproducible report.",
+        "The executed eight-seed toy-chain comparison shows success for updated tables and failure for frozen zero tables under equal 1,200-transition collection budgets."
+      ]
+    }
+  ]
+}

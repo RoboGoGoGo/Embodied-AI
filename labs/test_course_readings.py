@@ -42,7 +42,7 @@ class CoursePublicationTests(unittest.TestCase):
         provenance = json.loads((ROOT / 'assets/basics/images.json').read_text())
         self.assertEqual(len(provenance['images']), 10)
         lessons = [p for p in manifest['pages'] if p.get('lesson')]
-        self.assertEqual(len(lessons), 30)
+        self.assertEqual(len(lessons), 40)
         for page in lessons:
             text = (ROOT / page['source']).read_text()
             for heading in ('What you will learn', 'The idea', 'Work it through', 'Check your understanding'):
@@ -95,3 +95,38 @@ class CoursePublicationTests(unittest.TestCase):
                 self.assertGreater(len(page['practice']['focus']), 50)
                 self.assertIn('## Browser experiment', text)
             self.assertNotIn('A paper-reading submission must also', text)
+
+
+class SemesterPublicationTests(unittest.TestCase):
+    def test_sixteen_week_order_equations_code_figures_and_legacy_links(self):
+        import hashlib
+        manifest=json.loads((ROOT/'docs/site.json').read_text())
+        course=next(c for c in manifest['courses'] if c['id']=='embodied-ai-intermediate')
+        self.assertEqual(course['durationWeeks'],16)
+        pages=[next(p for p in manifest['pages'] if p['slug']==slug) for slug in course['lessons']]
+        self.assertEqual([p['lesson'] for p in pages],list(range(1,17)))
+        aliases={alias for p in pages for alias in p.get('aliases',[])}
+        self.assertEqual(aliases,{'01-episode-contracts','02-imitation-baselines','03-reward-and-exploration','04-system-identification','05-programmatic-experience','06-reproducible-comparisons'})
+        overview=next(p for p in manifest['pages'] if p['slug']==course['overview'])
+        self.assertEqual((ROOT/overview['source']).read_text().split('\n\n')[1],course['description'])
+        inventory=json.loads((ROOT/'assets/intermediate/diagrams/figures.json').read_text())
+        self.assertEqual(len(inventory['figures']),32)
+        data=ROOT/'assets/intermediate/diagrams/lab-results.json'
+        self.assertEqual(hashlib.sha256(data.read_bytes()).hexdigest(),inventory['data_sha256'])
+        report=json.loads(data.read_text())
+        self.assertEqual(report['source_sha256'],hashlib.sha256((ROOT/'labs/semester.py').read_bytes()).hexdigest())
+        for page in pages:
+            text=(ROOT/page['source']).read_text()
+            self.assertIn('$$',text)
+            self.assertEqual(text.count('```python\n'),2)
+            self.assertEqual(text.count('**Trace one input.**'),2)
+            self.assertIn('### Compare your reasoning',text)
+            self.assertIn('--week '+str(page['lesson']),text)
+            images=re.findall(r'!\[([^]]+)\]\(([^)]+)\)',text)
+            self.assertEqual(len(images),2)
+            for alt,relative in images:
+                self.assertGreater(len(alt),50)
+                file=(ROOT/page['source']).parent/relative
+                record=next(f for f in inventory['figures'] if f['file']==file.name)
+                self.assertEqual(record['week'],page['lesson'])
+                self.assertEqual(hashlib.sha256(file.read_bytes()).hexdigest(),record['sha256'])
