@@ -31,11 +31,13 @@ class CoursePublicationTests(unittest.TestCase):
         self.assertEqual(len(aliases), len(set(aliases)))
 
     def test_basics_is_illustrated_reading_and_other_courses_keep_practice(self):
-        import xml.etree.ElementTree as ET
+        import hashlib
         manifest = json.loads((ROOT / 'docs/site.json').read_text())
         course = next(c for c in manifest['courses'] if c['id'] == 'embodied-ai-basics')
         self.assertEqual(course['presentation'], 'illustrated')
         engine = (ROOT / 'labs/robot_workbench.mjs').read_text()
+        provenance = json.loads((ROOT / 'assets/basics/images.json').read_text())
+        self.assertEqual(len(provenance['images']), 10)
         lessons = [p for p in manifest['pages'] if p.get('lesson')]
         self.assertEqual(len(lessons), 30)
         for page in lessons:
@@ -53,11 +55,15 @@ class CoursePublicationTests(unittest.TestCase):
                 alt, relative = images[0]
                 self.assertGreater(len(alt), 50)
                 asset = (ROOT / page['source']).parent / relative
-                svg = ET.parse(asset).getroot()
-                self.assertEqual(svg.attrib['width'], '1280')
-                names = {node.tag.split('}')[-1] for node in svg.iter()}
-                self.assertTrue({'title', 'desc'}.issubset(names))
-                self.assertFalse({'script', 'foreignObject'}.intersection(names))
+                self.assertEqual(asset.suffix, '.webp')
+                data = asset.read_bytes()
+                self.assertEqual(data[:4], b'RIFF')
+                self.assertEqual(data[8:12], b'WEBP')
+                record = next(image for image in provenance['images'] if image['file'] == asset.name)
+                self.assertEqual(hashlib.sha256(data).hexdigest(), record['sha256'])
+                self.assertGreaterEqual(record['width'], 1024)
+                self.assertGreaterEqual(record['height'], 600)
+                self.assertIn('AI-generated illustration', text)
             else:
                 self.assertRegex(engine, r'id:\s*[\'"]' + re.escape(page['practice']['mission']) + r'[\'"]')
                 self.assertGreater(len(page['practice']['focus']), 50)

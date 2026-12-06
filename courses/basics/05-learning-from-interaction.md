@@ -12,9 +12,9 @@ By the end, you should be able to separate actions, reward signals and task comp
 
 A robot can learn from interaction: it acts, observes the consequence and receives a feedback signal. In reinforcement learning, **reward** is a number associated with an interaction. **Return** combines rewards over a sequence of interactions. A learning method updates behavior using this experience.
 
-![Being near a tray and completing a supported placement are different outcomes.](../../assets/basics/05-reward-and-goal.svg)
+![Left: the block is still held above the tray. Right: the block is supported inside the tray and the gripper has released it.](../../assets/basics/05-reward-and-goal.webp)
 
-*In the picture: Being near a tray and completing a supported placement are different outcomes.*
+*Left: the block is still held above the tray. Right: the block is supported inside the tray and the gripper has released it. AI-generated illustration.*
 
 The reward is designed or supplied by a system. It is not automatically the same thing as a human’s intention. Rewarding a hand for getting close to a tray may encourage hovering near it while still holding the object. Rewarding only a final placement may give little guidance about which earlier movement was useful.
 

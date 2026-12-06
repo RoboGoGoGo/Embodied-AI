@@ -12,9 +12,9 @@ By the end, you should be able to separate interface compatibility, adaptation a
 
 Transfer asks what remains useful when the task, environment, body or sensors change. Some knowledge is about a goal, such as placing a cup on a support. Some is about visual appearance. Some is closely tied to a particular controller or body.
 
-![A fixed arm and a mobile manipulator can share a goal while needing different actions.](../../assets/basics/09-transfer-and-bodies.svg)
+![A fixed arm and a mobile manipulator illustrate a shared manipulation goal with different movement and sensing requirements.](../../assets/basics/09-transfer-and-bodies.webp)
 
-*In the picture: A fixed arm and a mobile manipulator can share a goal while needing different actions.*
+*A fixed arm and a mobile manipulator illustrate a shared manipulation goal with different movement and sensing requirements. AI-generated illustration.*
 
 A fixed arm may reach an object relative to a stationary base. A mobile manipulator may first need to drive, estimate its position and transform the object location into the arm’s frame. Copying the same list of joint angles across them would not preserve the meaning of the movement.
 

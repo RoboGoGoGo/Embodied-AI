@@ -12,11 +12,11 @@ By the end, you should be able to identify observations, actions, goals and feed
 
 A robot does something in the physical world and senses what happens. That makes its intelligence **embodied**: the body, its surroundings and the consequences of movement matter. A robot sorting a cupboard needs more than the right answer to a question. Its hand must reach a real object, make contact and leave it in the right place.
 
-![The observation–action loop returns to a fresh measurement after every action.](../../assets/basics/01-feedback-loop.svg)
+![A robot arm reaches toward a red block while wrist and overhead cameras observe the workspace. New observations can reveal the effect of a movement.](../../assets/basics/01-feedback-loop.webp)
 
-*In the picture: The observation–action loop returns to a fresh measurement after every action.*
+*A robot arm reaches toward a red block while wrist and overhead cameras observe the workspace. New observations can reveal the effect of a movement. AI-generated illustration.*
 
-Four terms describe the loop in the picture:
+Four terms describe the loop illustrated by the workcell:
 
 | Term | Meaning | Example |
 | --- | --- | --- |

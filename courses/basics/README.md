@@ -4,9 +4,9 @@ Understand robot bodies, sensors, actions and learning through illustrated expla
 
 **Level:** Beginner. **Format:** Illustrated reading. **Status:** First teaching edition.
 
-![A robot arm, wheeled robot, quadruped and humanoid illustrate different bodies and ways to move.](../../assets/basics/03-robot-bodies.svg)
+![A robot arm, wheeled robot, quadruped and humanoid illustrate different bodies and ways to move.](../../assets/basics/03-robot-bodies.webp)
 
-*The same observation–action loop can appear in very different bodies. These drawings show generic types, not specific hardware models.*
+*The same observation–action loop can appear in very different bodies. AI-generated illustration of generic body types, not a hardware comparison.*
 
 ## Prerequisites
 
@@ -41,4 +41,4 @@ You are ready to continue when you can distinguish a measurement from world stat
 
 ## Illustrations
 
-All ten concept diagrams are original static vector assets in this repository. Their labels, descriptions and captions accompany the source lessons. [Illustration notes](../../assets/basics/README.md) describe how to regenerate them. Drawings explain principles; they are not photographs or measured experimental results.
+All ten images are photorealistic AI-generated educational assets. Captions and prose explain the concepts without relying on text inside the image. [Image provenance and prompts](../../assets/basics/README.md) accompany the assets. The images illustrate scenarios rather than documenting measured robot experiments.

@@ -12,9 +12,9 @@ By the end, you should be able to read units and coordinate frames before issuin
 
 An embodiment is the robot’s body together with its sensors and ways of acting. The same task can demand different actions from different embodiments.
 
-![These are generic body types, not particular commercial robot models.](../../assets/basics/03-robot-bodies.svg)
+![A fixed arm, wheeled robot, quadruped and humanoid illustrate different bodies, sensors and ways of moving.](../../assets/basics/03-robot-bodies.webp)
 
-*In the picture: These are generic body types, not particular commercial robot models.*
+*A fixed arm, wheeled robot, quadruped and humanoid illustrate different bodies, sensors and ways of moving. AI-generated illustration.*
 
 A fixed **robot arm** reaches within a limited region around its base. A **wheeled robot** can travel across a floor but may not be able to manipulate an object. A **quadruped** coordinates four legs and contacts with the ground. A **humanoid** must coordinate balance, stepping and any manipulation it performs. A mobile manipulator combines a moving base with an arm. An appearance alone does not tell you what a robot can reliably do.
 

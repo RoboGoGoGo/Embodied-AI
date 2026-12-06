@@ -12,9 +12,9 @@ By the end, you should be able to distinguish sensor bias, noise, delay and miss
 
 A sensor converts a physical quantity into a measurement. A camera responds to light; an encoder measures a joint’s rotation. They answer different questions. The robot must interpret and combine the readings to estimate what is happening.
 
-![Six sensor families measure different quantities; none directly reveals the whole world.](../../assets/basics/02-sensor-atlas.svg)
+![Six sensor examples: RGB camera, stereo depth camera and tactile fingertip above; rotary encoder, IMU board and microphone below.](../../assets/basics/02-sensor-atlas.webp)
 
-*In the picture: Six sensor families measure different quantities; none directly reveals the whole world.*
+*Six sensor examples: RGB camera, stereo depth camera and tactile fingertip above; rotary encoder, IMU board and microphone below. AI-generated illustration.*
 
 | Sensor | What it can contribute | What its reading does not establish by itself |
 | --- | --- | --- |

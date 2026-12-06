@@ -12,13 +12,13 @@ By the end, you should be able to explain what examples teach and why recovery e
 
 A demonstration shows a robot a situation and an action selected by a teacher. The teacher could be a person, another controller or a task program. The resulting data can include images, joint readings, actions and outcomes over time.
 
-![A recovery example teaches what to do away from the ideal starting position.](../../assets/basics/04-example-coverage.svg)
+![A researcher provides a hand-guided movement demonstration. The situations covered by demonstrations affect what a learner can infer.](../../assets/basics/04-example-coverage.webp)
 
-*In the picture: A recovery example teaches what to do away from the ideal starting position.*
+*A researcher provides a hand-guided movement demonstration. The situations covered by demonstrations affect what a learner can infer. AI-generated illustration.*
 
 **Behavior cloning** learns an action rule from these examples. It is similar to learning from worked examples: the learner needs examples relevant to the situations it will encounter. A small movement error changes the next observation, so an initially minor mistake can lead into unfamiliar states.
 
-Look at the three panels. A centred block and a closing action explain an ideal grasp. If the block is shifted left, repeating that same action can close on empty space. A recovery demonstration supplies a correction before closing. Its value comes from the situation and response it adds, rather than from merely being one more row of data.
+The image shows one way to provide a demonstration. A centred block and a closing action can explain an ideal grasp. If the block is shifted left, repeating that same action can close on empty space. A recovery demonstration supplies a correction before closing. Its value comes from the situation and response it adds, rather than from merely being one more row of data.
 
 A learned policy may imitate a teacher without understanding the teacher’s intention in the way a person would. Evaluate what it actually does on new situations. Examples also have a cost: count human interventions, labels and unsuccessful attempts when comparing methods.
 

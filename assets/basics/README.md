@@ -1,13 +1,9 @@
-# Basics illustrations
+# Basics image assets
 
-Ten original static SVG diagrams explain feedback, sensor families, robot bodies, demonstration coverage, rewards and goals, predictions, language grounding, evaluation, transfer, and policy/procedure improvement. No external photographs, brand-specific hardware assets or generative robot images are used. Robot and sensor sketches are schematic, not engineering drawings.
+Ten photorealistic AI-generated illustrations support the introductory course: a robot workcell with cameras, a sensor close-up, different robot bodies, hand-guided demonstrations, supported placement, changed floor conditions, language grounding, varied evaluation scenes, embodiment transfer and a research workspace.
 
-Each source lesson includes a descriptive alternative text, visible caption and a prose explanation of the illustrated idea. Examples and numerical counts are labelled as illustrations rather than measured robot outcomes. The website imports exact committed SVG bytes and their dimensions; image links can open the full-size diagram.
+All images were generated with the built-in **image_gen** tool using the **imagegen skill**, then encoded as WebP for the website. They contain no instructional text baked into the pixels: accessible descriptions, explanations and captions live in Markdown/HTML. The visible captions identify the images as AI-generated illustrations. They illustrate concepts rather than documenting real experiments, verified hardware models or reported performance.
 
-Regenerate using the Python standard library:
+[images.json](images.json) retains every final prompt, source-image digest, published-image digest, dimensions and transfer size. The final WebP assets are committed beside it. Selected original PNGs are retained locally in the website's ignored qualification workspace; the built-in originals are preserved at their generated-image location.
 
-```sh
-python3 tools/render_basics.py
-```
-
-The generator and SVGs are part of this repository’s existing publication terms; no additional reuse license is implied. All coding environments and native experiments remain separate lab activities.
+The website imports exact committed image bytes through its normal public-source snapshot. Basics readers provide full-size image access for closer inspection. Simulation and coding remain in the separate lab. Earlier SVG illustrations were replaced at the owner's request; no SVG generator is needed for these images.

@@ -12,9 +12,9 @@ By the end, you should be able to read success rates and distinguish pooled from
 
 Evaluation connects a claim to evidence. Before looking at outcomes, define the task, exact policy or program, conditions, attempt budget and success rule. A well-produced video of one successful attempt cannot establish how often the system succeeds.
 
-![These authored counts show why results should be separated by condition.](../../assets/basics/08-evaluation-conditions.svg)
+![Matched workcell scenes vary object position, clutter and illumination. Evaluation should report which conditions were tested.](../../assets/basics/08-evaluation-conditions.webp)
 
-*In the picture: These authored counts show why results should be separated by condition.*
+*Matched workcell scenes vary object position, clutter and illumination. Evaluation should report which conditions were tested. AI-generated illustration.*
 
 A result depends on the conditions under which it was obtained. The same robot can behave differently with new object positions, lighting, surfaces or instructions. Reporting only an average can hide a condition in which performance is poor.
 
@@ -24,7 +24,7 @@ Failures are useful evidence. Record their category, such as wrong target, faile
 
 ## Work it through
 
-The picture contains invented counts: four successes in four familiar-condition attempts, and one success in four changed-condition attempts. The pooled rate is 5 ÷ 8 = 62.5%. The condition-level rates, 100% and 25%, reveal a difference that the pooled number hides.
+Consider these invented counts: four successes in four familiar-condition attempts, and one success in four changed-condition attempts. The pooled rate is 5 ÷ 8 = 62.5%. The condition-level rates, 100% and 25%, reveal a difference that the pooled number hides.
 
 For a separate example, schedule ten attempts: six succeed, two fail the task and two cannot reset. Under an all-scheduled-attempts protocol, report 6/10 and list the reset errors separately. Excluding them produces a different statistic and needs an explicit explanation.
 

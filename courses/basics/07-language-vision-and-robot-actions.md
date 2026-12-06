@@ -12,9 +12,9 @@ By the end, you should be able to turn an instruction into observable object-sta
 
 A language instruction expresses a goal, often with useful context. It does not specify every motor command. To act on “put the red block in the blue tray,” a robot must connect words to the current scene and to actions its body can perform. This connection is often called **grounding**.
 
-![The words select a red target, a blue destination and a final relation between them.](../../assets/basics/07-language-grounding.svg)
+![A red target, green distractor and blue destination make object selection and the requested placement relation distinct questions.](../../assets/basics/07-language-grounding.webp)
 
-*In the picture: The words select a red target, a blue destination and a final relation between them.*
+*A red target, green distractor and blue destination make object selection and the requested placement relation distinct questions. AI-generated illustration.*
 
 The instruction has several parts: the target object is the red block, the destination is the blue tray and the desired relation is “in.” The green block is a distractor. Even a policy that can pick up any block can fail by choosing the wrong one.
 

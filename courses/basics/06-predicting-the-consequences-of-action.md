@@ -12,11 +12,11 @@ By the end, you should be able to explain how predictions and new observations g
 
 A world model predicts a consequence of an action. It can be a small rule, such as “one full command moves the rover 20 cm,” or a much richer learned system. A **planner** uses predictions to choose an action or sequence of actions that should help reach the goal.
 
-![The model predicts 60 cm of travel; the changed response produces only 42 cm.](../../assets/basics/06-prediction-and-observation.svg)
+![A wheeled robot meets a change from smooth floor to carpet. A motion model may need new measurements when conditions change.](../../assets/basics/06-prediction-and-observation.webp)
 
-*In the picture: The model predicts 60 cm of travel; the changed response produces only 42 cm.*
+*A wheeled robot meets a change from smooth floor to carpet. A motion model may need new measurements when conditions change. AI-generated illustration.*
 
-The picture separates a model’s expectation from an observation. Neither a confident prediction nor a detailed generated image establishes what will actually happen. Friction, load, contact and sensing can differ from the assumptions used to make the prediction.
+The floor transition in the image is an example of why a model’s expectation can differ from an observation. Neither a confident prediction nor a detailed generated image establishes what will actually happen. Friction, load, contact and sensing can differ from the assumptions used to make the prediction.
 
 A robot can use new measurements to revise an estimate. It can also **replan**: choose the next action using the updated information. These are distinct changes. A fixed model can be used with feedback and replanning; learning a model changes the predictor itself.
 

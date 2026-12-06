@@ -1,0 +1,99 @@
+{
+  "schema": "embodied-ai-basics-images-v1",
+  "generatedAt": "2026-12-06T01:56:21.043Z",
+  "tool": "image_gen built-in",
+  "skill": "imagegen",
+  "style": "photorealistic educational illustration",
+  "images": [
+    {
+      "file": "01-feedback-loop.webp",
+      "prompt": "Use case: scientific-educational. Asset: landscape editorial photograph-style course illustration, 16:9. Create a photorealistic contemporary robotics laboratory scene: a physically plausible articulated collaborative robot arm with a two-finger gripper reaching toward a red wooden cube on a clean light-gray worktable, with a blue receiving tray nearby. A small wrist-mounted camera and a separate overhead RGB-D camera both visibly observe the work area. Make the sensor-to-body-to-world relationship understandable through the physical arrangement, without graphical arrows or labels. Three-quarter camera view, crisp mechanical details, restrained blue-gray lab palette, soft natural daylight, realistic cables, hardware, shadows and materials. No text, no logos, no diagrams, no vector style, no futuristic fantasy hardware. This is an AI-generated educational image, not evidence of a real experiment.",
+      "sourceSha256": "a041e989def8b8ad23e07bc54e06d64c708ba7bf343a0de0302534537a4d7de3",
+      "sha256": "439d49354beab690f3f62733c8f9e8642117257d7daee00fa14c60d205c0ab3f",
+      "width": 1672,
+      "height": 941,
+      "bytes": 177888
+    },
+    {
+      "file": "02-sensor-atlas.webp",
+      "prompt": "Use case: scientific-educational. Asset: landscape photorealistic equipment flat-lay for an introductory robot sensing lesson, 16:9. On a matte pale-gray laboratory bench, arrange exactly six physically distinct real-looking sensor devices in a clean two-row three-column grid, evenly spaced, viewed obliquely from above. Top row: a compact industrial RGB camera with one lens; a stereo depth camera bar with two visible lenses; a small robotic fingertip tactile sensing pad. Bottom row: a silver rotary joint encoder with a shaft and cable; a small IMU circuit board with a central inertial sensor chip; a compact microphone capsule on a small board. Product-photography realism with believable connectors and sizes, fine textures, soft shadows and neutral lighting. No letters, numbers, labels, captions, arrows, graphic tiles, logos or watermarks. Not a drawing or SVG; realistic photographed hardware. Keep every item fully in frame and visually distinguishable.",
+      "sourceSha256": "29b77fb8cd805a43f5d8e9e3c142ac081f66d3cd418eae145c9be20bf0e9fe65",
+      "sha256": "dc49cddb750dcfecaf68e90fb72e318e26681c4e25298f29e4d2aa790351a68d",
+      "width": 1672,
+      "height": 941,
+      "bytes": 202766
+    },
+    {
+      "file": "03-robot-bodies.webp",
+      "prompt": "Use case: scientific-educational. Asset: landscape photograph-style illustration introducing robot body types, 16:9. A clean professional robotics research studio shows four physically plausible unbranded contemporary robots, each fully visible and with enough separation: a collaborative articulated robot arm with gripper on a pedestal; a compact wheeled mobile robot with sensing mast; a four-legged inspection robot with four anatomically clear articulated legs; and a humanoid robot with two arms, two legs and a sensor head. Realistic relative scale and grounded feet/wheels, a neutral gray studio backdrop, soft daylight, subtle blue-gray hardware accents, detailed joints and believable mechanical construction. Editorial documentary photography, not cartoon, no vector art, no futuristic science fiction. No writing, logos, watermarks, graphic labels or overlays. The image should make the different body structures immediately recognizable.",
+      "sourceSha256": "d7046f913e11617ad74a35154744f83e7e43623f362e21724bcb76437b7cf197",
+      "sha256": "a32a652d09721b7729555fb16104e5f5229536c72c3fdfd19e4b66e88642bb86",
+      "width": 1672,
+      "height": 941,
+      "bytes": 145168
+    },
+    {
+      "file": "04-example-coverage.webp",
+      "prompt": "Use case: scientific-educational. Asset: wide editorial photograph-style illustration for a beginner lesson on learning robot actions from demonstrations. Photorealistic robotics lab, close three-quarter view of an adult researcher gently hand-guiding a collaborative robot arm with a two-finger gripper toward a red cube on a gray table, with a blue tray as the destination. The person visibly uses a hand-guiding handle on the arm, not a dangerous hand between gripper fingers. A wrist camera and a second view camera are visible. Clear plausible joints, five anatomically correct fingers on each visible human hand, realistic contemporary equipment and cables, soft daylight, restrained blue-gray visual palette. The human demonstration and the robot's physical movement should be immediately readable. No text, diagrams, arrows, branding, cartoon or vector style. Landscape 16:9, professional educational photography look.",
+      "sourceSha256": "8bcbf3889c904accb14696d189284739e560d42ce25a8551f764c64fe47f7a2c",
+      "sha256": "ca2ee454558312f8da3cffb07f0011d921861dd0f51150e2ac6b1d60e7b823cb",
+      "width": 1672,
+      "height": 941,
+      "bytes": 178306
+    },
+    {
+      "file": "05-reward-and-goal.webp",
+      "prompt": "Use case: scientific-educational. Asset: landscape photorealistic two-panel teaching comparison, equal panels side by side with a thin neutral gap. Show the same contemporary collaborative robot arm, red wooden cube, blue shallow tray and gray table from the same viewpoint. LEFT: gripper holds the single red cube securely several centimetres above the tray, still unreleased. RIGHT: that single red cube rests flat inside the tray with the gripper open and retracted clearly above it. The two situations must be physically plausible and differ specifically in supported placement and release. Crisp realistic robot joints, believable fingers with a two-finger gripper, natural soft lab lighting, blue-gray neutral palette. No extra red cubes, no labels, no text, no checkmarks, no arrows, no vector art or cartoon. Do not depict recorded measurements; this is a realistic educational illustration.",
+      "sourceSha256": "86887b0436de5d8183fdeb69186dffd122ae85b66b92d6702c90d0e037dc99a0",
+      "sha256": "e15afe5000740ce127f0004b2390c257eed1174631fb2cc5b745a12c083970c4",
+      "width": 1774,
+      "height": 887,
+      "bytes": 118722
+    },
+    {
+      "file": "06-prediction-and-observation.webp",
+      "prompt": "Use case: scientific-educational. Asset: landscape editorial photograph-style illustration for robot motion prediction and changed conditions. A realistic compact wheeled mobile robot with a visible camera and front range sensor is stopped at the transition between a smooth light-gray laboratory floor and a short-pile dark-gray carpet mat. Both surfaces are clearly visible in the foreground, and there is an ordinary small docking marker in the distance. The scene should suggest that a motion response can depend on the surface, without depicting fabricated measured distances or impossible motion. Realistic wheels, contact with the floor, sensors, chassis and subtle cables; low three-quarter camera view, clean research lab, soft natural light and restrained blue-gray colors. No text, numbers, diagrams, plotted paths, arrows, holograms, logos or vector style. Wide 16:9 composition.",
+      "sourceSha256": "f416f05353038c2c16dffbf15d798e99eb11d2102ac744e076f32a53d3fa1669",
+      "sha256": "f16addf65426082ff3eae94b7f7bda85b09dc05301cc578b3e74f258744f0831",
+      "width": 1672,
+      "height": 941,
+      "bytes": 206738
+    },
+    {
+      "file": "07-language-grounding.webp",
+      "prompt": "Use case: scientific-educational. Asset: wide photograph-style illustration for a robot language-grounding lesson. Photorealistic tabletop manipulation scene in a contemporary lab, three-quarter overhead view. On the table are exactly one red wooden cube, one green wooden cube well separated as a distractor, and one empty shallow blue tray as destination. A realistic articulated robot arm with a two-finger gripper is approaching the RED cube while the green cube is untouched. A small wrist camera is visibly aimed at the objects. Make object colors unambiguous, hardware physically plausible, lighting natural and materials detailed. Restrained blue-gray surroundings and clean composition. No text, arrows, diagrams, UI overlays, captions, logos, vector art or cartoon. Landscape 16:9, suitable for a serious beginner educational course.",
+      "sourceSha256": "ebffe98ac5dbb5091bec09fc5e7905ffb37bc37fa31627f6564f21b88d50f731",
+      "sha256": "48a59a6d022c90f8193bd1be5226e39c5f70f3cba471422f703e54a2b3bcaa54",
+      "width": 1672,
+      "height": 941,
+      "bytes": 117870
+    },
+    {
+      "file": "08-evaluation-conditions.webp",
+      "prompt": "Use case: scientific-educational. Asset: landscape photorealistic three-panel editorial comparison about evaluating robots under changed conditions. Three equal photographic panels show the same contemporary robot-arm workcell with one red cube and one blue tray. Panel 1: uncluttered tabletop in soft daylight, cube near the arm. Panel 2: the same tabletop but cube repositioned farther sideways with one ordinary neutral-colored distractor object. Panel 3: the same setup with warmer dimmer illumination and a different cube position. Consistent camera perspective, physically plausible robot hardware and stable scale across panels, realistic materials and soft shadows. This illustrates changes in evaluation conditions, not success scores or measured outcomes. No numbers, text, charts, checkmarks, arrows, labels, logos, vector style or fantasy technology. Clear visual separation between the three photo panels.",
+      "sourceSha256": "417996a91d051ee9ba0646e214cbd5e9d868f22d79831071302b9f4a5b661444",
+      "sha256": "9bbcb3410544b2b49ff5382284f9920897c579e615a55b0b420be4a1a5398843",
+      "width": 1920,
+      "height": 640,
+      "bytes": 155364
+    },
+    {
+      "file": "09-transfer-and-bodies.webp",
+      "prompt": "Use case: scientific-educational. Asset: landscape photorealistic two-panel comparison of robot embodiments for a transfer-learning lesson. LEFT photographic panel: a fixed-base collaborative robot arm on a workbench reaches toward a plain ceramic cup beside a low shelf. RIGHT photographic panel: a wheeled mobile manipulator, consisting of a realistic mobile base and an articulated arm with a two-finger gripper, approaches a comparable cup beside a similar shelf. Both are contemporary plausible unbranded robotics equipment with visible cameras. Show enough of each robot to understand the stationary versus mobile base, with all wheels and supports grounded correctly. Same quiet blue-gray laboratory style, natural light, crisp joints and real textures. This illustrates a shared placement goal with different physical interfaces. No text, numbers, diagrams, arrows, cartoon, vector art, watermarks or science fiction.",
+      "sourceSha256": "2b85d4f89aa1fa05b71761c5a21f7c5e76c5d8994c7b28f63e162ce7ad880fdc",
+      "sha256": "013ac1fed0a5dd5fa05bb238262358013989e45507dc3274bd22b03794920628",
+      "width": 1774,
+      "height": 887,
+      "bytes": 194034
+    },
+    {
+      "file": "10-policy-and-procedure.webp",
+      "prompt": "Use case: scientific-educational. Asset: landscape editorial photograph-style illustration for a beginner lesson about improving robot learning methods. A realistic contemporary robotics research workspace: an articulated robot arm with gripper and a red cube/blue tray task on a bench in the foreground, with an adult researcher at a nearby workstation reviewing several physical printed scene photographs and organizing demonstration recordings. Show the physical robot and the researcher’s experimental work clearly, without readable text, fictional performance charts, holograms or claims of autonomous intelligence. Natural documentary photography, soft window light, detailed mechanical hardware, ordinary laptop and storage equipment, calm blue-gray palette. Frame the researcher from a three-quarter back view, no distorted hands. This is an illustrative research scene rather than evidence that a robot is improving itself. Wide 16:9, professional, photorealistic, no vector style, no diagrams, no logos, no watermark.",
+      "sourceSha256": "370e8f582e927731aa24f6e2b4332eb4d14ad1fab77b0902794452065fc4f35f",
+      "sha256": "981b74bab2ec26a42be20602da9262b21756b855fb399e2b3e0501a5b7e56345",
+      "width": 1672,
+      "height": 941,
+      "bytes": 237056
+    }
+  ]
+}
