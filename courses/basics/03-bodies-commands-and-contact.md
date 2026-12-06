@@ -12,6 +12,8 @@ Read units and coordinate frames before issuing a command.
 
 ## The idea
 
+A camera reports the correct cup coordinates, yet the hand moves sideways. How can correct numbers still become the wrong movement?
+
 A robot’s body determines which actions are physically possible and how a command changes the world. “Move to the cup” could require several arm joints, a moving base, two coordinated hands or a change in balance. A useful action interface must express the requested motion in a form that the particular body and controller can interpret.
 
 ![A fixed arm, wheeled robot, quadruped and humanoid illustrate different bodies, sensors and ways of moving.](../../assets/basics/03-robot-bodies.webp)
@@ -53,6 +55,10 @@ A **trajectory** describes motion over time. A path describes a geometric route,
 
 ### Frames make coordinates meaningful
 
+![Camera x points along table y and camera y against table x; camera point (0.10, 0) metres maps to table point (0.20, 0.20) metres.](../../assets/basics/diagrams/03-coordinate-frames.png)
+
+*Both frames describe the same point P. Rotate the displacement, then add the camera origin. These are the same coordinates used by `camera_to_table` below.*
+
 A coordinate frame supplies an origin and axes. Table, camera, robot-base and hand frames need not coincide. Transforming a point between frames usually involves both rotation and translation. Adding a fixed offset works only for the special case where the relevant axes already align.
 
 For a two-dimensional example, imagine camera x pointing along table y and camera y pointing against table x: a quarter-turn rotation. A camera-frame displacement of (0.10, 0) m then corresponds to a table-frame displacement of (0, 0.10) m. Treating the camera numbers as table numbers would move in the wrong direction even though the units match.
@@ -66,6 +72,10 @@ A grasp may need an appropriate contact arrangement and sufficient grip relative
 These distinctions explain why a rendered movement, a valid pose request and successful manipulation are different evidence. A drawing of a body does not establish its dynamics or controller compatibility.
 
 ## Work it through
+
+![A five-centimetre block has its lowest possible bottom at 13.5 centimetres above a divider whose maximum height is 13 centimetres.](../../assets/basics/diagrams/03-clearance.png)
+
+*The half-centimetre gap follows from the stated error bounds: 16.5 − 0.5 − 2.5 − (12 + 1) = 0.5 cm. Only this vertical geometric check is depicted.*
 
 **Units.** A target of 0.30 m equals 30 cm. If an interface interprets the number as centimetres, it requests 0.30 cm, a factor of 100 smaller. Correct arithmetic cannot repair an unspecified unit convention.
 
@@ -98,6 +108,8 @@ print(f"table x={x:.2f} m, y={y:.2f} m")
 table x=0.20 m, y=0.20 m
 ```
 
+**Trace one input.** The pair assigns 0.10 to `x_camera` and 0 to `y_camera`. Rotation produces (0, 0.10). Adding origin (0.20, 0.10) yields (0.20, 0.20), the labelled point in the diagram.
+
 The rotation changes direction; the translation changes the origin. This two-dimensional special case illustrates a transform. It is not a general three-dimensional camera-calibration implementation.
 
 ### Calculate a bounded geometric margin
@@ -121,6 +133,8 @@ print(f"worst-case geometric clearance: {margin:.1f} cm")
 worst-case geometric clearance: 0.5 cm
 ```
 
+**Trace one input.** The lowest bottom is 16.5 − 0.5 − 5/2 = 13.5 cm. The highest divider is 12 + 1 = 13 cm. Returning their difference gives the depicted 0.5 cm gap.
+
 The result concerns this block-height calculation only. Whole-arm geometry, orientation, execution error outside the stated bounds and contact dynamics remain separate questions.
 
 ## Think it through
@@ -128,6 +142,14 @@ The result concerns this block-height calculation only. Whole-arm geometry, orie
 1. A six-joint arm reaches the correct hand position but points the gripper sideways. Explain which part of pose was omitted.
 2. Two inverse-kinematics solutions give the same hand pose. Describe one reason to prefer one configuration over the other in a cupboard.
 3. Two hands hold a rigid box. Explain why requesting unrelated hand movements can be inconsistent with the shared object.
+
+### Compare your reasoning
+
+1. Hand orientation was omitted or tracked incorrectly. A pose contains orientation as well as position; reaching one point does not determine which way the fingers face.
+
+2. Prefer a solution whose elbow and other links clear the cupboard throughout the movement and respect joint limits. Equal final hand poses do not imply equal whole-arm paths.
+
+3. A rigid box constrains the relationship between the grasp points. Inconsistent hand requests can pull against each other or lose the grasp. Coordinated commands must respect the shared object and its contacts.
 
 ## Check your understanding
 

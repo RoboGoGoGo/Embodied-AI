@@ -12,6 +12,8 @@ Explain how predictions and new observations guide action.
 
 ## The idea
 
+A movement should leave a 14 cm gap, but the new measurement says 16 cm. Should the robot change its next plan, its model, or both?
+
 Before moving, a robot can ask what an action is likely to cause. A model answers a prediction question; a planner uses such predictions to compare choices. This is useful only when the predictions are adequate for the decision. A detailed imagined scene can still omit the contact or response that determines whether the real task succeeds.
 
 ![A wheeled robot meets a change from smooth floor to carpet. A motion model may need new measurements when conditions change.](../../assets/basics/06-prediction-and-observation.webp)
@@ -72,6 +74,10 @@ The necessary check is execution in the relevant environment under declared cond
 
 ## Work it through
 
+![A rover starts 28 centimetres away, predicts 14 centimetres remaining after one command, observes 16, and can replan or separately update its response model.](../../assets/basics/diagrams/06-replanning.png)
+
+*Solid arrows follow action and fresh observation. The dashed branch proposes a model update from the measured 12 cm movement. Replanning from 16 cm can also keep the original model; distinguish those changes.*
+
 Fit the gain from three authored measurements: command 0.25 gives 3.5 cm, 0.5 gives 7 cm and 1 gives 14 cm. Each yields 14 cm per full command. Agreement supports the proportional approximation on those measurements; an additional held-out movement tests it beyond its fitting rows.
 
 A rover now has a 28 cm gap. Its gain estimate is 14, so the plan predicts that two full commands will finish. After the first, a fresh measurement shows a 16 cm gap. Actual travel was 12 cm rather than the predicted 14 cm.
@@ -90,10 +96,14 @@ Here command and travel are supplied data. Fit travel approximately equal to gai
 
 ```python
 def fit_gain(pairs):
-    denominator = sum(command ** 2 for command, _ in pairs)
+    numerator = 0.0
+    denominator = 0.0
+    for command, travel in pairs:
+        numerator += command * travel
+        denominator += command ** 2
     if denominator == 0:
         raise ValueError("Need at least one nonzero command")
-    return sum(command * travel for command, travel in pairs) / denominator
+    return numerator / denominator
 
 measurements = [(0.25, 3.5), (0.5, 7.0), (1.0, 14.0)]
 gain = fit_gain(measurements)
@@ -107,6 +117,8 @@ print(f"prediction for command 0.5: {gain * 0.5:.1f} cm")
 fitted response: 14.0 cm per full command
 prediction for command 0.5: 7.0 cm
 ```
+
+**Trace one input.** The loop adds command × travel to the numerator: 0.875 + 3.5 + 14 = 18.375. It adds command² to the denominator: 0.0625 + 0.25 + 1 = 1.3125. Their ratio is 14. This is a fit constrained to predict zero travel at zero command.
 
 The ratio of sums minimizes squared travel error for this one-parameter, zero-intercept model. The fit is not a validation result. Different loads, starting velocities or held-out commands can reveal that the model is inadequate.
 
@@ -129,6 +141,8 @@ gain=10: gap=1.71 cm
 gain=14: gap=0.00 cm
 ```
 
+**Trace one input.** The chosen command is 6/14 ≈ 0.429. At gain 10 it predicts about 4.29 cm travel and 1.71 cm remaining. At gain 14 it predicts 6 cm travel and zero remaining. Both are predictions for the same command.
+
 These are two predictions, not two observed trials. Choosing which action is preferable also requires a tolerance, costs and model-validity assumptions.
 
 ## Think it through
@@ -137,6 +151,16 @@ These are two predictions, not two observed trials. Choosing which action is pre
 2. A planner succeeds more often after receiving fresh camera frames. What control is needed before attributing the gain to model learning?
 3. A policy obtains high predicted reward but fails fresh physical trials. Explain why repeating optimization in the same model is not independent validation.
 4. A robot is given the exact floor-response parameter by the test harness. Is that evidence that it identified the parameter from experience?
+
+### Compare your reasoning
+
+1. The model may ignore friction or load, or the measured box pose may be biased or delayed. An independently calibrated, time-aligned before/after pose measurement helps distinguish real short travel from an observation error.
+
+2. Use a replanning control with the same fresh frames and the original fixed model. Only a comparison that isolates the model update can attribute an additional gain to learning that model.
+
+3. Optimization repeatedly queries the same approximation and can exploit its errors. It supplies no new evidence that predicted transitions occur in the relevant environment; fresh execution under a frozen candidate is needed.
+
+4. No. The harness supplied the parameter as extra information. Identification requires estimating it from declared inputs and observed responses, with its collection cost and error reported.
 
 ## Check your understanding
 

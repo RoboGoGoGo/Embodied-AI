@@ -4,7 +4,7 @@ Four courses connect first robot concepts to experimental practice and critical 
 
 ## [Embodied AI Basics](courses/basics/README.md)
 
-10 lessons · Beginner. Build a working understanding of robot sensing, control, learning, planning and evaluation through illustrated lessons, worked calculations, annotated Python examples and explained answers.
+10 lessons · Beginner. Learn robot sensing, control, learning, planning and evaluation through illustrated lessons, explanatory diagrams, worked calculations, annotated Python and answer guides.
 
 Prerequisites: No robotics, programming or machine-learning background. Basic arithmetic is enough.
 
@@ -28,7 +28,7 @@ Prerequisites: Complete Basics; Intermediate is useful. Read methods, tables and
 
 ## Use the courses
 
-On the lab website, open **Resources → Learning Center** at `/resource/learning-center/`. Every course has its own lesson order, prerequisites and learning questions. Basics is an illustrated reading course with static Python examples and supplied outputs; executable coding and simulation practice live in the separate labs. Intermediate, Advanced and Paper Reading include specific browser experiments. The ten Basics lessons instead use photorealistic generated illustrations, worked examples, 20 checked Python snippets and reflection questions. Start with the [robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach): eight progressively harder missions, a visible arm, step/replay, collision/drop diagnostics and seeded checks. The four original feedback, recovery, planning and skill-programming labs remain available. Python exercises use Python 3.8+ and the standard library:
+On the lab website, open **Resources → Learning Center** at `/resource/learning-center/`. Every course has its own lesson order, prerequisites and learning questions. Basics is an illustrated reading course with static Python examples and supplied outputs; executable coding and simulation practice live in the separate labs. Intermediate, Advanced and Paper Reading include specific browser experiments. The ten Basics lessons instead use photorealistic generated illustrations, 13 explanatory diagrams, worked examples, 20 checked Python snippets with input traces and reflection questions with answer guides. Start with the [robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach): eight progressively harder missions, a visible arm, step/replay, collision/drop diagnostics and seeded checks. The four original feedback, recovery, planning and skill-programming labs remain available. Python exercises use Python 3.8+ and the standard library:
 
 ```sh
 python3 -B -m unittest discover -s labs -v

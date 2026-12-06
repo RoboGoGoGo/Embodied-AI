@@ -12,6 +12,8 @@ Explain what examples teach and why recovery examples matter.
 
 ## The idea
 
+A robot copies clean centred grasps but closes beside a slightly shifted block. What did the demonstrations fail to teach?
+
 A demonstration is a sequence of situations and actions selected by a teacher. The teacher may be an operator, another controller or a task program. Learning from demonstrations asks how to turn those examples into a policy that can choose useful actions when the teacher is no longer controlling the robot.
 
 ![An operator teleoperates a robot arm through a separate controller while camera observations and robot actions are recorded.](../../assets/basics/04-example-coverage.webp)
@@ -48,6 +50,10 @@ For a simple continuous action, squared error is one possible loss. If the teach
 The trained policy must later operate from its own inputs. A teacher watching an extra camera or using physical intuition may have information absent from the policy’s observation. If the missing information changes the correct action, copying the labels can become ambiguous even with many examples.
 
 ### Why coverage matters after the first mistake
+
+![Teleoperated observation-action pairs train a policy, while two authored teaching sets produce different nearest-example actions at a minus-one-centimetre offset.](../../assets/basics/diagrams/04-demonstration-coverage.png)
+
+*Follow collection → fitting → autonomous execution. The two lower boxes use the exact −1 cm query from the code: centred-only labels choose close; recovery labels choose left.*
 
 An action changes the next situation. A slight miss can put the robot in a state the teacher’s successful demonstrations rarely visited. Applying the nearest familiar action may make the deviation larger. This difference between the situations in the training data and those encountered during execution is a form of distribution shift.
 
@@ -97,7 +103,14 @@ nominal = [(0, "close"), (0, "close"), (0, "close")]
 recovery = [(-1, "left"), (0, "close"), (1, "right")]
 
 def nearest_action(offset, examples):
-    return min(examples, key=lambda row: abs(row[0] - offset))[1]
+    best_offset, best_action = examples[0]
+    best_distance = abs(best_offset - offset)
+    for recorded_offset, action in examples:
+        distance = abs(recorded_offset - offset)
+        if distance < best_distance:
+            best_distance = distance
+            best_action = action
+    return best_action
 
 for offset in [-1, 0, 1]:
     print(offset, nearest_action(offset, nominal),
@@ -112,7 +125,9 @@ for offset in [-1, 0, 1]:
 1 close right
 ```
 
-`min` chooses the row whose recorded offset is nearest. This fits no neural network; it is a small supervised lookup baseline. It exposes what the supplied labels cover without pretending to demonstrate physical recovery.
+**Trace one input.** At offset −1, every nominal row is one centimetre away and labelled close. In recovery data, the −1 row is an exact match, so its left label wins. Each loop row unpacks into a recorded offset and an action; `abs` makes the distance nonnegative.
+
+The loop keeps the row whose recorded offset is nearest; ties keep the earlier row. This fits no neural network; it is a small supervised lookup baseline. It exposes what the supplied labels cover without pretending to demonstrate physical recovery.
 
 ### Read an imitation loss
 
@@ -122,7 +137,10 @@ Compare predicted one-axis corrections with teacher labels, both in centimetres.
 def mean_squared_error(predicted, teacher):
     if len(predicted) != len(teacher) or not teacher:
         raise ValueError("Need equally sized, nonempty action lists")
-    return sum((p - t) ** 2 for p, t in zip(predicted, teacher)) / len(teacher)
+    total = 0.0
+    for prediction, label in zip(predicted, teacher):
+        total += (prediction - label) ** 2
+    return total / len(teacher)
 
 print(mean_squared_error([0.5], [2.0]))
 print(mean_squared_error([1.0, -1.0], [2.0, -2.0]))
@@ -138,6 +156,8 @@ print(sum([-1.0, 1.0]) / 2)
 0.0
 ```
 
+**Trace one input.** For the first call, the error is 0.5 − 2 = −1.5 and its square is 2.25. `zip` pairs each prediction with its teacher value; the loop adds squared errors, then divides by the number of labels.
+
 The loss measures label agreement under this objective. The final average illustrates a potential ambiguity, not a generally correct policy update. Actual training must specify a model, data split and optimization process.
 
 ## Think it through
@@ -146,6 +166,16 @@ The loss measures label agreement under this objective. The final average illust
 2. A dataset has video but no action commands. Explain what is missing for standard action-supervised behavior cloning and name a useful role the video could still have.
 3. A policy receives one camera, but its teleoperator used two cameras. Explain a possible ambiguity in the teaching data.
 4. Two datasets have the same number of frames. List two reasons their effective task coverage can differ.
+
+### Compare your reasoning
+
+1. Record the missed-grasp observation, the correction command, its units/frame and timestamp, subsequent observations and the eventual outcome. Keep interventions and controller identity so the recorded correction can be interpreted later.
+
+2. The video lacks a directly recorded robot action label for each observation, which standard action-supervised behavior cloning requires. It may still help learn visual representations or support a method that explicitly infers missing actions using additional assumptions or data.
+
+3. Two states can look identical through the policy camera while the extra teacher view reveals different correct actions. The same visible input can then receive conflicting labels; more copies of those labels do not resolve the missing information.
+
+4. Adjacent frames can repeat almost the same state, and one dataset can include varied starts and recoveries while another contains only successful centred approaches. Timing errors or incompatible command meanings can further reduce usable coverage.
 
 ## Check your understanding
 

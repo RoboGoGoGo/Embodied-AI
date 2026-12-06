@@ -7,7 +7,7 @@
       "id": "embodied-ai-basics",
       "title": "Embodied AI Basics",
       "level": "Beginner",
-      "description": "Build a working understanding of robot sensing, control, learning, planning and evaluation through illustrated lessons, worked calculations, annotated Python examples and explained answers.",
+      "description": "Learn robot sensing, control, learning, planning and evaluation through illustrated lessons, explanatory diagrams, worked calculations, annotated Python and answer guides.",
       "prerequisites": "No robotics, programming or machine-learning background. Basic arithmetic is enough.",
       "overview": "book/embodied-ai-basics",
       "lessons": [
@@ -179,7 +179,7 @@
     {
       "slug": "book/embodied-ai-basics",
       "title": "Embodied AI Basics",
-      "description": "Build a working understanding of robot sensing, control, learning, planning and evaluation through illustrated lessons, worked calculations, annotated Python examples and explained answers.",
+      "description": "Learn robot sensing, control, learning, planning and evaluation through illustrated lessons, explanatory diagrams, worked calculations, annotated Python and answer guides.",
       "group": "book",
       "source": "courses/basics/README.md",
       "course": "embodied-ai-basics"

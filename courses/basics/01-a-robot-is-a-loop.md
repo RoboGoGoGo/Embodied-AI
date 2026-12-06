@@ -12,6 +12,8 @@ Identify observations, actions, goals and feedback.
 
 ## The idea
 
+A robot closes its hand, announces a completed grasp, and leaves the cup on the table. Which link between sensing, choosing and acting could explain the mismatch?
+
 Imagine asking a robot to put a cup on a shelf. A useful answer is not a sentence saying where the cup belongs. The cup must actually move, stay supported and end in the requested place. The robot’s body, sensing and interaction with its surroundings determine whether its decisions work. This connection between decisions and consequences is the starting point of embodied AI.
 
 ![A robot arm reaches toward a red block while wrist and overhead cameras observe the workspace. New observations can reveal the effect of a movement.](../../assets/basics/01-feedback-loop.webp)
@@ -31,6 +33,10 @@ The **state** describes relevant properties of the world: robot joints and motio
 An **estimate** is the robot’s interpretation of its information: “the cup is probably held” or “the object is about 30 cm away.” This estimate can combine recent readings, previous actions and a model. It can be useful without being certain. Treating an estimate as an exact measurement conceals the possibility of a mistake.
 
 ### Policy, controller and environment
+
+![Sensors supply measurements to an estimate, a policy chooses an action, a controller tracks it, and the changed world supplies new feedback.](../../assets/basics/diagrams/01-feedback-loop.png)
+
+*Follow the arrows from a measurement to its physical consequence and back. The return arrow supplies feedback; it does not by itself change policy parameters.*
 
 A **policy** selects an action using the information it has. The action might be a desired hand displacement. A lower-level **controller** then tries to produce that motion through the motors. A larger system may also have a task planner that decides which subgoal comes next. These are roles in a system; some architectures combine them in one learned component.
 
@@ -101,6 +107,8 @@ gap=12 cm -> command=0.60
 gap=1 cm -> command=0.00
 ```
 
+**Trace one input.** With a 12 cm gap, the stopping test is false. Dividing by the supplied gain gives 12/20 = 0.6, below the full-command limit of 1.0. `min` selects the smaller number. At 1 cm the function returns zero before the division.
+
 The dictionary stores one observed quantity. `return` gives the selected value to a caller. The threshold and gain stay fixed, so the rule uses feedback without learning a parameter. A zero command here means stop; a real controller would need an explicit compatible action contract.
 
 ### Judge the outcome, not the last command
@@ -128,6 +136,8 @@ False
 True
 ```
 
+**Trace one input.** For `still_held`, the first condition is true but support and an empty hand are false. `and` requires all three conditions, so the result is false. For `released`, all three are true.
+
 `and` requires every listed condition to hold. The flags must come from suitable evidence; writing this function does not solve perception or establish that its inputs are reliable.
 
 ## Think it through
@@ -135,6 +145,14 @@ True
 1. A robot reports “grasp complete,” but the cup remains on the table. Identify the command, the desired outcome and one observation that could distinguish a grasp from empty fingers.
 2. A door opens between two camera frames. Explain why the most recent image does not necessarily describe the world when a motor command is executed.
 3. A rover rereads its distance after every movement but never changes its parameters. Decide whether this establishes feedback, learning, both or neither.
+
+### Compare your reasoning
+
+1. The close command requests finger movement. The desired outcome is control of the cup, followed eventually by supported placement. Observe whether the cup moves with the hand and whether contact or width supports a grasp interpretation; a command acknowledgement alone is insufficient.
+
+2. The frame describes its capture time. Capture-to-decision and decision-to-actuation delays allow the door to move before execution. Check timestamps and intervening motion rather than treating the newest available frame as the current world.
+
+3. It demonstrates feedback: each new reading can change the next command. With no retained parameter, model or other artifact changing from experience, it does not establish learning.
 
 ## Check your understanding
 

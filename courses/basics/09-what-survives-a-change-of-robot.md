@@ -12,6 +12,8 @@ Separate interface compatibility, adaptation and retained skill.
 
 ## The idea
 
+Adaptation helps on a new robot but makes an earlier task worse. What must be measured before calling the capability reusable?
+
 A robot that solves a task in one setup may rely on regularities that change elsewhere. A moved camera changes the observation geometry; a new gripper changes contact; a moving base changes the relationship between the room and the arm. Transfer asks which knowledge remains useful and what must change to make it useful in the target setting.
 
 ![A fixed arm and a mobile manipulator illustrate a shared manipulation goal with different movement and sensing requirements.](../../assets/basics/09-transfer-and-bodies.webp)
@@ -71,6 +73,10 @@ Testing one axis at a time can identify failure mechanisms; combined changes the
 
 ## Work it through
 
+![Frozen source and adapted candidates score four versus two successes on source trials and one versus four on target trials, each out of five.](../../assets/basics/diagrams/09-transfer-retention.png)
+
+*Solid bars are the frozen source policy; hatched bars are the adapted candidate. Read both groups: target success rises by 60 percentage points while source success falls by 40. These small authored counts are descriptive examples, not established performance estimates.*
+
 A source rover model uses 20 cm per full command. A target floor responds at 14 cm. Updating the gain can improve target predictions, but using 14 everywhere makes the source prediction wrong. Recognizing the condition or preserving separate applicable models is different from overwriting one number.
 
 For a separate authored evaluation, compare five source and five target attempts:
@@ -111,6 +117,8 @@ print(predict_travel("target", 1.0))
 14.0
 ```
 
+**Trace one input.** The source key selects gain 20 and the target key selects 14. Multiplying either by a full command of 1.0 returns that supplied travel estimate. The function raises an error instead of silently inventing a model for an unknown key.
+
 The remaining problem is identifying which condition applies and obtaining valid estimates. A lookup table does not establish perception, autonomous adaptation or cross-body control.
 
 ### Report improvement and forgetting together
@@ -133,6 +141,8 @@ source: -40 percentage points
 target: +60 percentage points
 ```
 
+**Trace one input.** For source, the rate changes from 4/5 = 0.8 to 2/5 = 0.4, giving (0.4 − 0.8) × 100 = −40 percentage points. Target changes from 0.2 to 0.8, giving +60. Tuple position `[0]` is successes and `[1]` is attempts.
+
 The target gain does not cancel the need to report source loss. These tiny samples also leave uncertainty; the calculation is a descriptive summary, not a significance test.
 
 ## Think it through
@@ -141,6 +151,16 @@ The target gain does not cancel the need to report source loss. These tiny sampl
 2. A frozen policy uses a newly trained sensor adapter. Explain which parameters were frozen and which information was learned.
 3. A new body accepts the original action file. List three properties needed before treating that as evidence of executable skill transfer.
 4. Design a source/target evaluation that could reveal forgetting after adaptation.
+
+### Compare your reasoning
+
+1. Camera relocation changes viewpoint and frame geometry: inspect extrinsic calibration. A weaker gripper changes contact/load capability: inspect grasp choice and load-dependent control. A changed instruction changes the requested goal: inspect grounding and skill selection.
+
+2. The policy weights stayed fixed, but adapter parameters changed using some target information. The combined system adapted. Disclose the adapter’s data and update budget rather than calling the whole system unchanged.
+
+3. Check action units and scaling, coordinate/controller semantics and whether the body can physically execute the motion within its limits. Then test relevant task outcomes: accepting a file only checks part of the interface.
+
+4. Freeze source and target evaluation conditions, measure both before adaptation, declare the target exposure budget, then recheck both with the adapted candidate. Keep the frozen source candidate as a control and report source losses alongside target gains.
 
 ## Check your understanding
 

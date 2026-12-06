@@ -35,6 +35,9 @@ class CoursePublicationTests(unittest.TestCase):
         manifest = json.loads((ROOT / 'docs/site.json').read_text())
         course = next(c for c in manifest['courses'] if c['id'] == 'embodied-ai-basics')
         self.assertEqual(course['presentation'], 'illustrated')
+        overview = next(page for page in manifest['pages'] if page['slug'] == course['overview'])
+        self.assertEqual((ROOT / overview['source']).read_text().split('\n\n')[1], course['description'])
+        self.assertEqual(overview['description'], course['description'])
         engine = (ROOT / 'labs/robot_workbench.mjs').read_text()
         provenance = json.loads((ROOT / 'assets/basics/images.json').read_text())
         self.assertEqual(len(provenance['images']), 10)
@@ -54,8 +57,28 @@ class CoursePublicationTests(unittest.TestCase):
                 self.assertEqual(text.count('**Expected output**'), 2)
                 self.assertNotRegex(text, r'```(?:sh|bash)|## Browser experiment|robot-workbench/|Open the .*lab|Run the .*lab')
                 images = re.findall(r'!\[([^]]+)\]\(([^)]+)\)', text)
-                self.assertEqual(len(images), 1)
-                alt, relative = images[0]
+                photos = [(alt, path) for alt, path in images if path.endswith('.webp')]
+                diagrams = [(alt, path) for alt, path in images if path.endswith('.png')]
+                self.assertEqual(len(photos), 1)
+                self.assertEqual(len(diagrams), {2: 3, 3: 2}.get(page['lesson'], 1))
+                self.assertEqual(len(images), len(photos) + len(diagrams))
+                figures = json.loads((ROOT / 'assets/basics/diagrams/figures.json').read_text())['figures']
+                import struct
+                for alternative, relative_path in diagrams:
+                    self.assertGreater(len(alternative), 50)
+                    diagram = (ROOT / page['source']).parent / relative_path
+                    record = next(f for f in figures if f['file'] == diagram.name)
+                    self.assertEqual(record['lesson'], page['lesson'])
+                    pixels = diagram.read_bytes()
+                    self.assertEqual(pixels[:8], b'\x89PNG\r\n\x1a\n')
+                    self.assertEqual(hashlib.sha256(pixels).hexdigest(), record['sha256'])
+                    self.assertEqual(struct.unpack('>II', pixels[16:24]), (record['width'], record['height']))
+                reflection = text.split('## Think it through\n', 1)[1].split('## Check your understanding', 1)[0]
+                questions, answers = reflection.split('### Compare your reasoning\n', 1)
+                self.assertEqual(len(re.findall(r'^\d+\. ', questions, re.M)),
+                                 len(re.findall(r'^\d+\. ', answers, re.M)))
+                self.assertEqual(text.count('**Trace one input.**'), 2)
+                alt, relative = photos[0]
                 self.assertGreater(len(alt), 50)
                 asset = (ROOT / page['source']).parent / relative
                 self.assertEqual(asset.suffix, '.webp')

@@ -12,6 +12,8 @@ Separate actions, reward signals and task completion.
 
 ## The idea
 
+A robot earns a large approach reward while never releasing the cup on the shelf. What has the learning signal encouraged?
+
 A robot can acquire experience by acting and observing consequences instead of receiving a correct action for every situation. That leaves a new question: how can a consequence tell the learner which behavior to change? Reinforcement learning supplies one framework for connecting action choices to future rewards.
 
 ![Left: the block is still held above the tray. Right: the block is supported inside the tray and the gripper has released it.](../../assets/basics/05-reward-and-goal.webp)
@@ -27,6 +29,10 @@ The interaction record can be described as a current observation, an action, a r
 Rewards may depend on information not supplied to the deployed policy. For example, a simulator can use object state to compute a placement reward while the policy receives images. This is additional training supervision; it should be reported instead of calling the complete system free of labels or task information.
 
 ### Return looks beyond the immediate result
+
+![Actions produce consequences and rewards for learning; the four-step reward sequence minus one, minus one, minus one, plus ten sums to seven.](../../assets/basics/diagrams/05-reward-learning.png)
+
+*The upper loop shows where experience can produce a retained update. The lower timeline is the supplied return example: 7 without discounting and 4.58 with gamma 0.9. Neither number alone establishes successful placement.*
 
 A **return** combines rewards over a sequence. A **discount factor**, often called gamma, can reduce the weight of rewards farther in the future. A finite undiscounted return simply adds the rewards within its declared horizon. The definition determines which choices are favored.
 
@@ -82,8 +88,12 @@ This function adds a supplied reward sequence with decreasing weights. It does n
 
 ```python
 def discounted_return(rewards, gamma):
-    return sum((gamma ** step) * reward
-               for step, reward in enumerate(rewards))
+    total = 0.0
+    weight = 1.0
+    for reward in rewards:
+        total += weight * reward
+        weight *= gamma
+    return total
 
 rewards = [-1, -1, -1, 10]
 print(f"undiscounted: {discounted_return(rewards, 1.0):.2f}")
@@ -97,7 +107,9 @@ undiscounted: 7.00
 gamma=0.9: 4.58
 ```
 
-`enumerate` supplies each reward’s position in the sequence. Changing the discount changes the numerical objective for the same authored attempt.
+**Trace one input.** With gamma 0.9, successive weights are 1, 0.9, 0.81 and 0.729. Multiplying them by the four rewards gives −1, −0.9, −0.81 and 7.29, which sum to 4.58. Updating `weight` affects the next reward.
+
+The loop carries the weight from one reward to the next. Changing the discount changes the numerical objective for the same authored attempt.
 
 ### Update a terminal reward estimate
 
@@ -121,6 +133,8 @@ print(estimate)
 3.0
 ```
 
+**Trace one input.** Starting at 2, the error to reward 10 is 8. Half of that error adds 4, giving 6. The next observed reward is 0, so half of the new error is −3 and the retained estimate becomes 3.
+
 A successful sample raises the estimate; a later zero reward lowers it. This arithmetic exposes a retained update and sampling variation. It omits the future-state term needed by many multi-step value-learning methods.
 
 ## Think it through
@@ -129,6 +143,16 @@ A successful sample raises the estimate; a later zero reward lowers it. This ari
 2. A learner practices only the first half of a task. What can its experience establish, and what remains untested?
 3. Two methods reach 70% success after 100 and 1,000 attempts respectively. Identify a capability comparison and an acquisition-cost comparison.
 4. A policy uses ground-truth simulator object coordinates during learning and evaluation. Explain why its success alone does not establish image-based control.
+
+### Compare your reasoning
+
+1. Completion can require the correct cup supported on the shelf after release for a specified observation period. Distance-to-cup can supply intermediate feedback. Hovering nearby while still holding the cup can earn that feedback without completing placement.
+
+2. It can provide evidence about the practiced starts and early stages. Transport, release, later-state recovery and full-episode success remain untested; an early-stage reward curve does not establish them.
+
+3. The observed final rates are equal in those tests. Reaching the rate after 100 rather than 1,000 attempts uses fewer collection attempts, but compare task conditions and count human help, compute and other supervision before attributing acquisition efficiency.
+
+4. The policy received object coordinates rather than having to infer them from images. Its outcomes test control under that privileged observation interface; visual sensing and its errors were not established by the result.
 
 ## Check your understanding
 

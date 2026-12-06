@@ -12,6 +12,8 @@ Distinguish sensor bias, noise, delay and missing observations.
 
 ## The idea
 
+Two cameras observe the same workcell, but one sees the cup and the other sees only a finger. What information is actually available to the robot?
+
 A robot cannot make a measurement useful merely by having more sensors. It needs to know what each reading means, where it was measured and when it was captured. A camera facing away from the gripper’s working area can produce a sharp image that contains none of the evidence needed for a grasp. Sensing begins with the task-relevant question, not with a sensor count.
 
 ![Six sensor examples: RGB camera, stereo depth camera and tactile fingertip above; rotary encoder, IMU board and microphone below.](../../assets/basics/02-sensor-atlas.webp)
@@ -35,6 +37,10 @@ Different sensors can answer different parts of one question. A camera can help 
 
 ### Viewpoint and occlusion
 
+![An overhead camera has a clear ray to the cup while a finger blocks the wrist-camera ray in a schematic side view.](../../assets/basics/diagrams/02-sensor-visibility.png)
+
+*The cup is present in both views. A blocked ray explains missing information before we assume a recognition failure.*
+
 An overhead camera can show a broad work area while missing contact behind an object. A wrist camera moves with the hand and can provide close views, but the hand or fingers may block it. A useful camera placement needs field of view, focus and orientation appropriate to the action. Moving the camera can reveal a hidden handle; it also changes the geometry relating pixels to the table.
 
 **Active sensing** means selecting an action partly to obtain information. Looking around the side of a cup before choosing a grasp is different from moving straight toward an uncertain target. The sensing action has a cost and can change the scene, so information gathering belongs inside the observation–action loop.
@@ -47,11 +53,19 @@ For a scalar sensor, calibration may estimate a bias or a scale factor. These ar
 
 ### Noise, bias, delay and missing data
 
+![Repeated readings near 25 centimetres share an offset from a true 30 centimetre gap; a second set varies around 30 centimetres.](../../assets/basics/diagrams/02-bias-and-noise.png)
+
+*The dashed line marks the supplied true gap. Averaging the first set leaves a 5 cm bias; averaging the second set gives 30 cm. These are authored teaching data.*
+
 A systematic offset is **bias**. Variation across repeated comparable readings is **noise**. A delayed reading describes an earlier time. Missing data means no usable reading arrived. None of these should silently be replaced with an exact current value.
 
 Averaging can reduce some independent zero-mean noise, but it does not remove a shared bias. Two cameras can agree and both be geometrically miscalibrated. A smooth estimate can also lag behind movement, so smoothing is not a universal repair.
 
 ### Time is part of an observation
+
+![A 40 centimetre captured gap is corrected by 14 centimetres of estimated later travel to give a 26 centimetre current estimate.](../../assets/basics/diagrams/02-observation-timing.png)
+
+*Read downward in event order. Subtracting movement updates an old observation, but the estimate is only as accurate as the assumed movement. The diagram is not drawn to a time scale.*
 
 Suppose a camera captures at one time, an encoder at another and the policy receives both later. Calling them “the current observation” does not make them simultaneous. A timestamp helps connect a reading to the actions and movement since its capture. The estimate of what happened afterward still depends on the motion model.
 
@@ -95,6 +109,8 @@ print(f"{current_gap(40.0, 0.0, 14.0):.1f} cm")
 26.0 cm
 ```
 
+**Trace one input.** The first call subtracts a negative bias: 25 − (−5) = 30 cm. The second has no bias correction, then subtracts 14 cm of later travel from 40 cm. These are two distinct corrections.
+
 Subtracting a negative bias adds the missing distance. Subtracting estimated travel addresses elapsed motion, not sensor calibration. If the bias or travel is wrong, the returned estimate can still be wrong.
 
 ### Reject missing or stale information
@@ -123,6 +139,8 @@ None
 None
 ```
 
+**Trace one input.** For `recent`, age is 10.0 − 9.9 ≈ 0.1 seconds, inside the 0.2-second limit. For `old`, age is 2 seconds, so it returns `None`. `missing` also returns `None`, regardless of its fresh timestamp.
+
 The condition rejects future timestamps too. A threshold does not correct clock synchronization: the shared-clock assumption must hold before this age calculation is meaningful.
 
 ## Think it through
@@ -130,6 +148,14 @@ The condition rejects future timestamps too. A threshold does not correct clock 
 1. The top camera sees a cup, but the wrist camera sees only a gripper finger. Name a likely information-coverage problem before proposing a new learning algorithm.
 2. Two distance sensors both read 25 cm for a known 30 cm gap. Explain why agreement does not establish accuracy.
 3. An encoder reading is fresh but the camera image is 200 ms old. List the information needed before combining them into one hand–object relationship.
+
+### Compare your reasoning
+
+1. A finger likely occludes the wrist camera’s view. The overhead camera supplies different coverage. Inspect the ray, field of view and relative timing before concluding that a learning algorithm failed.
+
+2. Both sensors can share a −5 cm bias or the same faulty calibration. Agreement concerns consistency between measurements; accuracy concerns their relationship with the known 30 cm gap.
+
+3. You need capture times on a common clock, the camera-to-body geometry and an estimate of body/object motion during the 200 ms interval. Align information to a chosen time and preserve the uncertainty in the intervening-motion estimate.
 
 ## Check your understanding
 

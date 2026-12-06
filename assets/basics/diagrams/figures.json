@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "generator": "tools/render_basics_diagrams.py",
+  "matplotlib": "3.11.2",
+  "kind": "authored technical diagrams with illustrative data",
+  "figures": [
+    {
+      "file": "01-feedback-loop.png",
+      "lesson": 1,
+      "description": "Measurement, estimate, policy, controller and world form a feedback loop; feedback need not change a learned parameter.",
+      "width": 960,
+      "height": 1056,
+      "bytes": 75923,
+      "sha256": "4219d689e466eeb5c44d22e8a6a7016144c582da2c9e8f30539120f52a2f82b4"
+    },
+    {
+      "file": "02-sensor-visibility.png",
+      "lesson": 2,
+      "description": "The overhead camera has a clear ray to the cup while a finger blocks the wrist camera ray; schematic, not a hardware layout.",
+      "width": 960,
+      "height": 864,
+      "bytes": 42802,
+      "sha256": "b257862470fa903725a4d9fdfbda04cd8879baac22f7f189cbcb2987c17f437c"
+    },
+    {
+      "file": "02-bias-and-noise.png",
+      "lesson": 2,
+      "description": "Authored readings 24.8, 25.2 and 25.0 average 25 cm despite a true 30 cm gap; 29, 31 and 30 average 30 cm.",
+      "width": 960,
+      "height": 1160,
+      "bytes": 67107,
+      "sha256": "828aa1596442042e1aacd829353c3b0986d11542c13e419d7db015b5bf0d24c6"
+    },
+    {
+      "file": "02-observation-timing.png",
+      "lesson": 2,
+      "description": "A 40 cm image measurement minus estimated travel of 14 cm gives a 26 cm current estimate; if travel was 10 cm, the true gap is 30 cm.",
+      "width": 960,
+      "height": 864,
+      "bytes": 75070,
+      "sha256": "4f581807058377ff9766bd20d6544d882a8cdd85a4c16711092647ef72f9054e"
+    },
+    {
+      "file": "03-coordinate-frames.png",
+      "lesson": 3,
+      "description": "The camera origin is (0.20, 0.10) metres in the table frame; camera x points along table y, so camera point (0.10, 0) becomes table point (0.20, 0.20).",
+      "width": 960,
+      "height": 864,
+      "bytes": 46808,
+      "sha256": "bcb9545154b4459dd6510efa7420fa49af0953c98bb45e37c2b93d3488a3236b"
+    },
+    {
+      "file": "03-clearance.png",
+      "lesson": 3,
+      "description": "Under the supplied bounds the actual centre is as low as 16 cm, the block bottom 13.5 cm, and the divider as high as 13 cm, leaving 0.5 cm geometric clearance.",
+      "width": 960,
+      "height": 1200,
+      "bytes": 65115,
+      "sha256": "741def6fbdd33bf3010edbe9822c6fffdf691831782c9985a8540c32313096e9"
+    },
+    {
+      "file": "04-demonstration-coverage.png",
+      "lesson": 4,
+      "description": "Teleoperated observation-action pairs train a policy, which later visits states through its own actions; the authored nearest-example baseline closes at minus 1 cm with dataset A and moves left with dataset B.",
+      "width": 960,
+      "height": 1056,
+      "bytes": 85182,
+      "sha256": "fdd287744dcb9ea9222bc5923c23591fffe62a3efa8b612dfa7f67b1853e4133"
+    },
+    {
+      "file": "05-reward-learning.png",
+      "lesson": 5,
+      "description": "Interaction produces experience for retained updates; the authored reward sequence minus 1, minus 1, minus 1, plus 10 has return 7 or discounted return 4.58 at gamma 0.9.",
+      "width": 960,
+      "height": 1152,
+      "bytes": 100393,
+      "sha256": "9669810d57d5fcbcee540484a69b991058abc424a2e1c032524db091c0e67142"
+    },
+    {
+      "file": "06-replanning.png",
+      "lesson": 6,
+      "description": "Starting from a 28 cm gap with gain 14, a full command predicts 14 cm remaining but observation shows 16; replanning can retain gain 14, while a separate one-sample fit proposes gain 12.",
+      "width": 960,
+      "height": 1056,
+      "bytes": 109845,
+      "sha256": "bcf22b983d59b95cdc08798d6fee75aec67723dfc96ab48005f151fb4c118b7c"
+    },
+    {
+      "file": "07-language-grounding.png",
+      "lesson": 7,
+      "description": "The instruction selects the red target, not the green distractor, and specifies supported placement inside the blue tray; approach, grasp, transport and release require observed stage evidence.",
+      "width": 960,
+      "height": 1056,
+      "bytes": 78623,
+      "sha256": "960af9a9443d0d1ea44f4f11e92cfa6066c8f6fa7af505756a33d8eef8b38632"
+    },
+    {
+      "file": "08-evaluation-splits.png",
+      "lesson": 8,
+      "description": "Training, validation and test episodes have distinct roles; four familiar successes and one changed-condition success yield five out of eight overall, hiding the condition difference.",
+      "width": 960,
+      "height": 1152,
+      "bytes": 85779,
+      "sha256": "6a426514f090023543a3c70f71d3187f9df7892f45ab56dc554be16567627b75"
+    },
+    {
+      "file": "09-transfer-retention.png",
+      "lesson": 9,
+      "description": "The authored frozen policy succeeds on source 4/5 and target 1/5; adaptation changes these to 2/5 and 4/5, a source drop of 40 percentage points and target gain of 60.",
+      "width": 960,
+      "height": 1060,
+      "bytes": 75301,
+      "sha256": "3be9b41c91366317d80eb1b27816c71b185b3e9d0f08bbd6944d22a97caa770a"
+    },
+    {
+      "file": "10-improvement-levels.png",
+      "lesson": 10,
+      "description": "Execution can use a fixed policy, learning can retain an improved policy, and a changed collection or update rule requires a later matched comparison to establish better learning.",
+      "width": 960,
+      "height": 1152,
+      "bytes": 118820,
+      "sha256": "966e658313268d8d60e2c76998a6da08efac7479c9156124cbf983a8b0f2d97f"
+    }
+  ]
+}

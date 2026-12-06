@@ -12,6 +12,8 @@ Distinguish improving a policy from improving a learning procedure.
 
 ## The idea
 
+A robot improves after another round of training. Did it acquire a better policy, or a better way to learn future policies?
+
 A robot can become better at a task, and a system can also become better at acquiring future skills. These are connected possibilities, but a sequence of improved checkpoints does not tell us automatically which one occurred. The useful starting question is concrete: what changed, what was retained and how did that change help on a later problem?
 
 ![Recorded robot episodes, model updates and evaluation belong in a learning workflow. A better policy alone does not establish a better learning procedure.](../../assets/basics/10-policy-and-procedure.webp)
@@ -41,6 +43,10 @@ Feedback should identify a question that an experiment can answer. “The grasp 
 The evaluator also needs a stable role. If the candidate can redefine success to favor its own behavior, an improved score may reflect a changed test. Improving a training objective and independently evaluating the resulting behavior are different operations.
 
 ### A better policy versus a better way to learn
+
+![A fixed policy can use feedback, a learning loop can retain a better policy, and a changed collection or update rule needs a later matched comparison.](../../assets/basics/diagrams/10-improvement-levels.png)
+
+*The dashed arrow changes the learning procedure rather than directly commanding a motor. Test any retained rule on later problems against a fixed procedure; an improved policy alone answers a different question.*
 
 Suppose a rover learns a more accurate stopping policy from additional movement measurements. Fresh stopping outcomes can establish a policy improvement. To ask whether it became better at learning future responses, compare the retained learning procedure on later conditions against a fixed procedure with comparable resources.
 
@@ -91,7 +97,10 @@ These invented records describe two proposed comparisons. Equality of recorded r
 ```python
 def same_declared_budget(first, second):
     keys = ["interactions", "human_labels", "update_steps"]
-    return all(first[key] == second[key] for key in keys)
+    for key in keys:
+        if first[key] != second[key]:
+            return False
+    return True
 
 fixed = {"interactions": 6, "human_labels": 0, "update_steps": 20}
 matched = {"interactions": 6, "human_labels": 0, "update_steps": 20}
@@ -106,6 +115,8 @@ print(same_declared_budget(fixed, extra_data))
 True
 False
 ```
+
+**Trace one input.** The loop checks each named resource. Every value in `fixed` matches `matched`, so it reaches the final true return. The interaction counts differ for `extra_data`, so the function returns false at that field.
 
 A complete study may also need compute, resets, model queries, parent identities and permitted prior data. Matching three fields is not an automatic certificate of fairness or self-improvement.
 
@@ -122,7 +133,10 @@ bundle = {
     "budget": {"interactions": 6},
     "later_conditions": ["condition-C", "condition-D"],
 }
-missing = [field for field in required if field not in bundle]
+missing = []
+for field in required:
+    if field not in bundle:
+        missing.append(field)
 print("missing:", ", ".join(missing))
 ```
 
@@ -132,6 +146,8 @@ print("missing:", ", ".join(missing))
 missing: outcomes
 ```
 
+**Trace one input.** The loop asks whether each required field is present. Four are present, but `outcomes` is absent, so `append` adds its name to `missing`. `join` combines missing names into printable text.
+
 The candidate name and proposed retained change are authored placeholders. Without outcomes and a suitable matched comparison, the bundle does not establish either policy improvement or a better learning procedure.
 
 ## Think it through
@@ -140,6 +156,16 @@ The candidate name and proposed retained change are authored placeholders. Witho
 2. A system improves after doubling its dataset every round. What comparison is needed before attributing the gain to a better learning procedure?
 3. An experiment selector is written by a person, then used unchanged on ten tasks. Explain what the results can establish without claiming autonomous invention.
 4. Propose a counterexample condition for a method that always collects an extra calibration probe.
+
+### Compare your reasoning
+
+1. A policy claim asks whether an exact candidate places cups more successfully on fresh trials. A learning-procedure claim asks whether a retained collection or update rule helps acquire later placements against a matched fixed procedure. The second needs later acquisition and resource evidence, not just a better final checkpoint.
+
+2. Compare against the fixed procedure receiving the same enlarged data and relevant compute/help budget. Otherwise additional information can explain improvement without any gain in the learning procedure itself.
+
+3. The results can establish the usefulness and limits of a human-designed selector on the tested tasks. Its unchanged use does not establish that the system learned or invented it; identify any earlier selection process separately.
+
+4. Use a condition whose response is already known accurately and does not change. An obligatory extra probe may consume budget without adding useful information. Count that cost and test whether earlier competence is retained.
 
 ## Check your understanding
 

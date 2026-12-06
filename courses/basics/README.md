@@ -1,6 +1,6 @@
 # Embodied AI Basics
 
-Build a working understanding of robot sensing, control, learning, planning and evaluation through illustrated lessons, worked calculations, annotated Python examples and explained answers.
+Learn robot sensing, control, learning, planning and evaluation through illustrated lessons, explanatory diagrams, worked calculations, annotated Python and answer guides.
 
 **Level:** Beginner. **Format:** Illustrated reading with code examples. **Study time:** About 5–7 hours across ten lessons and a synthesis exercise; self-paced. **Status:** First teaching edition.
 
@@ -20,7 +20,7 @@ These ideas apply across arms, mobile robots, quadrupeds and humanoids. The nume
 
 ## How to study
 
-Allow about 25–40 minutes per lesson. First read the goals and inspect the illustration. Follow the mechanism sections, work through the arithmetic, then trace the two Python examples. Answer the thinking questions before reading the explained answers. Finish by explaining the mechanism in your own words and naming one way it can fail.
+Allow about 25–40 minutes per lesson. First read the goals and inspect the illustration and the mechanism diagrams. Follow the mechanism sections, work through the arithmetic, then trace the two Python examples. Answer the thinking questions before reading the explained answers. Finish by explaining the mechanism in your own words and naming one way it can fail.
 
 The course has three connected parts:
 
@@ -36,7 +36,9 @@ Python reads these examples from top to bottom. A name such as `gap_cm` holds a 
 
 `def` introduces a function: a reusable calculation with named inputs. Indented lines belong to that function or to a decision or loop. `return` hands a result back to the caller; `print` displays it. A line beginning with `#` is an explanatory comment. `if` chooses a branch and `for` repeats an operation for supplied values. `None` means there is no available value; it is different from a measured zero. `True` and `False` represent a yes/no condition. Comparisons such as `<=` ask whether one value is less than or equal to another.
 
-Read one input through the function, then compare your result with **Expected output**. You do not need to memorize the syntax. Each example introduces any less familiar operation beside the code. Units, assumptions and what the calculation cannot establish matter as much as the syntax. A few lines that calculate a command or check a supplied flag do not constitute an autonomous robot.
+Read one input through the function, then compare your result with **Expected output**.
+
+A pair such as `(4, 5)` is a tuple: `[0]` selects its first item and `[1]` its second. `+=` adds to a running total and `*=` multiplies a running value. A string beginning with `f` inserts values in braces; `:.2f` displays two decimal places and `:.1%` displays a percentage. You do not need to memorize the syntax. Every snippet has a “Trace one input” walkthrough; follow that before interpreting the complete output. Units, assumptions and what the calculation cannot establish matter as much as the syntax. A few lines that calculate a command or check a supplied flag do not constitute an autonomous robot.
 
 ## Lessons
 
@@ -74,6 +76,6 @@ Approach reward can be earned while the cup remains on the table or in the hand.
 
 You are ready to continue when you can explain the synthesis without relying only on terms such as “more data” or “a better model.” Name the missing information, how an update would use it, what would be retained and what independent observation would test the result. Revisit the relevant lesson if you cannot connect one of those steps.
 
-## Illustrations
+## Illustrations and diagrams
 
-All ten images are photorealistic AI-generated educational assets. Captions and prose explain the concepts without relying on text inside the image. [Image provenance and prompts](../../assets/basics/README.md) accompany the assets. The images illustrate scenarios rather than documenting measured robot experiments.
+Ten scene illustrations are photorealistic AI-generated educational assets. Thirteen additional technical diagrams explain mechanisms, timing, coordinates and evaluation with exact authored labels and calculations. These diagrams are reproducible plots, not generated photographs. On smaller screens, diagrams scroll horizontally and link to full-size versions. Captions and prose explain the concepts without relying on text inside the image. [Image provenance and prompts](../../assets/basics/README.md) accompany the assets. The images illustrate scenarios rather than documenting measured robot experiments.

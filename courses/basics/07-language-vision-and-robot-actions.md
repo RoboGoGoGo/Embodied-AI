@@ -12,6 +12,8 @@ Turn an instruction into observable object-state goals.
 
 ## The idea
 
+The instruction changes from red block to green block, but the robot repeats its old routine. What would genuine instruction following need to change?
+
 “Put the red block in the blue tray” is a compact instruction. It leaves the robot to identify the correct block, locate a suitable destination, choose a feasible grasp and execute several movements. Language, visual interpretation and control are connected, but success in one of them does not establish success in the others.
 
 ![A red target, green distractor and blue destination make object selection and the requested placement relation distinct questions.](../../assets/basics/07-language-grounding.webp)
@@ -41,6 +43,10 @@ An action token is not meaningful to an actuator until its interpretation is def
 A VLA can be part of a larger system with state estimation, planning, low-level control and checks. A separate task planner can also choose object or stage goals for a lower-level policy. Whether these roles are combined or modular, inspect the information flow and the actual execution evidence.
 
 ### From a sentence to a sequence
+
+![The instruction selects a red block over a green distractor, names a blue tray destination, and requires grasp, transport, supported placement and release.](../../assets/basics/diagrams/07-language-grounding.png)
+
+*Object identity, destination and physical completion are separate checks. Change the request to green in the same scene to test whether the target selection actually follows the instruction.*
 
 For the red-block task, a possible stage structure is:
 
@@ -109,6 +115,8 @@ True
 False
 ```
 
+**Trace one input.** `objects[target]` selects a named record. Red has the requested destination, support and no held flag, so all checks pass. Green is supported but has no inside destination, so the same rule returns false.
+
 The world record stays the same while the requested target changes. One completed red placement cannot satisfy every instruction. Reliable perception and grounding must supply the identities and relations used here.
 
 ### Calculate an execution horizon
@@ -133,6 +141,8 @@ for count in [2, 10]:
 10 commands: 0.50 s
 ```
 
+**Trace one input.** Two commands at 20 per second take 2/20 = 0.10 seconds; ten take 10/20 = 0.50 seconds. The function rejects a zero or negative rate before division.
+
 This is time committed before the next policy decision under the stated convention. It does not tell you whether lower-level motor feedback continues or how much computation and sensing latency is added.
 
 ## Think it through
@@ -141,6 +151,16 @@ This is time committed before the next policy decision under the stated conventi
 2. A VLA predicts ten 20 Hz commands. Compare executing two commands with executing all ten before replanning.
 3. A robot describes the correct target but acts on a distractor. What further observations could locate the failure between description and execution?
 4. Design two instructions for an identical scene that could expose an instruction-independent routine.
+
+### Compare your reasoning
+
+1. Target: cup. Reference: plate. Relation: next to. The required side and distance may be unspecified, and several cups or plates could make object identity ambiguous. Resolve the task definition or request clarification.
+
+2. At 20 Hz, two commands commit for 0.10 seconds and ten for 0.50 seconds before the next policy decision. Low-level controller feedback can still run during either chunk; that is different from replanning the task action.
+
+3. Inspect the selected object identifier and pose, the policy’s action representation, controller decoding and the resulting hand/object motion with timestamps. Correct text does not establish that the action path used the same target.
+
+4. In the same two-block scene request “put red in the blue tray” and “put green in the blue tray.” A routine that always moves red cannot satisfy both. Keep initial states and the relevant completion rules matched.
 
 ## Check your understanding
 

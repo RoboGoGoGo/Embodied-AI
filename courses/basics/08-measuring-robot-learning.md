@@ -12,6 +12,8 @@ Read success rates and distinguish pooled from condition-level results.
 
 ## The idea
 
+A report says 62.5% success, while almost every changed-condition attempt fails. What does the single average conceal?
+
 A robot video can show that one attempt happened. Evaluation asks a more specific question: how did a defined system perform across a defined set of attempts, under a rule chosen before the outcomes were known? The quality of that question determines which conclusions the result can support.
 
 ![Matched workcell scenes vary object position, clutter and illumination. Evaluation should report which conditions were tested.](../../assets/basics/08-evaluation-conditions.webp)
@@ -69,6 +71,10 @@ An average can also hide systematic failures. Report groups that correspond to t
 
 ## Work it through
 
+![Distinct training, validation and held-out test groups serve different roles; familiar trials succeed four out of four while changed trials succeed one out of four.](../../assets/basics/diagrams/08-evaluation-splits.png)
+
+*Filled check marks denote success; crosses denote failure. The authored 5/8 pooled result hides a large condition difference. The data-group boxes above describe separate roles, not a flow of shared episodes between splits.*
+
 The following counts are authored teaching examples, not measurements from the pictured scenes.
 
 | Condition | Scheduled attempts | Successes | Observed rate |
@@ -98,7 +104,9 @@ outcomes = {
 }
 for condition, rows in outcomes.items():
     print(f"{condition}: {sum(rows)}/{len(rows)}")
-all_rows = [result for rows in outcomes.values() for result in rows]
+all_rows = []
+for rows in outcomes.values():
+    all_rows.extend(rows)
 print(f"pooled: {sum(all_rows) / len(all_rows):.1%}")
 ```
 
@@ -110,6 +118,8 @@ changed: 1/4
 pooled: 62.5%
 ```
 
+**Trace one input.** Python counts `True` as 1 and `False` as 0 when summing these lists. The first group contributes four successes, the second one. `extend` copies each group’s rows into the pooled list, giving five successes in eight attempts.
+
 Python counts `True` as one and `False` as zero in this sum. The code is a reporting calculation, not new evidence of robot capability.
 
 ### Expose the denominator choice
@@ -119,7 +129,10 @@ The scheduled and execution-conditional statistics answer different questions. N
 ```python
 records = ["success"] * 6 + ["task_failure"] * 2 + ["reset_error"] * 2
 successes = records.count("success")
-executed = sum(result != "reset_error" for result in records)
+executed = 0
+for result in records:
+    if result != "reset_error":
+        executed += 1
 print(f"scheduled: {successes}/{len(records)}")
 print(f"executed: {successes}/{executed}")
 print(f"reset errors: {records.count('reset_error')}")
@@ -133,6 +146,8 @@ executed: 6/8
 reset errors: 2
 ```
 
+**Trace one input.** There are ten scheduled records. The loop counts every record except a reset error as executed, giving eight. Six successes therefore appear over two explicitly different denominators.
+
 The outcome labels encode a declared example protocol. Real records can include other interruption types, so the handling rule must be specified for the actual evaluation.
 
 ## Think it through
@@ -141,6 +156,16 @@ The outcome labels encode a declared example protocol. Real records can include 
 2. A method improves its pooled score while its changed-camera score falls. Explain why both facts belong in the report.
 3. Design an ablation for a new sensor-fusion component. Name the information and resources that should be controlled.
 4. Explain the difference between repeated rollouts from one checkpoint and independent training runs.
+
+### Compare your reasoning
+
+1. Name the checkpoint/program and processing/controller versions, robot and scene conditions, supported-placement rule, scheduled attempt count and treatment of reset errors, timeouts and human interventions. Freeze those choices before reviewing the result.
+
+2. The pooled improvement describes the tested mixture; the changed-camera decline reveals a particular weakness. Averages can change with the mixture and conceal subgroup failures, so retain the condition counts and the overall denominator.
+
+3. Compare fusion with a declared no-fusion baseline under matched starts, available sensor streams, control timing, training data and budgets. If removing fusion also removes a sensor or extra supervision, report that change rather than claiming a single isolated mechanism.
+
+4. Rollouts from one checkpoint sample execution conditions for that candidate. Independent training runs also expose variation in acquisition. Repeating a deterministic start does not create independent evidence about many conditions or training outcomes.
 
 ## Check your understanding
 
