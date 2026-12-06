@@ -7,12 +7,21 @@
   "images": [
     {
       "file": "01-feedback-loop.webp",
-      "prompt": "Use case: scientific-educational. Asset: landscape editorial photograph-style course illustration, 16:9. Create a photorealistic contemporary robotics laboratory scene: a physically plausible articulated collaborative robot arm with a two-finger gripper reaching toward a red wooden cube on a clean light-gray worktable, with a blue receiving tray nearby. A small wrist-mounted camera and a separate overhead RGB-D camera both visibly observe the work area. Make the sensor-to-body-to-world relationship understandable through the physical arrangement, without graphical arrows or labels. Three-quarter camera view, crisp mechanical details, restrained blue-gray lab palette, soft natural daylight, realistic cables, hardware, shadows and materials. No text, no logos, no diagrams, no vector style, no futuristic fantasy hardware. This is an AI-generated educational image, not evidence of a real experiment.",
-      "sourceSha256": "a041e989def8b8ad23e07bc54e06d64c708ba7bf343a0de0302534537a4d7de3",
-      "sha256": "439d49354beab690f3f62733c8f9e8642117257d7daee00fa14c60d205c0ab3f",
+      "prompt": "Correct the camera orientations in this photorealistic robotics teaching image, keeping the robot arm, open two-finger gripper, red cube, blue tray, table, lab, lighting and overall composition unchanged. The small wrist-camera lens must aim down toward the RED CUBE and GRIPPER WORKSPACE, approximately along the fingers' approach to the table, not front-on toward the viewer. Mount its housing on a small bracket beside the wrist; show its side/rear, with its optical window on the lower face looking toward the red cube. Keep it outside the closing fingers and clear of contact. Also rotate the OVERHEAD RGB-D CAMERA BAR on the gantry so its sensing windows face DOWN toward the tabletop and robot work area, not horizontally at the viewer. Use physically plausible camera mounts, optical axes and cables. Preserve all other objects, robot pose, colors and photographic realism. No people, extra objects, text, arrows, diagrams or logos.",
+      "sourceSha256": "149a2281c06705e27ed5d426fc73ea1c1ba4336a6111ab2ad491babe3b50c9bb",
+      "sha256": "c731f8495b97a9b95c907a176691ec7dcc415866f6c4a76076a528f64e266f0c",
       "width": 1672,
       "height": 941,
-      "bytes": 177888
+      "bytes": 177910,
+      "editSourceSha256": "439d49354beab690f3f62733c8f9e8642117257d7daee00fa14c60d205c0ab3f",
+      "previousVersions": [
+        {
+          "prompt": "Use case: scientific-educational. Asset: landscape editorial photograph-style course illustration, 16:9. Create a photorealistic contemporary robotics laboratory scene: a physically plausible articulated collaborative robot arm with a two-finger gripper reaching toward a red wooden cube on a clean light-gray worktable, with a blue receiving tray nearby. A small wrist-mounted camera and a separate overhead RGB-D camera both visibly observe the work area. Make the sensor-to-body-to-world relationship understandable through the physical arrangement, without graphical arrows or labels. Three-quarter camera view, crisp mechanical details, restrained blue-gray lab palette, soft natural daylight, realistic cables, hardware, shadows and materials. No text, no logos, no diagrams, no vector style, no futuristic fantasy hardware. This is an AI-generated educational image, not evidence of a real experiment.",
+          "sourceSha256": "a041e989def8b8ad23e07bc54e06d64c708ba7bf343a0de0302534537a4d7de3",
+          "sha256": "439d49354beab690f3f62733c8f9e8642117257d7daee00fa14c60d205c0ab3f"
+        }
+      ],
+      "editedAt": "2026-12-06T02:30:05.100Z"
     },
     {
       "file": "02-sensor-atlas.webp",
@@ -34,13 +43,13 @@
     },
     {
       "file": "04-example-coverage.webp",
-      "prompt": "Edit this robotics teaching image to show TELEOPERATION instead of physically hand-guiding the task robot. Keep the photorealistic contemporary lab, blue-gray collaborative robot arm, wrist camera, red cube, blue tray and natural lighting. Change the composition: the robot arm operates by itself on the RIGHT side of the worktable, its gripper approaching the red cube. On the LEFT foreground an operator, framed completely below the shoulders with NO head or face visible, holds a separate VR-style motion controller with trigger and tracking ring. Show only ONE anatomically correct human hand with exactly four fingers and one thumb gripping that controller naturally. The controller and hand are well separated from the robot; no human touches any part of the task robot. Remove the hand-guiding handle from the task arm. A nearby monitor shows the robot camera view and a recording timeline to suggest observations and actions being recorded; no large scores or fabricated numerical claims. The human is controlling the robot through the separate device, not touching or supporting the arm. Believable joints, cables and hardware, no floating parts, extra fingers, extra limbs, face reflections, text overlays, logos, arrows, diagrams or cartoon styling. Wide landscape composition for a professional beginner robotics lesson.",
-      "sourceSha256": "be4f4556f5539e6fdbf42056653f184e9a15e43785abd64e0b01b91c61db8bf0",
-      "sha256": "d4234bc7fe2d11f038ce10b178693b18e02049dcee9d53dcdd64afec5ff40e29",
+      "prompt": "Precise hardware correction to the attached teleoperation photograph. CHANGE ONLY THE WRIST CAMERA MOUNT AND CAMERA AIM (and adjust the monitor camera feed if needed to remain consistent). The small camera attached to the robot wrist currently has its lens facing the viewer; that is wrong for this scene. Rotate and reposition that wrist-camera module on a compact realistic bracket beside the wrist so its optical axis points DOWN TOWARD THE RED CUBE BETWEEN THE GRIPPER FINGERS. The camera must observe the gripper's contact workspace. In this image that means aiming from the wrist down and slightly left toward the cube immediately below the open fingers. Show mainly the SIDE or REAR of the camera housing, with the lens on its LOWER face pointing down at the block; do not present the lens front-on to the viewer. Keep the camera above and outside the fingers so it does not obstruct their closing or hit the cube. The lens must not point at the human, robot base, ceiling or viewer. Preserve the separate VR-style controller, the ONE correct five-digit hand, cropped operator with no head or face, complete robot pose, gripper, red cube, blue tray, external camera, lab background, lighting and photorealistic style. Keep the monitor as a credible wrist-camera view of the fingers and target block. No extra cameras, hands, fingers, labels, arrows, logos, diagrams or text overlays.",
+      "sourceSha256": "de69dde6e417cdf968939ab455ae519bc484cc042312bf1c5ea25744454c4758",
+      "sha256": "e606f365a557eb8a6f6e7a2c4fcc614aad9740b33d1b69825e0c8db9bf079ea9",
       "width": 1672,
       "height": 941,
-      "bytes": 168594,
-      "editSourceSha256": "47139a30392014cef1bc6b958b855ddce39203a233a782205d0dfd4ec609506e",
+      "bytes": 164640,
+      "editSourceSha256": "d4234bc7fe2d11f038ce10b178693b18e02049dcee9d53dcdd64afec5ff40e29",
       "previousVersions": [
         {
           "prompt": "Use case: scientific-educational. Asset: wide editorial photograph-style illustration for a beginner lesson on learning robot actions from demonstrations. Photorealistic robotics lab, close three-quarter view of an adult researcher gently hand-guiding a collaborative robot arm with a two-finger gripper toward a red cube on a gray table, with a blue tray as the destination. The person visibly uses a hand-guiding handle on the arm, not a dangerous hand between gripper fingers. A wrist camera and a second view camera are visible. Clear plausible joints, five anatomically correct fingers on each visible human hand, realistic contemporary equipment and cables, soft daylight, restrained blue-gray visual palette. The human demonstration and the robot's physical movement should be immediately readable. No text, diagrams, arrows, branding, cartoon or vector style. Landscape 16:9, professional educational photography look.",
@@ -51,9 +60,14 @@
           "prompt": "Edit the attached educational robotics image. Preserve the photorealistic laboratory style, collaborative robot arm, hand-guiding handle, wrist camera, external camera, red cube, blue tray and soft natural lighting. Correct the human anatomy and reframe the person completely below the shoulders: NO head, face, eyes, facial features or face reflections anywhere in the image. Show only the researcher's torso in the dark sweater and ONE visible anatomically correct hand guiding the black handle. That visible hand must have exactly five digits: four naturally curled fingers around the handle and one opposed thumb. Remove the other hand from beneath the robot arm entirely; it is outside the frame, with no residual fingers or extra limbs. Choose a close chest-down composition focused on the hand-guiding action and robot, not the person. Keep all gripper fingers clear of the human hand. No text, logos, arrows, diagrams, watermarks or cartoon styling. Landscape composition suitable for the existing Basics lesson.",
           "sourceSha256": "0269d332e0749c622d615caad92477d7071022bd0d66c5125cccb4e6f554aa31",
           "sha256": "47139a30392014cef1bc6b958b855ddce39203a233a782205d0dfd4ec609506e"
+        },
+        {
+          "prompt": "Edit this robotics teaching image to show TELEOPERATION instead of physically hand-guiding the task robot. Keep the photorealistic contemporary lab, blue-gray collaborative robot arm, wrist camera, red cube, blue tray and natural lighting. Change the composition: the robot arm operates by itself on the RIGHT side of the worktable, its gripper approaching the red cube. On the LEFT foreground an operator, framed completely below the shoulders with NO head or face visible, holds a separate VR-style motion controller with trigger and tracking ring. Show only ONE anatomically correct human hand with exactly four fingers and one thumb gripping that controller naturally. The controller and hand are well separated from the robot; no human touches any part of the task robot. Remove the hand-guiding handle from the task arm. A nearby monitor shows the robot camera view and a recording timeline to suggest observations and actions being recorded; no large scores or fabricated numerical claims. The human is controlling the robot through the separate device, not touching or supporting the arm. Believable joints, cables and hardware, no floating parts, extra fingers, extra limbs, face reflections, text overlays, logos, arrows, diagrams or cartoon styling. Wide landscape composition for a professional beginner robotics lesson.",
+          "sourceSha256": "be4f4556f5539e6fdbf42056653f184e9a15e43785abd64e0b01b91c61db8bf0",
+          "sha256": "d4234bc7fe2d11f038ce10b178693b18e02049dcee9d53dcdd64afec5ff40e29"
         }
       ],
-      "editedAt": "2026-12-06T02:24:32.172Z"
+      "editedAt": "2026-12-06T02:30:05.590Z"
     },
     {
       "file": "05-reward-and-goal.webp",
@@ -75,12 +89,21 @@
     },
     {
       "file": "07-language-grounding.webp",
-      "prompt": "Use case: scientific-educational. Asset: wide photograph-style illustration for a robot language-grounding lesson. Photorealistic tabletop manipulation scene in a contemporary lab, three-quarter overhead view. On the table are exactly one red wooden cube, one green wooden cube well separated as a distractor, and one empty shallow blue tray as destination. A realistic articulated robot arm with a two-finger gripper is approaching the RED cube while the green cube is untouched. A small wrist camera is visibly aimed at the objects. Make object colors unambiguous, hardware physically plausible, lighting natural and materials detailed. Restrained blue-gray surroundings and clean composition. No text, arrows, diagrams, UI overlays, captions, logos, vector art or cartoon. Landscape 16:9, suitable for a serious beginner educational course.",
-      "sourceSha256": "ebffe98ac5dbb5091bec09fc5e7905ffb37bc37fa31627f6564f21b88d50f731",
-      "sha256": "48a59a6d022c90f8193bd1be5226e39c5f70f3cba471422f703e54a2b3bcaa54",
+      "prompt": "Make one precise hardware correction to this photorealistic robot manipulation image: rotate/re-mount the small WRIST CAMERA so it looks DOWN toward the RED BLOCK BETWEEN THE GRIPPER FINGERS, not outward at the viewer. Its optical axis should point from the wrist into the contact workspace. Show the side/rear of its rectangular housing with a small lens on its LOWER face, angled toward the red block. Use a realistic compact mounting bracket above and beside the gripper, outside the fingers' closing path; keep camera, cable and bracket attached properly. Preserve the arm pose, two-finger gripper, red target cube, green distractor cube, blue tray, table, lab background, framing and realistic lighting. Do not move the objects or change the task, add arrows or diagrams, introduce people, or alter anything unrelated to camera aim. No text overlays or logos.",
+      "sourceSha256": "b08bcc6ff6b54b88e45c1b4d0208b5160b12f65a2bf1d2db010a1e04ae4b99d0",
+      "sha256": "60083c1c5aea859a5e606de2d34954515e6eab5b06afce39143ad989e9857a7d",
       "width": 1672,
       "height": 941,
-      "bytes": 117870
+      "bytes": 108226,
+      "editSourceSha256": "48a59a6d022c90f8193bd1be5226e39c5f70f3cba471422f703e54a2b3bcaa54",
+      "previousVersions": [
+        {
+          "prompt": "Use case: scientific-educational. Asset: wide photograph-style illustration for a robot language-grounding lesson. Photorealistic tabletop manipulation scene in a contemporary lab, three-quarter overhead view. On the table are exactly one red wooden cube, one green wooden cube well separated as a distractor, and one empty shallow blue tray as destination. A realistic articulated robot arm with a two-finger gripper is approaching the RED cube while the green cube is untouched. A small wrist camera is visibly aimed at the objects. Make object colors unambiguous, hardware physically plausible, lighting natural and materials detailed. Restrained blue-gray surroundings and clean composition. No text, arrows, diagrams, UI overlays, captions, logos, vector art or cartoon. Landscape 16:9, suitable for a serious beginner educational course.",
+          "sourceSha256": "ebffe98ac5dbb5091bec09fc5e7905ffb37bc37fa31627f6564f21b88d50f731",
+          "sha256": "48a59a6d022c90f8193bd1be5226e39c5f70f3cba471422f703e54a2b3bcaa54"
+        }
+      ],
+      "editedAt": "2026-12-06T02:30:05.319Z"
     },
     {
       "file": "08-evaluation-conditions.webp",
