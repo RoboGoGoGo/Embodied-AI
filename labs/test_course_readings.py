@@ -49,7 +49,10 @@ class CoursePublicationTests(unittest.TestCase):
                 self.assertNotIn('lab', page)
                 self.assertIn('## Think it through', text)
                 self.assertIn('## Explain it in your own words', text)
-                self.assertNotRegex(text, r'```|## Browser experiment|robot-workbench/|Open the .*lab|Run the .*lab')
+                self.assertIn('## Read the code', text)
+                self.assertEqual(text.count('```python\n'), 2)
+                self.assertEqual(text.count('**Expected output**'), 2)
+                self.assertNotRegex(text, r'```(?:sh|bash)|## Browser experiment|robot-workbench/|Open the .*lab|Run the .*lab')
                 images = re.findall(r'!\[([^]]+)\]\(([^)]+)\)', text)
                 self.assertEqual(len(images), 1)
                 alt, relative = images[0]

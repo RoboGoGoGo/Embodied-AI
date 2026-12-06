@@ -2,46 +2,146 @@
 
 Read units and coordinate frames before issuing a command.
 
-**Course:** Embodied AI Basics. **Format:** Illustrated reading.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading. **Study time:** about 25–40 minutes, including the questions.
 
 ## What you will learn
 
-By the end, you should be able to read units and coordinate frames before issuing a command.
+- Explain links, joints, degrees of freedom and the difference between joint configuration and hand pose.
+- Interpret position, velocity and force-related action interfaces with units and frames.
+- Reason about reach, path clearance, contact and coordinated bodies.
 
 ## The idea
 
-An embodiment is the robot’s body together with its sensors and ways of acting. The same task can demand different actions from different embodiments.
+A robot’s body determines which actions are physically possible and how a command changes the world. “Move to the cup” could require several arm joints, a moving base, two coordinated hands or a change in balance. A useful action interface must express the requested motion in a form that the particular body and controller can interpret.
 
 ![A fixed arm, wheeled robot, quadruped and humanoid illustrate different bodies, sensors and ways of moving.](../../assets/basics/03-robot-bodies.webp)
 
 *A fixed arm, wheeled robot, quadruped and humanoid illustrate different bodies, sensors and ways of moving. AI-generated illustration.*
 
-A fixed **robot arm** reaches within a limited region around its base. A **wheeled robot** can travel across a floor but may not be able to manipulate an object. A **quadruped** coordinates four legs and contacts with the ground. A **humanoid** must coordinate balance, stepping and any manipulation it performs. A mobile manipulator combines a moving base with an arm. An appearance alone does not tell you what a robot can reliably do.
+### Links, joints and degrees of freedom
 
-Actions need an agreed meaning. A command might specify a joint angle, a gripper opening, a hand position or a desired base velocity. Those are different interfaces. A position also needs units and a reference frame: “right” in the camera image need not be the robot’s right.
+A **link** is a body segment; a **joint** constrains how connected segments can move. A revolute joint rotates around an axis, while a prismatic joint translates along an axis. A **degree of freedom** is an independent way a configuration can vary. Counting motors and counting independent motions are not always the same exercise because mechanisms can have coupling or other constraints.
 
-Contact adds another layer. A hand can reach the correct position yet miss a grasp. A carried object can collide, slip or be released too high. Separate the requested command, the motion of the body and the resulting state of the object.
+A robot’s **joint configuration**, often written q, collects the relevant joint positions. An arm’s hand **pose** includes its position and orientation. A point in three-dimensional space has three position coordinates; describing the orientation of a freely rotating rigid object requires three rotational degrees of freedom locally. Position alone does not tell the hand which way its fingers face.
+
+### Forward and inverse kinematics
+
+**Forward kinematics** uses a body model and joint configuration to calculate a hand pose. **Inverse kinematics** asks for joint configurations that can achieve a requested pose. The inverse question may have several solutions or no solution. Two elbow arrangements may put the hand at the same point while producing very different clearances around a shelf.
+
+A pose can be geometrically reachable yet unsuitable in context. Joint limits, nearby obstacles, self-collision and the path from the current configuration matter. A point that is valid at the end does not establish that every intervening link can pass through the scene.
+
+### Bodies change the action problem
+
+| Body | Capabilities to reason about | Constraints to check |
+| --- | --- | --- |
+| Fixed arm | Hand position, orientation and grasp | Workspace, joint limits and whole-arm clearance |
+| Wheeled base | Planar travel and heading | Surface contact, turning geometry and localization |
+| Quadruped | Foot placement and body motion | Support, balance, joint limits and terrain |
+| Humanoid | Walking, balance and manipulation | Coupled whole-body motion and contact changes |
+| Mobile manipulator | Base placement plus arm motion | Coordinate transforms and base–arm coordination |
+| Dual-arm robot | Two hands and object relations | Inter-arm collision, shared loads and coordinated timing |
+
+Two arms are not simply two independent copies of a one-arm problem. If both hold the same object, their requested poses must be consistent with that object’s geometry. One arm moving while the other resists can produce an unwanted interaction. A humanoid reaching also needs to maintain a feasible relationship with its supports.
+
+### What does an action command mean?
+
+A position command specifies a target. A velocity command specifies a rate of change. A torque or force-related command asks for an actuator effect under a particular controller and model. These are not interchangeable numbers. The policy’s output must match the controller’s interpretation, update timing, limits and conventions.
+
+A Cartesian hand displacement also differs from an absolute hand position. A value of 0.02 m could mean “move 2 cm from here” or “go to coordinate 2 cm,” depending on the interface. A normalized number such as 0.5 has no physical interpretation until its scaling is known.
+
+A **trajectory** describes motion over time. A path describes a geometric route, while timing affects velocity, acceleration and dynamic behavior. Moving through the same points more quickly can change contact and tracking errors.
+
+### Frames make coordinates meaningful
+
+A coordinate frame supplies an origin and axes. Table, camera, robot-base and hand frames need not coincide. Transforming a point between frames usually involves both rotation and translation. Adding a fixed offset works only for the special case where the relevant axes already align.
+
+For a two-dimensional example, imagine camera x pointing along table y and camera y pointing against table x: a quarter-turn rotation. A camera-frame displacement of (0.10, 0) m then corresponds to a table-frame displacement of (0, 0.10) m. Treating the camera numbers as table numbers would move in the wrong direction even though the units match.
+
+### Contact changes what geometry alone can predict
+
+**Kinematics** describes motion geometry. **Dynamics** relates motion to forces, torques, mass and inertia. Contact introduces effects such as support, friction, deformation and slip. Touching an object is not the same as controlling it through the required movement.
+
+A grasp may need an appropriate contact arrangement and sufficient grip relative to the load. Raising an empty gripper proves little about object control. A supported placement needs the object to remain on the intended support after release. Observe the object as well as the hand.
+
+These distinctions explain why a rendered movement, a valid pose request and successful manipulation are different evidence. A drawing of a body does not establish its dynamics or controller compatibility.
 
 ## Work it through
 
-A coordinate of 0.30 m means 30 cm. Reading it as 0.30 cm would request a very different movement.
+**Units.** A target of 0.30 m equals 30 cm. If an interface interprets the number as centimetres, it requests 0.30 cm, a factor of 100 smaller. Correct arithmetic cannot repair an unspecified unit convention.
 
-For a block 5 cm tall resting on a table at height zero, its centre is 2.5 cm above the table. If its centre passes over a 12 cm divider, the centre must be higher than 14.5 cm for the bottom to clear it; an actual motion also needs a suitable clearance margin. Reaching a coordinate is not enough to establish a collision-free whole-body movement.
+**Block clearance.** A 5 cm-tall block has its centre 2.5 cm above its bottom. To clear a 12 cm-high divider, its centre must be strictly higher than 14.5 cm in the ideal geometric model. At exactly 14.5 cm the bottom merely touches the divider height; it has no positive clearance.
+
+Suppose the estimated divider height could be up to 1 cm higher and the actual centre could be up to 0.5 cm lower than intended. A commanded centre of 16.5 cm then leaves a worst-case geometric margin of 16.5 − 0.5 − 2.5 − 13 = 0.5 cm under those stated bounds. This is an arithmetic illustration, not a qualified physical operating margin. The rest of the arm, the path, object orientation and tracking still need consideration.
+
+## Read the code
+
+These short Python examples are explained on the page. Their inputs and outputs are provided, so you can follow them without running anything.
+
+### Rotate and translate a point
+
+For this example only, the camera frame is rotated a quarter turn relative to the table. Coordinates are metres.
+
+```python
+def camera_to_table(point, camera_origin):
+    x_camera, y_camera = point
+    # A 90-degree rotation gives (-y, x), then add the origin.
+    return (camera_origin[0] - y_camera,
+            camera_origin[1] + x_camera)
+
+x, y = camera_to_table((0.10, 0.00), (0.20, 0.10))
+print(f"table x={x:.2f} m, y={y:.2f} m")
+```
+
+**Expected output**
+
+```text
+table x=0.20 m, y=0.20 m
+```
+
+The rotation changes direction; the translation changes the origin. This two-dimensional special case illustrates a transform. It is not a general three-dimensional camera-calibration implementation.
+
+### Calculate a bounded geometric margin
+
+All values here are centimetres. The uncertainty bounds are supplied assumptions, not quantities inferred by the function.
+
+```python
+def clearance(centre, centre_error, block_height,
+              divider_height, divider_error):
+    lowest_bottom = centre - centre_error - block_height / 2
+    highest_divider = divider_height + divider_error
+    return lowest_bottom - highest_divider
+
+margin = clearance(16.5, 0.5, 5.0, 12.0, 1.0)
+print(f"worst-case geometric clearance: {margin:.1f} cm")
+```
+
+**Expected output**
+
+```text
+worst-case geometric clearance: 0.5 cm
+```
+
+The result concerns this block-height calculation only. Whole-arm geometry, orientation, execution error outside the stated bounds and contact dynamics remain separate questions.
 
 ## Think it through
 
-Choose two bodies in the picture. Explain how each could approach a closed door, what it could observe and which additional capability it might need to open it.
+1. A six-joint arm reaches the correct hand position but points the gripper sideways. Explain which part of pose was omitted.
+2. Two inverse-kinematics solutions give the same hand pose. Describe one reason to prefer one configuration over the other in a cupboard.
+3. Two hands hold a rigid box. Explain why requesting unrelated hand movements can be inconsistent with the shared object.
 
 ## Check your understanding
 
-Does a robot with two arms automatically know how to use them together?
-
-**Suggested answer.** No. Coordinated control, sensing, training or programming, and suitable evaluation are still needed. The body creates possibilities and constraints, not a guarantee of competence.
+1. **Does a reachable endpoint imply a feasible movement?** No. The route, intermediate configurations, timing and constraints matter for the entire body.
+2. **Is a 0.5 action portable across robots?** Only if the action semantics, scaling, frame and controller conventions are compatible. The number alone is insufficient.
+3. **Does contact establish a grasp?** No. Contact can occur without secure control of the intended object; later motion can reveal slip or loss.
+4. **Why separate kinematics from dynamics?** A geometric solution says where parts can be placed. It does not by itself determine the forces or dynamic response needed to execute and maintain the motion.
 
 ## Explain it in your own words
 
-Describe one task using a goal, a suitable body, relevant sensors and an action interface with clear units.
+Describe one complete cup-placement movement: body, joint versus hand representation, units, reference frame, orientation, path and contact assumptions. Identify which facts would still need physical evidence.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/03-bodies-commands-and-contact.md) expand the discussion. This lesson’s explanation and questions stand on their own.
+[Modern Robotics: configuration space](https://modernrobotics.northwestern.edu/chapters/chapter2/) is an optional foundational textbook resource. [MuJoCo’s computation documentation](https://mujoco.readthedocs.io/en/stable/computation/) gives a more technical treatment of dynamics and contact. Neither is a required paper-reading assignment.
+
+[Original extended notes](../../chapters/03-bodies-commands-and-contact.md) provide additional discussion. The explanation, calculations and questions above stand on their own; software exercises remain separate lab activities.

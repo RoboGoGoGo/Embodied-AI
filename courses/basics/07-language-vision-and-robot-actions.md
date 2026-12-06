@@ -2,46 +2,159 @@
 
 Turn an instruction into observable object-state goals.
 
-**Course:** Embodied AI Basics. **Format:** Illustrated reading.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading. **Study time:** about 25–40 minutes, including the questions.
 
 ## What you will learn
 
-By the end, you should be able to turn an instruction into observable object-state goals.
+- Translate an instruction into target objects, relations, stages and observable completion conditions.
+- Distinguish language understanding, perception, action representation and physical execution.
+- Explain what VLM and VLA interfaces do, including the limits of fluent explanations and action chunks.
 
 ## The idea
 
-A language instruction expresses a goal, often with useful context. It does not specify every motor command. To act on “put the red block in the blue tray,” a robot must connect words to the current scene and to actions its body can perform. This connection is often called **grounding**.
+“Put the red block in the blue tray” is a compact instruction. It leaves the robot to identify the correct block, locate a suitable destination, choose a feasible grasp and execute several movements. Language, visual interpretation and control are connected, but success in one of them does not establish success in the others.
 
 ![A red target, green distractor and blue destination make object selection and the requested placement relation distinct questions.](../../assets/basics/07-language-grounding.webp)
 
 *A red target, green distractor and blue destination make object selection and the requested placement relation distinct questions. AI-generated illustration.*
 
-The instruction has several parts: the target object is the red block, the destination is the blue tray and the desired relation is “in.” The green block is a distractor. Even a policy that can pick up any block can fail by choosing the wrong one.
+### Grounding connects words to a particular situation
 
-Perception may be uncertain. A red object can be partly hidden, lighting can change its appearance and two trays may look similar. A useful system keeps track of uncertainty and the information needed to resolve ambiguity. An extra view can help, but it does not itself decide the correct goal.
+**Grounding** connects a description to the objects, relations and actions relevant in the current world. In the pictured scene, “red block” should select the red object rather than the green distractor. “Blue tray” identifies a destination. “In” describes a desired relation, not a motor direction.
 
-A vision–language–action model connects visual observations and language to action outputs. The term describes a class of interfaces and methods; it does not guarantee instruction following, physical skill or transfer to an arbitrary body. The actions still need to match the robot’s controller.
+A useful task representation can separate the target object, reference or destination object, requested relation, current stage and completion condition. This decomposition is an explanation tool, not a requirement that every model implement five separate modules.
+
+For a mobile robot told to “bring the cup to the person by the door,” grounding must also identify the person, door, cup and destination context. The same word can refer to different objects across scenes. The robot needs current evidence, not only an association learned from a common training arrangement.
+
+### Ambiguity is information that still needs resolving
+
+“Put it there” can depend on pointing, dialogue or a previous instruction. Two visually similar cups can make “the cup” ambiguous. A robot might request clarification, inspect another view or use available context. Guessing a referent can complete a familiar routine while failing the user’s actual request.
+
+Uncertainty also exists after the words are resolved. The red block can be partly hidden, depth can be inaccurate and the tray can move. A representation should keep object identity distinct from its estimated pose. Identifying the correct object does not make its coordinates exact.
+
+### VLMs and VLAs describe interfaces, not guarantees
+
+A **vision–language model**, or VLM, relates visual and language information, often producing language or another interpreted output. A **vision–language–action model**, or VLA, uses visual and language information to produce an action representation. An action representation might be joint commands, hand displacements, action tokens or another form subsequently decoded for a controller.
+
+An action token is not meaningful to an actuator until its interpretation is defined. Normalization, coordinate frames, control rate and gripper conventions still matter. A model can produce a correctly shaped output for a physically incompatible interface.
+
+A VLA can be part of a larger system with state estimation, planning, low-level control and checks. A separate task planner can also choose object or stage goals for a lower-level policy. Whether these roles are combined or modular, inspect the information flow and the actual execution evidence.
+
+### From a sentence to a sequence
+
+For the red-block task, a possible stage structure is:
+
+| Stage | What should change | Evidence needed before advancing |
+| --- | --- | --- |
+| Approach | Hand becomes suitably aligned | Relevant relative pose and clearance |
+| Grasp | Intended block becomes controlled | Contact/width and object motion consistent with holding |
+| Transport | Block moves toward the tray | Continued control, not just hand movement |
+| Place and release | Block becomes supported in the tray | Final object relation and released hand |
+
+A stage-completion flag can be wrong. If “grasped” is inferred merely because the close command returned, the rest of the sequence may carry empty fingers. If a stage switches too early, a good low-level controller can execute the wrong objective faithfully.
+
+Long tasks also need retention of earlier relations. A second placement that knocks the first object out of its tray invalidates the complete goal even if the second stage succeeds.
+
+### Action chunks and feedback
+
+A sequence policy can predict several future commands together. If a controller runs at 20 Hz and executes ten commands before accepting a fresh policy decision, that commitment spans 10/20 = 0.5 seconds. Predicting a long sequence and executing only its first command is a different feedback pattern from executing the whole sequence.
+
+A longer chunk can make actions more temporally coherent or reduce decision overhead. It can also delay reaction to an unexpected movement. The controller’s own feedback may still operate during the chunk, so distinguish low-level correction from a new task-level action decision.
+
+### Separate failures before choosing a repair
+
+A wrong-object failure can arise from grounding even if the grasping skill is strong. A correct-object failed grasp can arise from geometry, contact or control. A correct physical placement with the wrong destination can reflect a misinterpreted relation. These failures call for different evidence and potentially different interventions.
+
+Fluent reasoning does not establish that the selected motor actions implemented the reasoning. Likewise, an attractive predicted future video can agree with a policy about the wrong target. Measure instruction dependence and physical outcomes rather than treating verbal consistency as sufficient evidence.
 
 ## Work it through
 
-Keep the scene unchanged and compare two instructions: “put the red block in the blue tray” and “put the green block in the blue tray.” A robot that always picks red might appear successful on the first request while ignoring the words.
+Keep the same two-block scene and change only the requested target:
 
-Separate three questions: Did it identify the requested target? Did it execute the movement? Did the final object–tray relation satisfy the request? One combined success flag can conceal the source of a failure.
+- Request A: put the red block in the blue tray.
+- Request B: put the green block in the blue tray.
+
+A policy that always moves red passes A and fails B. If the evaluation contains only A, a successful routine can be mistaken for instruction following. Reassigning the target under the same initial state helps separate instruction dependence from a preferred-object habit.
+
+Now decompose a failed B attempt. If the robot reaches for red, investigate target selection. If it reaches green but closes beside it, investigate the estimated pose and grasp. If it holds green but releases outside the tray, investigate transport, destination grounding and placement. Report the observed error before selecting a preferred explanation.
+
+For a two-stage instruction, “place red in the tray, then place green beside it,” write two final predicates: red remains supported in the tray, and green rests in the specified relation to it. The task is not complete merely because the second action sequence ended.
+
+## Read the code
+
+These short Python examples are explained on the page. Their inputs and outputs are provided, so you can follow them without running anything.
+
+### Make the requested object explicit
+
+Use authored object-state records to examine a completion predicate. The records stand in for evidence; this code does not interpret camera pixels or natural language.
+
+```python
+def placement_success(objects, target, destination):
+    state = objects[target]
+    return (state["inside"] == destination
+            and state["supported"] and not state["held"])
+
+objects = {
+    "red": {"inside": "blue_tray", "supported": True, "held": False},
+    "green": {"inside": None, "supported": True, "held": False},
+}
+print(placement_success(objects, "red", "blue_tray"))
+print(placement_success(objects, "green", "blue_tray"))
+```
+
+**Expected output**
+
+```text
+True
+False
+```
+
+The world record stays the same while the requested target changes. One completed red placement cannot satisfy every instruction. Reliable perception and grounding must supply the identities and relations used here.
+
+### Calculate an execution horizon
+
+The rate and number of executed commands are declared interface settings.
+
+```python
+def commitment_seconds(commands_executed, controller_hz):
+    if controller_hz <= 0:
+        raise ValueError("Controller rate must be positive")
+    return commands_executed / controller_hz
+
+for count in [2, 10]:
+    horizon = commitment_seconds(count, 20)
+    print(f"{count} commands: {horizon:.2f} s")
+```
+
+**Expected output**
+
+```text
+2 commands: 0.10 s
+10 commands: 0.50 s
+```
+
+This is time committed before the next policy decision under the stated convention. It does not tell you whether lower-level motor feedback continues or how much computation and sensing latency is added.
 
 ## Think it through
 
-For “put the cup next to the plate,” identify the target, reference object and spatial relation. Name an ambiguity that should be resolved before acting.
+1. Parse “put the cup next to the plate” into target, reference object and relation. Name an ambiguity about “next to.”
+2. A VLA predicts ten 20 Hz commands. Compare executing two commands with executing all ten before replanning.
+3. A robot describes the correct target but acts on a distractor. What further observations could locate the failure between description and execution?
+4. Design two instructions for an identical scene that could expose an instruction-independent routine.
 
 ## Check your understanding
 
-Does an action system’s fluent explanation establish that it executed the requested placement?
-
-**Suggested answer.** No. Inspect the intended object and its final relation to the destination. A plausible description and a successful physical action are separate evidence.
+1. **Does a correct explanation establish grounding in action?** No. Check which object was acted on and whether its final relation satisfies the actual request.
+2. **Does a VLA name guarantee robot compatibility?** No. Its action semantics, data assumptions and execution interface still need to match the robot and controller.
+3. **Can a perfect grasping skill solve every instruction?** No. It can still be directed at the wrong object or toward the wrong relation.
+4. **Does stage success establish long-horizon success?** No. Stages must compose, preserve earlier goals and meet the final task definition.
 
 ## Explain it in your own words
 
-Explain grounding with one instruction, one possible distractor and an observable completion condition.
+Explain one language-conditioned task from instruction to observable final state. Include an ambiguous referent, one sensing uncertainty, an action interface, a stage transition and a test of instruction dependence.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/07-language-vision-and-robot-actions.md) expand the discussion. This lesson’s explanation and questions stand on their own.
+The [ManipScope reading guide](../paper-reading/05-manipscope.md) studies instruction-following diagnostics, while [Relate2Act](../paper-reading/04-relate2act.md) examines relationships and task progress. These are optional recent-paper connections, not prerequisites for the Basics questions.
+
+[Original extended notes](../../chapters/07-language-vision-and-robot-actions.md) provide additional discussion. The explanation, calculations and questions above stand on their own; software exercises remain separate lab activities.

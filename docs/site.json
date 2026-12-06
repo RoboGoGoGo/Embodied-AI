@@ -7,7 +7,7 @@
       "id": "embodied-ai-basics",
       "title": "Embodied AI Basics",
       "level": "Beginner",
-      "description": "Understand robot bodies, sensors, actions and learning through illustrated explanations, worked examples and short reflection questions.",
+      "description": "Build a working understanding of robot sensing, control, learning, planning and evaluation through illustrated lessons, worked calculations, annotated Python examples and explained answers.",
       "prerequisites": "No robotics, programming or machine-learning background. Basic arithmetic is enough.",
       "overview": "book/embodied-ai-basics",
       "lessons": [
@@ -23,7 +23,8 @@
         "book/embodied-ai-basics/10-can-a-robot-learn-to-improve"
       ],
       "status": "First teaching edition",
-      "presentation": "illustrated"
+      "presentation": "illustrated",
+      "studyTime": "About 5\u20137 hours across ten lessons and a synthesis exercise; self-paced."
     },
     {
       "id": "embodied-ai-intermediate",
@@ -63,7 +64,7 @@
       "id": "embodied-ai-paper-reading",
       "title": "Embodied AI Paper Reading",
       "level": "Reading seminar",
-      "description": "Read eight November–December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
+      "description": "Read eight November\u2013December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
       "prerequisites": "Complete Basics; Intermediate is useful. Read methods, tables and simple mathematical notation.",
       "overview": "book/embodied-ai-paper-reading",
       "lessons": [
@@ -178,7 +179,7 @@
     {
       "slug": "book/embodied-ai-basics",
       "title": "Embodied AI Basics",
-      "description": "Understand robot bodies, sensors, actions and learning through illustrated explanations, worked examples and short reflection questions.",
+      "description": "Build a working understanding of robot sensing, control, learning, planning and evaluation through illustrated lessons, worked calculations, annotated Python examples and explained answers.",
       "group": "book",
       "source": "courses/basics/README.md",
       "course": "embodied-ai-basics"
@@ -363,7 +364,7 @@
     {
       "slug": "book/embodied-ai-paper-reading",
       "title": "Embodied AI Paper Reading",
-      "description": "Read eight November–December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
+      "description": "Read eight November\u2013December 2026 robotics preprints, audit their evidence and design bounded reproduction studies.",
       "group": "book",
       "source": "courses/paper-reading/README.md",
       "course": "embodied-ai-paper-reading"

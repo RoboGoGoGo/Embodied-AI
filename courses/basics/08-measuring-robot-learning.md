@@ -2,46 +2,159 @@
 
 Read success rates and distinguish pooled from condition-level results.
 
-**Course:** Embodied AI Basics. **Format:** Illustrated reading.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading. **Study time:** about 25–40 minutes, including the questions.
 
 ## What you will learn
 
-By the end, you should be able to read success rates and distinguish pooled from condition-level results.
+- Define an evaluation candidate, test conditions, denominator and outcome rule.
+- Separate return, completion, quality, generalization and acquisition cost.
+- Interpret condition-level results, small samples, leakage and matched controls.
 
 ## The idea
 
-Evaluation connects a claim to evidence. Before looking at outcomes, define the task, exact policy or program, conditions, attempt budget and success rule. A well-produced video of one successful attempt cannot establish how often the system succeeds.
+A robot video can show that one attempt happened. Evaluation asks a more specific question: how did a defined system perform across a defined set of attempts, under a rule chosen before the outcomes were known? The quality of that question determines which conclusions the result can support.
 
 ![Matched workcell scenes vary object position, clutter and illumination. Evaluation should report which conditions were tested.](../../assets/basics/08-evaluation-conditions.webp)
 
 *Matched workcell scenes vary object position, clutter and illumination. Evaluation should report which conditions were tested. AI-generated illustration.*
 
-A result depends on the conditions under which it was obtained. The same robot can behave differently with new object positions, lighting, surfaces or instructions. Reporting only an average can hide a condition in which performance is poor.
+### Specify what is being tested
 
-Separate the data used to develop a candidate from the data used to evaluate it. If a developer repeatedly changes the policy after inspecting the test outcomes, that test has become part of development. Also distinguish repeated attempts with one checkpoint from independent training runs: they answer different questions.
+Identify the exact candidate: checkpoint or program, relevant model settings, observation processing and controller interface. “The latest model” is not a stable identity. If a candidate changes during the test, explain the allowed adaptation and its resource budget.
 
-Failures are useful evidence. Record their category, such as wrong target, failed grasp, collision or unavailable reset, rather than retaining only attractive successes.
+Conditions include the robot, task, objects, starting states, camera geometry, physical parameters, action timing and any assistance. A different random seed is a new random draw under a particular setup; it is not automatically a different task, body or environment.
+
+A declared success rule should state relevant final relations and intermediate events. A success judgment based only on the hand ending near a target answers a different question from one that checks supported placement after release.
+
+### Metrics measure different things
+
+| Quantity | What it helps answer | What it does not establish alone |
+| --- | --- | --- |
+| Task-success rate | How often the declared goal was met | Execution quality, cost or broad generalization |
+| Return | How much reward accumulated under a definition | That the human-intended task was completed |
+| Action or prediction loss | How well an objective was fitted | Closed-loop task competence |
+| Completion time or action count | Resource use during attempts | The cost of acquiring the policy |
+| Collision, drop or retry records | Particular aspects of execution | Events absent from the observations |
+| Interaction and human-help budget | Acquisition cost | Competence on an unrelated future setup |
+
+Keep the raw outcomes behind aggregate metrics. An evaluator cannot recover missing force evidence merely by giving a confident quality score. If a criterion is unobservable, mark that limitation or collect the needed measurement.
+
+### Denominators and unavailable attempts
+
+A success rate needs a numerator and denominator. Decide how failed resets, interrupted attempts and infrastructure errors are handled before examining results. There is no single denominator that answers every question, but silently excluding inconvenient attempts changes the result.
+
+For an all-scheduled-attempts protocol, six successes from ten scheduled attempts is 6/10 even if two attempts could not reset. An execution-conditional statistic might instead report six successes among eight executed attempts, while separately reporting the two reset errors. State which question each statistic answers.
+
+### Development, validation and held-out evaluation
+
+Training data update the learner. Validation or development results can influence model choices. A held-out test asks about performance on conditions not used for those choices. Repeatedly inspecting test failures and tuning against them turns that test into development evidence.
+
+Splits should match the intended claim. A new-frame split within familiar episodes does not establish new-scene transfer. A new-object split does not establish a new robot body. Naming the generalization axis is more informative than using “unseen” without explanation.
+
+### Matched comparisons and ablations
+
+A comparison should control plausible alternative explanations. If a new method uses twice the demonstrations, a better camera and a longer action budget, the result may be useful, but it does not isolate its proposed policy mechanism.
+
+An **ablation** changes or removes a particular component to investigate its contribution. A meaningful comparison preserves relevant resources and interfaces or reports where they differ. If a component requires extra supervision, count that information rather than hiding it inside a supposedly matched baseline.
+
+Matched initial states can also make failure diagnosis clearer. Comparing instruction variants from the same scene is different from comparing unrelated starts where both target difficulty and language changed.
+
+### Repeated attempts and uncertainty
+
+Ten attempts from one trained checkpoint assess that checkpoint under sampled conditions. Ten independently trained candidates also expose variation in learning. Repeating one deterministic trajectory ten times does not create ten independent tests of diverse circumstances.
+
+Small samples are sensitive to individual outcomes. Eight successes in ten attempts is an observed 80%; one additional failure changes the estimate to 8/11, about 72.7%. Neither value is a guarantee for the next attempt. Use uncertainty estimates appropriate to the sampling and dependence structure when making stronger comparisons.
+
+An average can also hide systematic failures. Report groups that correspond to the question being studied, such as familiar versus changed lighting or source versus target embodiment. Selecting groups only after searching for a favorable story needs to be disclosed.
 
 ## Work it through
 
-Consider these invented counts: four successes in four familiar-condition attempts, and one success in four changed-condition attempts. The pooled rate is 5 ÷ 8 = 62.5%. The condition-level rates, 100% and 25%, reveal a difference that the pooled number hides.
+The following counts are authored teaching examples, not measurements from the pictured scenes.
 
-For a separate example, schedule ten attempts: six succeed, two fail the task and two cannot reset. Under an all-scheduled-attempts protocol, report 6/10 and list the reset errors separately. Excluding them produces a different statistic and needs an explicit explanation.
+| Condition | Scheduled attempts | Successes | Observed rate |
+| --- | --- | --- | --- |
+| Familiar arrangement | 4 | 4 | 100% |
+| Changed arrangement | 4 | 1 | 25% |
+| Pooled | 8 | 5 | 62.5% |
+
+The pooled value is mathematically correct, but it hides the condition-level difference. It cannot establish reliable transfer to changed arrangements. Four attempts per condition also leave considerable uncertainty about future performance.
+
+Now compare two learning methods. A reaches 7/10 task successes after 100 collection attempts; B reaches 7/10 after 1,000. The final observed rates are equal in this small test, while the collection costs differ. If A also received 50 human corrections and B received none, neither interaction count alone describes the total resource difference.
+
+Finally, suppose a video evaluator labels a placement successful, but the object disappears behind the tray wall before release. The video may not establish supported placement. Preserve the uncertain judgment and seek additional evidence rather than converting an unseen event into an exact success label.
+
+## Read the code
+
+These short Python examples are explained on the page. Their inputs and outputs are provided, so you can follow them without running anything.
+
+### Keep condition-level results
+
+These authored outcomes illustrate an aggregate that hides a condition-level difference.
+
+```python
+outcomes = {
+    "familiar": [True, True, True, True],
+    "changed": [True, False, False, False],
+}
+for condition, rows in outcomes.items():
+    print(f"{condition}: {sum(rows)}/{len(rows)}")
+all_rows = [result for rows in outcomes.values() for result in rows]
+print(f"pooled: {sum(all_rows) / len(all_rows):.1%}")
+```
+
+**Expected output**
+
+```text
+familiar: 4/4
+changed: 1/4
+pooled: 62.5%
+```
+
+Python counts `True` as one and `False` as zero in this sum. The code is a reporting calculation, not new evidence of robot capability.
+
+### Expose the denominator choice
+
+The scheduled and execution-conditional statistics answer different questions. Neither should silently discard reset errors.
+
+```python
+records = ["success"] * 6 + ["task_failure"] * 2 + ["reset_error"] * 2
+successes = records.count("success")
+executed = sum(result != "reset_error" for result in records)
+print(f"scheduled: {successes}/{len(records)}")
+print(f"executed: {successes}/{executed}")
+print(f"reset errors: {records.count('reset_error')}")
+```
+
+**Expected output**
+
+```text
+scheduled: 6/10
+executed: 6/8
+reset errors: 2
+```
+
+The outcome labels encode a declared example protocol. Real records can include other interruption types, so the handling rule must be specified for the actual evaluation.
 
 ## Think it through
 
-Write a two-row results table for familiar and changed lighting. Include the number of scheduled attempts, successes and unavailable observations. Explain which comparison the table supports.
+1. Write an evaluation specification for placing a cup: candidate identity, conditions, success rule, attempts and interruption handling.
+2. A method improves its pooled score while its changed-camera score falls. Explain why both facts belong in the report.
+3. Design an ablation for a new sensor-fusion component. Name the information and resources that should be controlled.
+4. Explain the difference between repeated rollouts from one checkpoint and independent training runs.
 
 ## Check your understanding
 
-If one attempt succeeds, can you say the policy is reliable?
-
-**Suggested answer.** You can report that attempt’s success. Reliability needs repeated, relevant evaluation with disclosed conditions and uncertainty.
+1. **Can a single successful attempt establish reliability?** It establishes that observed attempt’s success under its conditions. Reliability needs relevant repeated evidence and an account of uncertainty.
+2. **Is a reset error a task failure?** That depends on the declared statistic. It must still be reported; silently removing it is not a neutral choice.
+3. **Does a held-out seed establish a held-out embodiment?** No. The seed only changes what the setup defines it to change.
+4. **Does a matched final score imply equally effective learning?** No. Acquisition cost, supervision and variation across training runs can differ even when an observed final metric matches.
 
 ## Explain it in your own words
 
-Explain a success-rate numerator, denominator and one way an aggregate can mislead.
+Write a short result claim with its scope, denominator, condition-level counts, uncertainty and acquisition cost. Then state one broader conclusion that the evidence would not support.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/08-measuring-robot-learning.md) expand the discussion. This lesson’s explanation and questions stand on their own.
+[RoboGrade’s recent reading guide](../paper-reading/07-robograde.md) considers execution quality beyond binary success. [Gymnasium’s environment interface](https://gymnasium.farama.org/api/env/) illustrates a software distinction between task termination and externally imposed truncation.
+
+[Original extended notes](../../chapters/08-measuring-robot-learning.md) provide additional discussion. The explanation, calculations and questions above stand on their own; software exercises remain separate lab activities.
