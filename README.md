@@ -22,13 +22,13 @@ Prerequisites: Complete Intermediate; linear algebra, multivariable calculus, pr
 
 ## [Embodied AI Paper Reading](courses/paper-reading/README.md)
 
-8 weeks · Reading seminar. An 8-week robotics reading seminar with five 2026 papers per week: two close readings, three comparison readings and a weekly evidence synthesis.
+Weekly reading · Five recent papers per entry, with main findings, evidence and limitations. Start with 30 November–6 December 2026.
 
-Prerequisites: Complete Basics; Intermediate is useful. Read methods, tables and simple mathematical notation.
+Prerequisites: Read directly; other courses provide optional technical background.
 
 ## Use the courses
 
-On the lab website, open **Resources → Learning Center** at `/resource/learning-center/`. Every course has its own lesson order, prerequisites and learning questions. Basics is an illustrated reading course with static Python examples and supplied outputs; executable coding and simulation practice live in the separate labs. Intermediate, Advanced and Paper Reading include specific browser experiments. The ten Basics lessons instead use photorealistic generated illustrations, 13 explanatory diagrams, worked examples, 20 checked Python snippets with input traces and reflection questions with answer guides. Start with the [robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach): eight progressively harder missions, a visible arm, step/replay, collision/drop diagnostics and seeded checks. The four original feedback, recovery, planning and skill-programming labs remain available. The original exercises use Python 3.8+ and the standard library. The Advanced neural labs have a separate optional CPU PyTorch environment, documented in the Advanced syllabus:
+On the lab website, open **Resources → Learning Center** at `/resource/learning-center/`. Every course has its own lesson order, prerequisites and learning questions. Basics is an illustrated reading course with static Python examples and supplied outputs; executable coding and simulation practice live in the separate labs. Intermediate and Advanced include specific browser experiments. Paper Reading publishes dated research summaries. The ten Basics lessons instead use photorealistic generated illustrations, 13 explanatory diagrams, worked examples, 20 checked Python snippets with input traces and reflection questions with answer guides. Start with the [robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach): eight progressively harder missions, a visible arm, step/replay, collision/drop diagnostics and seeded checks. The four original feedback, recovery, planning and skill-programming labs remain available. The original exercises use Python 3.8+ and the standard library. The Advanced neural labs have a separate optional CPU PyTorch environment, documented in the Advanced syllabus:
 
 ```sh
 python3 -B -m unittest discover -s labs -v

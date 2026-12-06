@@ -180,6 +180,6 @@ Connect all ten lessons in one proposal: a robot body, observations, task goal, 
 
 ## Optional deeper reading
 
-The [LoopEngine reading guide](../paper-reading/08-autonomous-improvement-and-research.md) examines repeated policy improvement and the evidence needed for stronger procedure-level claims. The [Advanced course](../advanced/README.md) develops controlled research protocols after these foundations.
+The [LoopEngine reading guide](../paper-reading/08-loopengine.md) examines repeated policy improvement and the evidence needed for stronger procedure-level claims. The [Advanced course](../advanced/README.md) develops controlled research protocols after these foundations.
 
 [Original extended notes](../../chapters/10-can-a-robot-learn-to-improve.md) provide additional discussion. The explanation, calculations and questions above stand on their own; software exercises remain separate lab activities.

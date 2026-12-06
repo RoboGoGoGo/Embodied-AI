@@ -1,367 +1,66 @@
 {
   "schemaVersion": 1,
   "checkedAt": "2026-12-06",
-  "scope": "Primary arXiv v1 title and first-submission metadata checked directly; methodological questions are teaching prompts, not independent replications.",
+  "week": {
+    "from": "2026-11-30",
+    "through": "2026-12-06"
+  },
+  "scope": "Five current-week papers; main methods/results/limitations reviewed. No independent replication.",
   "papers": [
     {
-      "week": 1,
-      "order": 1,
       "title": "SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation",
-      "url": "https://arxiv.org/abs/2612.06044v1",
       "published": "2026-12-03",
       "version": "v1",
-      "source_html_sha256": "2c03ff127e57d4f9bebb0399e42423486bae623e064e162f42bddb1785330855"
+      "evidence": "Sections III–V; Tables II, IV and V.",
+      "arxiv": "2612.06044",
+      "sha256": "f708f6537d2acb82c5937cf3854ab857edbbad253bc24bb1a820436ab6da4fe5",
+      "characters": 44406,
+      "fullTextUrl": "https://arxiv.org/html/2612.06044v1",
+      "url": "https://arxiv.org/abs/2612.06044v1"
     },
     {
-      "week": 1,
-      "order": 2,
-      "title": "Learning Heterogeneous Tactile Representation for General Dexterous Manipulation",
-      "url": "https://arxiv.org/abs/2611.12806v1",
-      "published": "2026-11-09",
-      "version": "v1",
-      "source_html_sha256": "44c406117e65fa7e73edb033b5e7b51b7cda73e25817aad58dbd13a716c823f9"
-    },
-    {
-      "week": 1,
-      "order": 3,
-      "title": "Tacinf: A Unified Tactile Infrastructure for Robot Manipulation",
-      "url": "https://arxiv.org/abs/2611.29240v1",
-      "published": "2026-11-22",
-      "version": "v1",
-      "source_html_sha256": "70bee92f739e1735bd694bbf5753a579956a6d3195f98cbcf02747e70fb4a6a2"
-    },
-    {
-      "week": 1,
-      "order": 4,
-      "title": "Ego2Contact: Predicting Touch from Egocentric Human Video for Contact-Rich Robot Manipulation",
-      "url": "https://arxiv.org/abs/2610.22932v1",
-      "published": "2026-10-16",
-      "version": "v1",
-      "source_html_sha256": "9b878514b02a5cca4666567f4f0510ff995bdc469c55ef21000c054babf37df7"
-    },
-    {
-      "week": 1,
-      "order": 5,
-      "title": "T-Rex: Tactile-Reactive Dexterous Manipulation",
-      "url": "https://arxiv.org/abs/2606.17055v1",
-      "published": "2026-06-15",
-      "version": "v1",
-      "source_html_sha256": "2d8442d77c8613525879ddcc2ca7618a398d43c0221d2e19dfcae95c2d274101"
-    },
-    {
-      "week": 2,
-      "order": 1,
-      "title": "OopsieRecover: Learning Transferable VLA Corrections from Semantic Interventions",
-      "url": "https://arxiv.org/abs/2611.08462v1",
-      "published": "2026-11-05",
-      "version": "v1",
-      "source_html_sha256": "14aedb9d6e1478296ea357619a25da3f531e4199cd0b2a5e0cc0c6a6195cb0e1"
-    },
-    {
-      "week": 2,
-      "order": 2,
-      "title": "RePO-VLA: Recovery-Driven Policy Optimization for Vision-Language-Action Models",
-      "url": "https://arxiv.org/abs/2605.09410v1",
-      "published": "2026-05-10",
-      "version": "v1",
-      "source_html_sha256": "777a93145194ffd05d3edee5300ba7224e6061545e9c5a6cf0470a60bf15e64d"
-    },
-    {
-      "week": 2,
-      "order": 3,
-      "title": "Imagining Recovery: Inference-Time Counterfactual Realignment for Vision-Language-Action Models",
-      "url": "https://arxiv.org/abs/2608.14822v1",
-      "published": "2026-08-14",
-      "version": "v1",
-      "source_html_sha256": "bba8a22adc1b86d4465a0b379c5ce6c8e52970378f88b1be5bbc6e6cbce558c2"
-    },
-    {
-      "week": 2,
-      "order": 4,
-      "title": "RECALL: Recovery Experience Collection for Active Lifelong Learning in Vision-Language-Action Models",
-      "url": "https://arxiv.org/abs/2606.23617v1",
-      "published": "2026-06-22",
-      "version": "v1",
-      "source_html_sha256": "812392f484bc487966f1394a120bb21a5304dc570c9cfcdab2a6b069b6832951"
-    },
-    {
-      "week": 2,
-      "order": 5,
-      "title": "Back to the Familiar Future: Failure Recovery for VLA Policies via Pre-Imagined Milestone Selection",
-      "url": "https://arxiv.org/abs/2606.09258v1",
-      "published": "2026-06-08",
-      "version": "v1",
-      "source_html_sha256": "25b9a89a15e118ba4414eed6d4cb00d4da7ec85b8ebf2b11a492d57eb20698f9"
-    },
-    {
-      "week": 3,
-      "order": 1,
-      "title": "DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play",
-      "url": "https://arxiv.org/abs/2611.24836v1",
-      "published": "2026-11-18",
-      "version": "v1",
-      "source_html_sha256": "90ae75104025b0fbd92256001c2626c132dbb3d3cf214c014515dd86ca43cd2a"
-    },
-    {
-      "week": 3,
-      "order": 2,
-      "title": "Simulator-as-Proxy World Model for Robot Manipulation",
-      "url": "https://arxiv.org/abs/2611.32786v1",
-      "published": "2026-11-24",
-      "version": "v1",
-      "source_html_sha256": "983831f7d6af8005dab22db109f313f5732e7fd7b3d16f1dd5bdd0f633eea09e"
-    },
-    {
-      "week": 3,
-      "order": 3,
-      "title": "Qwen-RobotWorld Technical Report: Unifying Embodied World Modeling through Language-Conditioned Video Generation",
-      "url": "https://arxiv.org/abs/2606.17030v1",
-      "published": "2026-06-15",
-      "version": "v1",
-      "source_html_sha256": "2f35dff10a18899a093edf3cddfa321763371aa6ffa60f6d5b839c53e573c5bd"
-    },
-    {
-      "week": 3,
-      "order": 4,
-      "title": "Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts",
-      "url": "https://arxiv.org/abs/2611.28732v1",
-      "published": "2026-11-21",
-      "version": "v1",
-      "source_html_sha256": "2abc90b9291bdc6337f132b44fb670b458466624ad0097a9f0be1e9f64700dc3"
-    },
-    {
-      "week": 3,
-      "order": 5,
-      "title": "World Action Models are Zero-shot Policies",
-      "url": "https://arxiv.org/abs/2602.15922v1",
-      "published": "2026-02-17",
-      "version": "v1",
-      "source_html_sha256": "567c9bfda4a4876f145127c5545438f88574f0eff76874d7f397d97de92ac890"
-    },
-    {
-      "week": 4,
-      "order": 1,
       "title": "Relate2Act: A Relationship-Conditioned Policy for Long-Horizon Manipulation",
-      "url": "https://arxiv.org/abs/2612.02433v1",
       "published": "2026-12-01",
       "version": "v1",
-      "source_html_sha256": "9a0087b16792ffd9e2488b338e6f2a03009fc6da54d3a5606ced102429041791"
+      "evidence": "Sections 4, 7.1, 7.5 and 8; Table 1 and Figure 4.",
+      "arxiv": "2612.02433",
+      "sha256": "81f71c851c1b920bc025e539617313b70ec939752d02a38e1725d193285c27df",
+      "characters": 126450,
+      "fullTextUrl": "https://arxiv.org/html/2612.02433v1",
+      "url": "https://arxiv.org/abs/2612.02433v1"
     },
     {
-      "week": 4,
-      "order": 2,
-      "title": "PILOT: Guiding Long-Horizon World-Model Planning for Robot Manipulation with Visual Subgoals and Policy Priors",
-      "url": "https://arxiv.org/abs/2610.14335v1",
-      "published": "2026-10-09",
-      "version": "v1",
-      "source_html_sha256": "a9d0d57257dbcc34e0c7a07f31b9e7e8376da0481e90750e08b8215a895f101e"
-    },
-    {
-      "week": 4,
-      "order": 3,
-      "title": "LAMP: Long-Horizon Adaptive Manipulation Planning for Multi-Robot Collaboration in Cluttered Space",
-      "url": "https://arxiv.org/abs/2606.29358v1",
-      "published": "2026-06-28",
-      "version": "v1",
-      "source_html_sha256": "d1277563ac67a15309bdb197d2b20aec45654376ef3eecfd09c96910f447eb5f"
-    },
-    {
-      "week": 4,
-      "order": 4,
-      "title": "Temporally Coherent Imitation Learning via Latent Action Flow Matching for Robotic Manipulation",
-      "url": "https://arxiv.org/abs/2601.23087v1",
-      "published": "2026-01-30",
-      "version": "v1",
-      "source_html_sha256": "6e7aa4cc0a6fca22162794d3b9f04958ce8c2a1dc995fe108998fc1219386a2b"
-    },
-    {
-      "week": 4,
-      "order": 5,
-      "title": "VLCP: Vision Language Control Policy Closed-Loop Code Replanning for Robot Manipulation",
-      "url": "https://arxiv.org/abs/2608.16978v1",
-      "published": "2026-08-17",
-      "version": "v1",
-      "source_html_sha256": "f1101a6ff23b1e0ea6f4498f8581f1d798fd492b3bea6f763855e759a8916ce2"
-    },
-    {
-      "week": 5,
-      "order": 1,
-      "title": "ManipScope: A Diagnostic Benchmark for Instruction Following and Generalization in Robotic Manipulation",
-      "url": "https://arxiv.org/abs/2611.27305v1",
-      "published": "2026-11-20",
-      "version": "v1",
-      "source_html_sha256": "9808454385ac53dc304d5206773fff4e0e0e4ba5ad43c15a8c93279001a50b75"
-    },
-    {
-      "week": 5,
-      "order": 2,
-      "title": "RoboInF: A Benchmark for Instruction Fidelity in Robotic Manipulation",
-      "url": "https://arxiv.org/abs/2611.30555v1",
-      "published": "2026-11-23",
-      "version": "v1",
-      "source_html_sha256": "efd1690c5a047c6218c0dd43560191ac6560950460a94a425d4f369537fb781b"
-    },
-    {
-      "week": 5,
-      "order": 3,
-      "title": "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments",
-      "url": "https://arxiv.org/abs/2610.10409v1",
-      "published": "2026-10-07",
-      "version": "v1",
-      "source_html_sha256": "f5da3799ac429bf1c6b2ed132a77f382fd5f35fbc4cfe6a2adb7e18c5e492e67"
-    },
-    {
-      "week": 5,
-      "order": 4,
-      "title": "RoboARCade: Benchmarking Agentic Robot Control",
-      "url": "https://arxiv.org/abs/2611.08209v1",
-      "published": "2026-11-05",
-      "version": "v1",
-      "source_html_sha256": "f5498db3b9fb4724d4ca736871cbbe1a22040aae85f7faaf274acf4e3f541df5"
-    },
-    {
-      "week": 5,
-      "order": 5,
-      "title": "Auditing Instruction-Trajectory Mismatches in Multimodal Robot Demonstrations",
-      "url": "https://arxiv.org/abs/2608.07895v1",
-      "published": "2026-08-08",
-      "version": "v1",
-      "source_html_sha256": "2d10d383cefbe809cfa7826f743a39d7d308a1dc8846b9189c9c1c82129ca2c5"
-    },
-    {
-      "week": 6,
-      "order": 1,
-      "title": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
-      "url": "https://arxiv.org/abs/2611.32649v1",
-      "published": "2026-11-24",
-      "version": "v1",
-      "source_html_sha256": "c8feb67f7dac5b2a85b4f3adf72420b165c3df2fef944b50b56fc09ddcfe59e0"
-    },
-    {
-      "week": 6,
-      "order": 2,
-      "title": "World In-Context Learning for Agentic Robot Manipulation",
-      "url": "https://arxiv.org/abs/2611.12885v1",
-      "published": "2026-11-09",
-      "version": "v1",
-      "source_html_sha256": "101e3b268260b78a1f8f2347c2b7cf3d30a8dfa18f94019cffd80d68a68dcacf"
-    },
-    {
-      "week": 6,
-      "order": 3,
-      "title": "MXI-MemICL: Towards In-Context Robot Manipulation through Self-Retrieved Interaction Memory",
-      "url": "https://arxiv.org/abs/2611.32564v1",
-      "published": "2026-11-24",
-      "version": "v1",
-      "source_html_sha256": "26026e390820ec218d81861c9da97ff5b13e388d98adc061731c464acfa6bd8f"
-    },
-    {
-      "week": 6,
-      "order": 4,
-      "title": "Zero-WAM: In-Context World-Action Modeling from Human Videos for Open-Ended Task Generalization",
-      "url": "https://arxiv.org/abs/2608.26103v1",
-      "published": "2026-08-26",
-      "version": "v1",
-      "source_html_sha256": "ce09862dc9c2dfad3153bd4a9a91a8c2934a7c9e6e9e3b7205b30dff75b88ca3"
-    },
-    {
-      "week": 6,
-      "order": 5,
-      "title": "In-context Robot Learning Made Simple: A Democratized Recipe for Manipulation Tasks",
-      "url": "https://arxiv.org/abs/2609.38173v1",
-      "published": "2026-09-29",
-      "version": "v1",
-      "source_html_sha256": "252f9237c71e7a71ca3e44d2cf0d5d77e20ad6c22b068681512572b5b3261f89"
-    },
-    {
-      "week": 7,
-      "order": 1,
       "title": "RoboGrade: Measuring Robotic Execution Quality Beyond Binary Success",
-      "url": "https://arxiv.org/abs/2611.40931v1",
       "published": "2026-11-30",
       "version": "v1",
-      "source_html_sha256": "f98c9b9610a2da05f6b9778e8716acd1aa9b7bead47b853fd8507034e2f5bd9c"
+      "evidence": "Sections 3–5 and 7; Table 3 and Appendix B.",
+      "arxiv": "2611.40931",
+      "sha256": "8339e719f96b21c3036ffb472c6ba0d72ff260ce45e63867000211d77c039855",
+      "characters": 79062,
+      "fullTextUrl": "https://arxiv.org/html/2611.40931v1",
+      "url": "https://arxiv.org/abs/2611.40931v1"
     },
     {
-      "week": 7,
-      "order": 2,
-      "title": "RoboReward: General-Purpose Vision-Language Reward Models for Robotics",
-      "url": "https://arxiv.org/abs/2601.00675v1",
-      "published": "2026-01-02",
-      "version": "v1",
-      "source_html_sha256": "ee20bef70659b843f589af18505d4fbfe62e5b43734e69757cf052272a1d3509"
-    },
-    {
-      "week": 7,
-      "order": 3,
-      "title": "Robotic Reward Models in the Foundation-Model Era",
-      "url": "https://arxiv.org/abs/2611.20741v1",
-      "published": "2026-11-16",
-      "version": "v1",
-      "source_html_sha256": "601cc974804e829b218810bf13bfdf9da8e67bb87fb69d0136120858d57908f7"
-    },
-    {
-      "week": 7,
-      "order": 4,
-      "title": "Intrinsic Robot Rewarding: Reusing VLA Representations for Autonomous Evaluation and Policy Improvement",
-      "url": "https://arxiv.org/abs/2609.17115v1",
-      "published": "2026-09-15",
-      "version": "v1",
-      "source_html_sha256": "bb5a4954625354083ea6268a0bdbdd2228acf307ee78b57fd1e1ca593d0c1451"
-    },
-    {
-      "week": 7,
-      "order": 5,
-      "title": "ReCoVLA: VLM-Guided Reward Compilation for Failure Recovery in Vision-Language-Action Policies",
-      "url": "https://arxiv.org/abs/2606.09630v1",
-      "published": "2026-06-08",
-      "version": "v1",
-      "source_html_sha256": "a7b189d96d2e5eac729253485832df263eb7c9adee07c9e649c8a48c97d41498"
-    },
-    {
-      "week": 8,
-      "order": 1,
       "title": "LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts",
-      "url": "https://arxiv.org/abs/2612.06147v1",
       "published": "2026-12-03",
       "version": "v1",
-      "source_html_sha256": "7eb7062144251c878bb6cb92f5a7b90637e8c7853ea607754d52ae5619db1e2a"
+      "evidence": "Sections 3–4; Tables 1–3 and Figure 6.",
+      "arxiv": "2612.06147",
+      "sha256": "afc54b72bd42ab94fca27989b99c59fe71b6a74ed0e22474e738f3cd854fb6fb",
+      "characters": 81612,
+      "fullTextUrl": "https://arxiv.org/html/2612.06147v1",
+      "url": "https://arxiv.org/abs/2612.06147v1"
     },
     {
-      "week": 8,
-      "order": 2,
-      "title": "ReSkill: Selective Self-Improvement for Robot Manipulation",
-      "url": "https://arxiv.org/abs/2611.10510v1",
-      "published": "2026-11-07",
+      "title": "DexIC: Dexterous Humanoid Agile Object Interaction Control and Skill Composition via World Models",
+      "published": "2026-12-01",
       "version": "v1",
-      "source_html_sha256": "be0daeca7648bd0fb126b0d688973c452863ef585d8736989df13b123a921e9e"
-    },
-    {
-      "week": 8,
-      "order": 3,
-      "title": "Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware",
-      "url": "https://arxiv.org/abs/2611.39816v1",
-      "published": "2026-11-29",
-      "version": "v1",
-      "source_html_sha256": "c8e2d7d7533b79ffb869b33bb18e7d926ea2f160e37095a163570e6a3b0ed4e7"
-    },
-    {
-      "week": 8,
-      "order": 4,
-      "title": "How Far Can a Robot Agent Recursively Improve Its Own Harness?",
-      "url": "https://arxiv.org/abs/2611.39595v1",
-      "published": "2026-11-29",
-      "version": "v1",
-      "source_html_sha256": "00b706f7c8a93fba32bf1444af94284c40349b6333cd495e886b597bd832adb0"
-    },
-    {
-      "week": 8,
-      "order": 5,
-      "title": "What Stops Recursive Self-Improvement in Robotics? Lessons from 123 Rounds of Agentic Skill Discovery",
-      "url": "https://arxiv.org/abs/2609.31760v1",
-      "published": "2026-09-23",
-      "version": "v1",
-      "source_html_sha256": "b93ba846e9b79b5bb24f85468a4318ab32a3ae3d51d67e9a58e6c7f29fa23bf1"
+      "evidence": "Sections 3.5, 4.2, 4.4–4.6 and 5; Tables 3 and 8.",
+      "arxiv": "2612.01123",
+      "sha256": "2eb6b7e49327eb81b0a29e80265baed263847222dfd046562a8763a48779369d",
+      "characters": 92337,
+      "fullTextUrl": "https://arxiv.org/html/2612.01123v1",
+      "url": "https://arxiv.org/abs/2612.01123v1"
     }
   ]
 }
