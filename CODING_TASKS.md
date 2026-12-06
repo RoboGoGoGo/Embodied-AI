@@ -1,9 +1,8 @@
 # Live coding tasks
 
-On the lab website, open **Resources → Learning Center → Coding labs**. Four exercises let you edit
-JavaScript policies and run them against small environments in your browser.
-The relevant course lessons also include the corresponding lab. The Python
-experiments remain available for independent runs from this repository.
+On the lab website, open **Resources → Learning Center → How the coding labs work**, or visit the [separate coding labs](https://robogogogo.com/resource/learning-center/labs/) directly. Four exercises let you edit JavaScript policies and run them against small environments in your browser.
+
+Basics uses illustrated reading, diagrams and static Python examples with supplied outputs. It contains no embedded editor or simulation launch prompts. These optional separate exercises revisit its concepts; Intermediate, Advanced and Paper Reading also include labelled practical activities. The Python experiments remain available for independent runs from this repository.
 
 The browser policy has this interface:
 
@@ -21,7 +20,7 @@ grader. Code runs only after you select **Run code** or **Run checks**.
 
 ## 1. Close the feedback loop
 
-**Connects to Chapters 1 and 2.** A rover starts 60 cm from a marker. Its movement
+**Concept connection: Basics lessons 1 and 2. This exercise runs in the separate lab.** A rover starts 60 cm from a marker. Its movement
 command must be greater than zero and at most one. Return `null` to stop. The
 objective is to finish within 2 cm of the marker.
 
@@ -43,7 +42,7 @@ actually test? Find a combination where the rule still fails.
 
 ## 2. Teach a correction
 
-**Connects to Chapter 4.** The observation is the block's horizontal offset from
+**Concept connection: Basics lesson 4. This exercise runs in the separate lab.** The observation is the block's horizontal offset from
 the gripper. A `right` action decreases the offset; `left` increases it. A
 `grasp` succeeds only when the offset is zero.
 
@@ -64,7 +63,7 @@ Five enumerated offsets do not establish recovery on a physical arm.
 
 ## 3. Replan after a surprise
 
-**Connects to Chapter 6.** The rover begins 18 cm from its target. The original
+**Concept connection: Basics lesson 6. This exercise runs in the separate lab.** The rover begins 18 cm from its target. The original
 model predicts 14 cm per full command. The changed-floor tests use responses of
 10, 12 and 16 cm, with a two-command budget and a 2 cm success tolerance.
 
