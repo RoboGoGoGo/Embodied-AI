@@ -1,24 +1,22 @@
 # Embodied AI Basics
 
-Identify the observation–action loop; diagnose sensor and control failures; run small experiments and report honest outcomes.
+Understand robot bodies, sensors, actions and learning through illustrated explanations, worked examples and short reflection questions.
 
-**Level:** Beginner. **Status:** First teaching edition, open for revision.
+**Level:** Beginner. **Format:** Illustrated reading. **Status:** First teaching edition.
+
+![A robot arm, wheeled robot, quadruped and humanoid illustrate different bodies and ways to move.](../../assets/basics/03-robot-bodies.svg)
+
+*The same observation–action loop can appear in very different bodies. These drawings show generic types, not specific hardware models.*
 
 ## Prerequisites
 
-No robotics or machine-learning background. Basic arithmetic; coding is optional at first.
+No robotics, programming or machine-learning background. Basic arithmetic is enough.
 
 ## How to study
 
-Read a lesson, write a prediction, complete its task and check your explanation. Work at your own pace. The core exercises use a browser, paper or Python 3.8+ and its standard library. No robot or GPU is required. Advanced lessons teach research design; they do not pretend that CPU toy labs reproduce large models.
+Read the explanation, study the labelled picture and follow the worked example. Each lesson ends with a short question and an answer you can compare with your own. Allow about 10–15 minutes per lesson; use your own everyday examples to explain the ideas.
 
-## Your first 15 minutes
-
-Start with [Reach a marker](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach). Run the starter, notice the gap, then replace the fixed x/y values with the observed block position. Step through the command and compare your prediction with the scene. No Python setup is needed.
-
-Read the first three lessons in order. Learn one coordinate, one grasp and one outcome check before tackling a whole transfer. Use the hint after an attempt; load the reference only after writing down what failed. Code is JavaScript in the browser, with an API card beside the editor. The existing Python labs remain optional extensions.
-
-**Vocabulary:** an observation is measured information; an action is a command; a policy chooses commands; an episode is one reset-to-outcome attempt; success is a declared world-state condition. A run that reaches a target without learning is still useful control practice.
+Begin with the loop and sensor atlas, then compare different robot bodies. Later lessons explain demonstrations, rewards, predictions, instructions, evaluation and transfer. Coding and simulation are separate lab activities. The Basics pages focus on understanding the concepts.
 
 ## Lessons
 
@@ -27,16 +25,20 @@ Read the first three lessons in order. Learn one coordinate, one grasp and one o
 3. [Bodies, Commands, and Contact](03-bodies-commands-and-contact.md) — Read units and coordinate frames before issuing a command.
 4. [Learning from Demonstrations](04-learning-from-demonstrations.md) — Explain what examples teach and why recovery examples matter.
 5. [Learning from Interaction](05-learning-from-interaction.md) — Separate actions, reward signals and task completion.
-6. [Predicting the Consequences of Action](06-predicting-the-consequences-of-action.md) — Fit a simple motion model and use feedback to replan.
+6. [Predicting the Consequences of Action](06-predicting-the-consequences-of-action.md) — Explain how predictions and new observations guide action.
 7. [Language, Vision, and Robot Actions](07-language-vision-and-robot-actions.md) — Turn an instruction into observable object-state goals.
-8. [Measuring Robot Learning](08-measuring-robot-learning.md) — Calculate success rates without hiding failures or changing the test.
+8. [Measuring Robot Learning](08-measuring-robot-learning.md) — Read success rates and distinguish pooled from condition-level results.
 9. [What Survives a Change of Robot?](09-what-survives-a-change-of-robot.md) — Separate interface compatibility, adaptation and retained skill.
 10. [Can a Robot Learn to Improve?](10-can-a-robot-learn-to-improve.md) — Distinguish improving a policy from improving a learning procedure.
 
-## Completion task
+## Connect the ideas
 
-Choose one rover or workcell task. Predict a failure, change one condition, repair the behavior, and report the result with a trace or calculation. Explain the difference between feedback, learning and task success.
+Choose a familiar task, such as carrying a cup to a table. Describe the goal, suitable robot body, useful sensors, actions, possible failures and observations that would establish completion. Explain one way experience could improve the robot and one test needed before trusting the improvement.
 
-## Assessment rubric
+## Learning check
 
-Assess conceptual accuracy, whether the task can be independently followed, whether the comparison controls its claimed mechanism, and whether limitations match the evidence. A polished result without traceable conditions is incomplete. This course issues no accredited certificate or automated mastery claim.
+You are ready to continue when you can distinguish a measurement from world state, a command from its outcome, feedback from learning, and a reported reward from task success. Explain the distinctions in ordinary language before moving to the Intermediate course.
+
+## Illustrations
+
+All ten concept diagrams are original static vector assets in this repository. Their labels, descriptions and captions accompany the source lessons. [Illustration notes](../../assets/basics/README.md) describe how to regenerate them. Drawings explain principles; they are not photographs or measured experimental results.

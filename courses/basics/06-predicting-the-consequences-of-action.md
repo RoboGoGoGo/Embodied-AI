@@ -1,58 +1,47 @@
 # 6. Predicting the Consequences of Action
 
-Fit a simple motion model and use feedback to replan.
+Explain how predictions and new observations guide action.
 
-**Course:** Embodied AI Basics. **Level:** Beginner.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading.
 
 ## What you will learn
 
-By the end, you should be able to fit a simple motion model and use feedback to replan.
+By the end, you should be able to explain how predictions and new observations guide action.
 
 ## The idea
 
-A world model predicts what might happen after an action. It can be as small as “one full rover command moves 20 cm.” A planner uses the model to choose actions that are predicted to reach a goal. The prediction can be wrong.
+A world model predicts a consequence of an action. It can be a small rule, such as “one full command moves the rover 20 cm,” or a much richer learned system. A **planner** uses predictions to choose an action or sequence of actions that should help reach the goal.
 
-One simple improvement is to estimate movement from experience. If a command of 0.5 produced a 7 cm displacement, an estimated gain is 7 / 0.5 = 14 cm per full command. Replanning means using the new observation and model for the next decision. Do not call the estimate ground truth. A single measurement can be noisy, and contact, speed or load can change the response. Test the model on observations not used to fit it.
+![The model predicts 60 cm of travel; the changed response produces only 42 cm.](../../assets/basics/06-prediction-and-observation.svg)
+
+*In the picture: The model predicts 60 cm of travel; the changed response produces only 42 cm.*
+
+The picture separates a model’s expectation from an observation. Neither a confident prediction nor a detailed generated image establishes what will actually happen. Friction, load, contact and sensing can differ from the assumptions used to make the prediction.
+
+A robot can use new measurements to revise an estimate. It can also **replan**: choose the next action using the updated information. These are distinct changes. A fixed model can be used with feedback and replanning; learning a model changes the predictor itself.
+
+A useful model should be tested beyond the examples used to fit it. A single measurement might be noisy, and a rule valid for a small movement might fail at a different speed or with a carried object.
 
 ## Work it through
 
-With a 28 cm remaining gap and an estimated gain of 14, two full moves are predicted to finish. After the first move, read the gap again instead of blindly executing the second.
+A command of 0.5 leads to an observed 7 cm movement. Under a simple proportional model, the estimated full-command response is 7 ÷ 0.5 = 14 cm. With a 28 cm gap, two full commands are predicted to finish the movement.
 
-## Your task
+After the first command, a fresh reading says the gap is 16 cm rather than the predicted 14 cm. Replanning uses the fresh reading for the next decision. The discrepancy is also evidence that the estimate is imperfect; it is not a reason to replace the reading with the prediction.
 
-Compare the fixed-plan and fitted-model policies in the planning lab. Keep command budgets equal. Change the floor after observing the nominal case. Save the trace that explains why replanning helped or failed.
+## Think it through
 
-From the repository root, run the standard-library exercise:
-
-```sh
-python3 -B labs/planning.py
-```
-
-The lab is a small teaching environment or authored record set, not a physical-robot result.
-
-An editable **planning** browser lab is available with this lesson on the website. Run the starter, change one behavior, and inspect a trace before using the reference solution.
-
-## Browser experiment
-
-[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=clearance). No install or account is required. Run the starter before changing it; **predict the block bottom at a carry height of 0.14 m. Test it, then choose a clearance margin.**
-
-1. Predict the first failure or final state before pressing Run.
-2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
-3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
-4. Export your code and trial JSON. Predicted and observed collision boundary, keeping the failed trace.
-
-This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+A robot predicts that pushing a box will move it 10 cm, but observes only 4 cm. List two possible explanations and one additional measurement that could help distinguish them.
 
 ## Check your understanding
 
-Does a perfect one-step fit prove that a long predicted trajectory will be accurate?
+Does updating the next plan always mean the robot learned a better model?
 
-**Suggested answer.** No. Errors accumulate and the model may be queried outside its fitted conditions. Check actual outcomes as well as prediction error.
+**Suggested answer.** No. A planner can use fresh observations with an unchanged model. Identify whether the prediction rule itself was updated and retained.
 
-## What to submit
+## Explain it in your own words
 
-Predicted and observed collision boundary, keeping the failed trace. Include conditions, prediction, result and one limitation; retain excluded attempts.
+Describe the difference between predicting, measuring, replanning and learning a model.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/06-predicting-the-consequences-of-action.md). You can complete the course task without reading the research discussion.
+[Original extended notes](../../chapters/06-predicting-the-consequences-of-action.md) expand the discussion. This lesson’s explanation and questions stand on their own.

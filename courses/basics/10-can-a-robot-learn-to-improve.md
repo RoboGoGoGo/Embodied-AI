@@ -2,7 +2,7 @@
 
 Distinguish improving a policy from improving a learning procedure.
 
-**Course:** Embodied AI Basics. **Level:** Beginner.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading.
 
 ## What you will learn
 
@@ -10,47 +10,38 @@ By the end, you should be able to distinguish improving a policy from improving 
 
 ## The idea
 
-A better action rule is one kind of improvement. A better way to gather examples, choose experiments or fit a model is another. Both are useful, but they require different comparisons. A policy that learned to stop accurately has not necessarily learned how to learn the next task faster.
+A robot can improve an action policy. A researcher can also ask whether it can improve the process that produces future policies. These questions are related but need different evidence.
 
-For an entry-level example, compare two ways to collect rover motion measurements: repeating a small probe or selecting a more informative probe. Give both methods the same interaction budget. Fit the same model afterward and evaluate on fresh conditions. If the collection rule is chosen using the evaluation results, those results are development evidence rather than an independent final test.
+![The upper row changes an action rule; the lower row asks how to improve later learning.](../../assets/basics/10-policy-and-procedure.svg)
+
+*In the picture: The upper row changes an action rule; the lower row asks how to improve later learning.*
+
+Suppose experience teaches a rover a better stopping rule. That is a policy improvement if the changed rule performs better under a suitable test. It does not establish that the rover has learned a better method for acquiring its next skill.
+
+A learning procedure might choose which situations to practice, which examples to retain or how to update a model. To study an improved procedure, identify what changed in that procedure and test whether the retained change helps learning on later problems. Compare it with a fixed procedure using matched starting conditions and resources.
+
+This is an entry-level distinction, not a claim that general robot self-improvement is already solved. Better scores can come from more attempts, more compute, additional human advice or a fortunate candidate selection. Each explanation needs to be accounted for.
 
 ## Work it through
 
-Procedure A collects three small movements. Procedure B collects one larger movement and uses the remaining budget differently. Count total movement and number of observations, not only the number of code lines. A method can gain information by spending more resources.
+Method A collects three small motion measurements before fitting a model. Method B chooses a more informative measurement and allocates the remaining budget differently. Compare both the number of measurements and the interaction cost.
 
-## Your task
+If B is chosen because it did best on the final test, that test influenced selection. A later, untouched problem is needed to ask whether the choice is reusable. Also include an example where the chosen measurement strategy is unhelpful; useful knowledge has a range of validity.
 
-Run the improvement experiment. Identify the fixed baseline, the retained collection rule, the later test conditions and the counterexample. Summarize the evidence in five sentences. Broad recursive improvement remains a research question; this is a bounded teaching example.
+## Think it through
 
-From the repository root, run the standard-library exercise:
-
-```sh
-python3 -B labs/improvement.py
-```
-
-The lab is a small teaching environment or authored record set, not a physical-robot result.
-
-## Browser experiment
-
-[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=variation). No install or account is required. Run the starter before changing it; **record a starter, a revision and a frozen three-seed evaluation. Identify what your edit retained.**
-
-1. Predict the first failure or final state before pressing Run.
-2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
-3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
-4. Export your code and trial JSON. A policy-improvement record without a claim that the robot improved its own learning procedure.
-
-This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+Write two claims: “the robot became better at this task” and “the robot became better at learning later tasks.” For each, describe one observation needed to support it.
 
 ## Check your understanding
 
-What would distinguish a reusable learning improvement from a lucky final checkpoint?
+Is repeatedly running the same learning algorithm with more data evidence that the algorithm learned to improve itself?
 
-**Suggested answer.** Compare learning procedures from matched starts and budgets on later problems, retain failures, and test conditions not used to select the procedure.
+**Suggested answer.** It can improve the policy while the learning procedure remains fixed. A stronger claim needs a retained procedural change and matched evidence of benefits on later learning.
 
-## What to submit
+## Explain it in your own words
 
-A policy-improvement record without a claim that the robot improved its own learning procedure. Include conditions, prediction, result and one limitation; retain excluded attempts.
+Explain what changed, what was retained, what resources were spent and what would count as a later test.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/10-can-a-robot-learn-to-improve.md). You can complete the course task without reading the research discussion.
+[Original extended notes](../../chapters/10-can-a-robot-learn-to-improve.md) expand the discussion. This lesson’s explanation and questions stand on their own.

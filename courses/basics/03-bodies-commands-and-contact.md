@@ -2,7 +2,7 @@
 
 Read units and coordinate frames before issuing a command.
 
-**Course:** Embodied AI Basics. **Level:** Beginner.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading.
 
 ## What you will learn
 
@@ -10,41 +10,38 @@ By the end, you should be able to read units and coordinate frames before issuin
 
 ## The idea
 
-“Move right” is incomplete. Right relative to the camera, the table or the robot base? A position also needs units. A number meaning centimeters is very different from a number meaning meters. A controller contract describes the command representation, reference frame, update rate and limits.
+An embodiment is the robot’s body together with its sensors and ways of acting. The same task can demand different actions from different embodiments.
 
-Robots have reachable regions and joint limits. An object may be visible but unreachable. Contact adds another distinction: requesting a gripper position does not guarantee that an object was grasped. A gripper can close beside a block, collide with a tray or lose an object while moving. Separate requested action, executed movement and measured outcome. A simulated skill should be checked in the simulator’s physics before its result is described as a successful manipulation.
+![These are generic body types, not particular commercial robot models.](../../assets/basics/03-robot-bodies.svg)
+
+*In the picture: These are generic body types, not particular commercial robot models.*
+
+A fixed **robot arm** reaches within a limited region around its base. A **wheeled robot** can travel across a floor but may not be able to manipulate an object. A **quadruped** coordinates four legs and contacts with the ground. A **humanoid** must coordinate balance, stepping and any manipulation it performs. A mobile manipulator combines a moving base with an arm. An appearance alone does not tell you what a robot can reliably do.
+
+Actions need an agreed meaning. A command might specify a joint angle, a gripper opening, a hand position or a desired base velocity. Those are different interfaces. A position also needs units and a reference frame: “right” in the camera image need not be the robot’s right.
+
+Contact adds another layer. A hand can reach the correct position yet miss a grasp. A carried object can collide, slip or be released too high. Separate the requested command, the motion of the body and the resulting state of the object.
 
 ## Work it through
 
-A target of x = 0.30 in meters equals 30 cm. A camera shifted 10 cm changes its reported coordinates even when the block has not moved in the table frame. Draw both frames and label the transform you would need.
+A coordinate of 0.30 m means 30 cm. Reading it as 0.30 cm would request a very different movement.
 
-## Your task
+For a block 5 cm tall resting on a table at height zero, its centre is 2.5 cm above the table. If its centre passes over a 12 cm divider, the centre must be higher than 14.5 cm for the bottom to clear it; an actual motion also needs a suitable clearance margin. Reaching a coordinate is not enough to establish a collision-free whole-body movement.
 
-In the programmable workcell, reach for the red block, pick it, place it in the blue tray and push the green block to its zone. Inspect each skill’s preconditions. Export the program. The browser sketch is a teaching environment; native replay is a separate test.
+## Think it through
 
-An editable **workcell** browser lab is available with this lesson on the website. Run the starter, change one behavior, and inspect a trace before using the reference solution.
-
-## Browser experiment
-
-[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=grasp). No install or account is required. Run the starter before changing it; **compare closing above the block with closing at its centre. Lift only after a measured grasp.**
-
-1. Predict the first failure or final state before pressing Run.
-2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
-3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
-4. Export your code and trial JSON. The grasp and lift events, plus an empty-space grasp failure.
-
-This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+Choose two bodies in the picture. Explain how each could approach a closed door, what it could observe and which additional capability it might need to open it.
 
 ## Check your understanding
 
-Is “the gripper closed” a sufficient success condition for picking?
+Does a robot with two arms automatically know how to use them together?
 
-**Suggested answer.** No. Check that the intended object is held and remains controlled during the required movement. A command-completion flag is not an object-state measurement.
+**Suggested answer.** No. Coordinated control, sensing, training or programming, and suitable evaluation are still needed. The body creates possibilities and constraints, not a guarantee of competence.
 
-## What to submit
+## Explain it in your own words
 
-The grasp and lift events, plus an empty-space grasp failure. Include conditions, prediction, result and one limitation; retain excluded attempts.
+Describe one task using a goal, a suitable body, relevant sensors and an action interface with clear units.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/03-bodies-commands-and-contact.md). You can complete the course task without reading the research discussion.
+[Original extended notes](../../chapters/03-bodies-commands-and-contact.md) expand the discussion. This lesson’s explanation and questions stand on their own.

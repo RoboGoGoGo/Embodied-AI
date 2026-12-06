@@ -2,7 +2,7 @@
 
 Separate actions, reward signals and task completion.
 
-**Course:** Embodied AI Basics. **Level:** Beginner.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading.
 
 ## What you will learn
 
@@ -10,47 +10,38 @@ By the end, you should be able to separate actions, reward signals and task comp
 
 ## The idea
 
-An agent can learn by trying actions and receiving feedback. In reinforcement learning, reward is a number supplied by the task designer. A return combines rewards across an episode. The learning algorithm tries to find behavior with higher expected return. That does not make the reward a perfect description of what a person wants.
+A robot can learn from interaction: it acts, observes the consequence and receives a feedback signal. In reinforcement learning, **reward** is a number associated with an interaction. **Return** combines rewards over a sequence of interactions. A learning method updates behavior using this experience.
 
-Consider moving a block into a tray. Rewarding proximity alone may encourage hovering beside the tray. Rewarding a detected placement can still fail if a dropped object counts as placed. Write a separate task-success check based on the required final state and any important intermediate events. Exploration also has a cost: count failed attempts and resets, not only the successful episodes retained for training.
+![Being near a tray and completing a supported placement are different outcomes.](../../assets/basics/05-reward-and-goal.svg)
+
+*In the picture: Being near a tray and completing a supported placement are different outcomes.*
+
+The reward is designed or supplied by a system. It is not automatically the same thing as a human’s intention. Rewarding a hand for getting close to a tray may encourage hovering near it while still holding the object. Rewarding only a final placement may give little guidance about which earlier movement was useful.
+
+**Exploration** means trying actions to gather useful experience. **Evaluation** asks how a selected policy performs under declared conditions. Count the cost of exploration, including resets and failed attempts. A successful evaluated attempt does not reveal how much experience was needed to obtain that policy.
+
+The two panels show why task success needs an explicit definition. For a simple placement, useful questions include: Is the intended block inside the tray? Is it supported? Has the hand released it? Are any unacceptable events part of the task definition?
 
 ## Work it through
 
-Policy A gets reward 9 but drops the object before the episode ends. Policy B gets reward 7 and leaves the object in the tray. Which is preferable depends on the actual task definition; the larger scalar alone does not answer it.
+Suppose policy A receives reward 9 but drops the block before the attempt ends. Policy B receives reward 7 and leaves the block supported in the tray. If the required goal is a supported placement without dropping, B satisfies that goal and A does not.
 
-## Your task
+The larger reward cannot settle the comparison by itself. It may instead reveal that the reward encourages behavior that differs from the intended goal. These are invented examples for reasoning, not measured robot results.
 
-Run the interaction experiment. Identify the proxy reward and the placement reward. Make a table of reward versus task success. Describe one behavior the proxy could encourage that you would not accept as a completed task.
+## Think it through
 
-From the repository root, run the standard-library exercise:
-
-```sh
-python3 -B labs/interaction.py
-```
-
-The lab is a small teaching environment or authored record set, not a physical-robot result.
-
-## Browser experiment
-
-[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=transfer). No install or account is required. Run the starter before changing it; **stop after reaching the pad, then add lowering and release. Count final placement independently of commanded movement.**
-
-1. Predict the first failure or final state before pressing Run.
-2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
-3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
-4. Export your code and trial JSON. A proxy-achieving failure and an actual supported placement.
-
-This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+For “put a cup on a shelf,” propose a helpful feedback signal and a separate completion rule. Describe one way the feedback could be high while the task remains unfinished.
 
 ## Check your understanding
 
-Can a higher training return be reported as a higher deployment success rate?
+Is choosing the better of two hand-written programs already reinforcement learning?
 
-**Suggested answer.** No. They are different measurements. Evaluate the saved candidate on fresh attempts with the declared task-success rule.
+**Suggested answer.** No. A learning claim needs an update mechanism that uses experience. Comparing programs is evaluation unless a learning process is actually involved.
 
-## What to submit
+## Explain it in your own words
 
-A proxy-achieving failure and an actual supported placement. Include conditions, prediction, result and one limitation; retain excluded attempts.
+Explain reward, return, exploration and success using one placement task.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/05-learning-from-interaction.md). You can complete the course task without reading the research discussion.
+[Original extended notes](../../chapters/05-learning-from-interaction.md) expand the discussion. This lesson’s explanation and questions stand on their own.

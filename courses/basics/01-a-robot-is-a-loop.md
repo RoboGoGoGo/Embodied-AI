@@ -2,7 +2,7 @@
 
 Identify observations, actions, goals and feedback.
 
-**Course:** Embodied AI Basics. **Level:** Beginner.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading.
 
 ## What you will learn
 
@@ -10,49 +10,45 @@ By the end, you should be able to identify observations, actions, goals and feed
 
 ## The idea
 
-A robot is an agent whose actions change a world it can observe only partly. A camera image or distance reading is an observation. A motor command is an action. A policy is the rule that chooses an action from the information available. The goal says what should happen; it is not itself a motor command.
+A robot does something in the physical world and senses what happens. That makes its intelligence **embodied**: the body, its surroundings and the consequences of movement matter. A robot sorting a cupboard needs more than the right answer to a question. Its hand must reach a real object, make contact and leave it in the right place.
 
-Imagine a rover 60 cm from a marker. A full command moves it 20 cm on one floor and 14 cm on another. Three full commands reach the marker on the first floor but leave an 18 cm gap on the second. Nothing in the command sequence notices the difference. A feedback controller reads the gap again before deciding. It can react without changing its policy. That is control; learning requires some retained change based on experience.
+![The observation–action loop returns to a fresh measurement after every action.](../../assets/basics/01-feedback-loop.svg)
+
+*In the picture: The observation–action loop returns to a fresh measurement after every action.*
+
+Four terms describe the loop in the picture:
+
+| Term | Meaning | Example |
+| --- | --- | --- |
+| Observation | Information available to the robot | A camera image of a red block |
+| Policy | A rule for choosing an action | Move the hand toward the estimated block position |
+| Action | A command sent to the body | Move the arm or close the fingers |
+| Feedback | New information after acting | The block is closer, held, or still on the table |
+
+The **goal** describes the desired outcome, such as a block resting in a tray. It is different from a command. “Close the fingers” requests a movement; it does not prove that the block was picked up.
+
+A policy can be hand-written or learned. A fixed rule that reads the gap again and corrects the next move already uses feedback. **Learning** requires a retained change based on experience, such as an improved motion model or action rule.
 
 ## Work it through
 
-At a 32 cm gap, a command of 1 moves 20 cm under the nominal model. The next gap is 12 cm. A command of 0.6 would finish the nominal move. Write the observation → decision → movement → new observation loop on paper.
+Imagine a delivery robot 60 cm from a marker. It expects each command to move it 20 cm. Three commands should finish the trip. On a different floor, each command moves it only 14 cm: after three moves it has traveled 42 cm, leaving 18 cm.
 
-## Your task
+A fixed three-command sequence misses that difference. A feedback rule asks for another distance measurement before deciding the next move. The robot can correct its movement even if its rule has not learned anything new.
 
-Open the feedback lab. Run the fixed three-move starter on both floors. Replace the move counter with a decision based on the observed gap, then run checks. Save one successful and one unsuccessful trace.
+## Think it through
 
-From the repository root, run the standard-library exercise:
-
-```sh
-python3 -B labs/rover.py --trace
-```
-
-The lab is a small teaching environment or authored record set, not a physical-robot result.
-
-An editable **feedback** browser lab is available with this lesson on the website. Run the starter, change one behavior, and inspect a trace before using the reference solution.
-
-## Browser experiment
-
-[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach). No install or account is required. Run the starter before changing it; **change one coordinate at a time. Predict which axis moves the hand toward the marker.**
-
-1. Predict the first failure or final state before pressing Run.
-2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
-3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
-4. Export your code and trial JSON. A labelled observation → command → movement → observation trace.
-
-This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+For a robot watering a plant, name an observation, an action and a goal. Then describe the feedback that would reveal that water missed the pot.
 
 ## Check your understanding
 
-Does correcting a move from a fresh observation prove that learning happened?
+Does correcting a move from a new observation prove that the robot learned?
 
-**Suggested answer.** No. A fixed feedback rule can react successfully. Look for a model, policy or other retained artifact that changed because of experience.
+**Suggested answer.** No. A fixed feedback rule can correct a move. To establish learning, identify something retained from experience that changed the model or policy.
 
-## What to submit
+## Explain it in your own words
 
-A labelled observation → command → movement → observation trace. Include conditions, prediction, result and one limitation; retain excluded attempts.
+Explain the loop using one everyday robot example. Keep the goal, command and observed outcome separate.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/01-a-robot-is-a-loop.md). You can complete the course task without reading the research discussion.
+[Original extended notes](../../chapters/01-a-robot-is-a-loop.md) expand the discussion. This lesson’s explanation and questions stand on their own.

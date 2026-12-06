@@ -1,56 +1,47 @@
 # 8. Measuring Robot Learning
 
-Calculate success rates without hiding failures or changing the test.
+Read success rates and distinguish pooled from condition-level results.
 
-**Course:** Embodied AI Basics. **Level:** Beginner.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading.
 
 ## What you will learn
 
-By the end, you should be able to calculate success rates without hiding failures or changing the test.
+By the end, you should be able to read success rates and distinguish pooled from condition-level results.
 
 ## The idea
 
-A test needs a candidate, conditions and a success rule. The candidate should identify the exact checkpoint or program. Conditions include task, robot, scene, seeds and budgets. Count scheduled attempts according to a policy fixed before seeing the outcomes.
+Evaluation connects a claim to evidence. Before looking at outcomes, define the task, exact policy or program, conditions, attempt budget and success rule. A well-produced video of one successful attempt cannot establish how often the system succeeds.
 
-An average can hide where a method fails. Report results by condition and compare methods on matched starts when possible. Distinguish independent training runs from repeated rollouts of one checkpoint. Neither a polished video nor a single favorable seed is an estimate of broad reliability. Use error categories to help decide what to improve next.
+![These authored counts show why results should be separated by condition.](../../assets/basics/08-evaluation-conditions.svg)
+
+*In the picture: These authored counts show why results should be separated by condition.*
+
+A result depends on the conditions under which it was obtained. The same robot can behave differently with new object positions, lighting, surfaces or instructions. Reporting only an average can hide a condition in which performance is poor.
+
+Separate the data used to develop a candidate from the data used to evaluate it. If a developer repeatedly changes the policy after inspecting the test outcomes, that test has become part of development. Also distinguish repeated attempts with one checkpoint from independent training runs: they answer different questions.
+
+Failures are useful evidence. Record their category, such as wrong target, failed grasp, collision or unavailable reset, rather than retaining only attractive successes.
 
 ## Work it through
 
-Of ten scheduled attempts, six succeed, two fail the task and two cannot reset. Under a declared all-scheduled-attempts protocol, report 6/10. Also report the reset errors separately. Reporting 6/8 without disclosing exclusions changes the question.
+The picture contains invented counts: four successes in four familiar-condition attempts, and one success in four changed-condition attempts. The pooled rate is 5 ÷ 8 = 62.5%. The condition-level rates, 100% and 25%, reveal a difference that the pooled number hides.
 
-## Your task
+For a separate example, schedule ten attempts: six succeed, two fail the task and two cannot reset. Under an all-scheduled-attempts protocol, report 6/10 and list the reset errors separately. Excluding them produces a different statistic and needs an explicit explanation.
 
-Run the evaluation experiment and find a pooled number that hides a condition-level difference. Write the denominator, exclusions and per-condition outcome counts. Do not describe the authored example records as measurements from a robot.
+## Think it through
 
-From the repository root, run the standard-library exercise:
-
-```sh
-python3 -B labs/evaluation.py
-```
-
-The lab is a small teaching environment or authored record set, not a physical-robot result.
-
-## Browser experiment
-
-[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=variation). No install or account is required. Run the starter before changing it; **freeze the code and run checks on seeds 1, 17 and 43. Report passes divided by all attempts.**
-
-1. Predict the first failure or final state before pressing Run.
-2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
-3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
-4. Export your code and trial JSON. A three-row evaluation table, including misses.
-
-This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+Write a two-row results table for familiar and changed lighting. Include the number of scheduled attempts, successes and unavailable observations. Explain which comparison the table supports.
 
 ## Check your understanding
 
-Are twenty rollouts of one checkpoint twenty independent training runs?
+If one attempt succeeds, can you say the policy is reliable?
 
-**Suggested answer.** No. They measure variation in evaluation under that checkpoint. Training variation needs independently trained candidates.
+**Suggested answer.** You can report that attempt’s success. Reliability needs repeated, relevant evaluation with disclosed conditions and uncertainty.
 
-## What to submit
+## Explain it in your own words
 
-A three-row evaluation table, including misses. Include conditions, prediction, result and one limitation; retain excluded attempts.
+Explain a success-rate numerator, denominator and one way an aggregate can mislead.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/08-measuring-robot-learning.md). You can complete the course task without reading the research discussion.
+[Original extended notes](../../chapters/08-measuring-robot-learning.md) expand the discussion. This lesson’s explanation and questions stand on their own.

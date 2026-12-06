@@ -7,8 +7,8 @@
       "id": "embodied-ai-basics",
       "title": "Embodied AI Basics",
       "level": "Beginner",
-      "description": "Identify the observation–action loop; diagnose sensor and control failures; run small experiments and report honest outcomes.",
-      "prerequisites": "No robotics or machine-learning background. Basic arithmetic; coding is optional at first.",
+      "description": "Understand robot bodies, sensors, actions and learning through illustrated explanations, worked examples and short reflection questions.",
+      "prerequisites": "No robotics, programming or machine-learning background. Basic arithmetic is enough.",
       "overview": "book/embodied-ai-basics",
       "lessons": [
         "book/embodied-ai-basics/01-a-robot-is-a-loop",
@@ -22,7 +22,8 @@
         "book/embodied-ai-basics/09-what-survives-a-change-of-robot",
         "book/embodied-ai-basics/10-can-a-robot-learn-to-improve"
       ],
-      "status": "First teaching edition"
+      "status": "First teaching edition",
+      "presentation": "illustrated"
     },
     {
       "id": "embodied-ai-intermediate",
@@ -91,12 +92,7 @@
       "group": "book",
       "source": "courses/basics/01-a-robot-is-a-loop.md",
       "course": "embodied-ai-basics",
-      "lesson": 1,
-      "lab": "feedback",
-      "practice": {
-        "mission": "reach",
-        "focus": "Change one coordinate at a time. Predict which axis moves the hand toward the marker."
-      }
+      "lesson": 1
     },
     {
       "slug": "book/embodied-ai-basics/02-sensing-what-you-cannot-see",
@@ -105,12 +101,7 @@
       "group": "book",
       "source": "courses/basics/02-sensing-what-you-cannot-see.md",
       "course": "embodied-ai-basics",
-      "lesson": 2,
-      "lab": "feedback",
-      "practice": {
-        "mission": "precision",
-        "focus": "Run the uncorrected program, then subtract the provided sensor offset. Explain why this is calibration rather than learning."
-      }
+      "lesson": 2
     },
     {
       "slug": "book/embodied-ai-basics/03-bodies-commands-and-contact",
@@ -119,12 +110,7 @@
       "group": "book",
       "source": "courses/basics/03-bodies-commands-and-contact.md",
       "course": "embodied-ai-basics",
-      "lesson": 3,
-      "lab": "workcell",
-      "practice": {
-        "mission": "grasp",
-        "focus": "Compare closing above the block with closing at its centre. Lift only after a measured grasp."
-      }
+      "lesson": 3
     },
     {
       "slug": "book/embodied-ai-basics/04-learning-from-demonstrations",
@@ -133,12 +119,7 @@
       "group": "book",
       "source": "courses/basics/04-learning-from-demonstrations.md",
       "course": "embodied-ai-basics",
-      "lesson": 4,
-      "lab": "recovery",
-      "practice": {
-        "mission": "variation",
-        "focus": "Compare a fixed pickup coordinate with one read from the observation. Explain which new examples would cover the failed starts."
-      }
+      "lesson": 4
     },
     {
       "slug": "book/embodied-ai-basics/05-learning-from-interaction",
@@ -147,25 +128,16 @@
       "group": "book",
       "source": "courses/basics/05-learning-from-interaction.md",
       "course": "embodied-ai-basics",
-      "lesson": 5,
-      "practice": {
-        "mission": "transfer",
-        "focus": "Stop after reaching the pad, then add lowering and release. Count final placement independently of commanded movement."
-      }
+      "lesson": 5
     },
     {
       "slug": "book/embodied-ai-basics/06-predicting-the-consequences-of-action",
       "title": "6. Predicting the Consequences of Action",
-      "description": "Fit a simple motion model and use feedback to replan.",
+      "description": "Explain how predictions and new observations guide action.",
       "group": "book",
       "source": "courses/basics/06-predicting-the-consequences-of-action.md",
       "course": "embodied-ai-basics",
-      "lesson": 6,
-      "lab": "planning",
-      "practice": {
-        "mission": "clearance",
-        "focus": "Predict the block bottom at a carry height of 0.14 m. Test it, then choose a clearance margin."
-      }
+      "lesson": 6
     },
     {
       "slug": "book/embodied-ai-basics/07-language-vision-and-robot-actions",
@@ -174,25 +146,16 @@
       "group": "book",
       "source": "courses/basics/07-language-vision-and-robot-actions.md",
       "course": "embodied-ai-basics",
-      "lesson": 7,
-      "lab": "workcell",
-      "practice": {
-        "mission": "sorting",
-        "focus": "Translate “red on red, blue on blue” into two final-state predicates. Complete both without undoing the first."
-      }
+      "lesson": 7
     },
     {
       "slug": "book/embodied-ai-basics/08-measuring-robot-learning",
       "title": "8. Measuring Robot Learning",
-      "description": "Calculate success rates without hiding failures or changing the test.",
+      "description": "Read success rates and distinguish pooled from condition-level results.",
       "group": "book",
       "source": "courses/basics/08-measuring-robot-learning.md",
       "course": "embodied-ai-basics",
-      "lesson": 8,
-      "practice": {
-        "mission": "variation",
-        "focus": "Freeze the code and run checks on seeds 1, 17 and 43. Report passes divided by all attempts."
-      }
+      "lesson": 8
     },
     {
       "slug": "book/embodied-ai-basics/09-what-survives-a-change-of-robot",
@@ -201,11 +164,7 @@
       "group": "book",
       "source": "courses/basics/09-what-survives-a-change-of-robot.md",
       "course": "embodied-ai-basics",
-      "lesson": 9,
-      "practice": {
-        "mission": "shelf",
-        "focus": "Change the support height in the placement calculation. State which interface and geometry assumptions remain fixed."
-      }
+      "lesson": 9
     },
     {
       "slug": "book/embodied-ai-basics/10-can-a-robot-learn-to-improve",
@@ -214,16 +173,12 @@
       "group": "book",
       "source": "courses/basics/10-can-a-robot-learn-to-improve.md",
       "course": "embodied-ai-basics",
-      "lesson": 10,
-      "practice": {
-        "mission": "variation",
-        "focus": "Record a starter, a revision and a frozen three-seed evaluation. Identify what your edit retained."
-      }
+      "lesson": 10
     },
     {
       "slug": "book/embodied-ai-basics",
       "title": "Embodied AI Basics",
-      "description": "Identify the observation–action loop; diagnose sensor and control failures; run small experiments and report honest outcomes.",
+      "description": "Understand robot bodies, sensors, actions and learning through illustrated explanations, worked examples and short reflection questions.",
       "group": "book",
       "source": "courses/basics/README.md",
       "course": "embodied-ai-basics"

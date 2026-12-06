@@ -2,7 +2,7 @@
 
 Distinguish sensor bias, noise, delay and missing observations.
 
-**Course:** Embodied AI Basics. **Level:** Beginner.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading.
 
 ## What you will learn
 
@@ -10,49 +10,45 @@ By the end, you should be able to distinguish sensor bias, noise, delay and miss
 
 ## The idea
 
-The world has a state, such as the rover’s actual position. A sensor reports a measurement of part of that state. Treating the measurement as the world itself can make a controller confidently wrong. Bias is a systematic offset; noise varies between readings; delay means a reading describes an earlier time. Missing data means there is no fresh measurement. These are different problems.
+A sensor converts a physical quantity into a measurement. A camera responds to light; an encoder measures a joint’s rotation. They answer different questions. The robot must interpret and combine the readings to estimate what is happening.
 
-If a sensor under-reports a gap by 5 cm, adjusting the controller’s speed does not remove that offset. Calibration estimates the offset. If a reading is old, use its timestamp and the commands issued since it was captured to estimate what has changed. That estimate still depends on the motion model. Mark it as an estimate rather than pretending it is a fresh observation.
+![Six sensor families measure different quantities; none directly reveals the whole world.](../../assets/basics/02-sensor-atlas.svg)
+
+*In the picture: Six sensor families measure different quantities; none directly reveals the whole world.*
+
+| Sensor | What it can contribute | What its reading does not establish by itself |
+| --- | --- | --- |
+| RGB camera | Color, texture and visible object appearance | Exact depth, hidden surfaces or a secure grasp |
+| Depth or range sensor | Distance along measured rays | Object identity or every surface behind an obstacle |
+| Touch or force sensor | Contact, pressure or applied force at the sensor | A complete view of the scene |
+| Joint encoder | The position or rotation of a joint | The location of an unrelated object |
+| IMU | Acceleration and angular rate | Absolute position without further estimation |
+| Microphone | Sound that reaches the microphone | The full physical cause of that sound |
+
+A camera on a wrist moves with the hand. A camera above a table has a different viewpoint. Combining them requires knowing their geometric relationship and when each image was captured. More cameras can reduce occlusion, but they do not automatically fix calibration.
+
+Readings can also be wrong in different ways. **Bias** is a systematic offset; **noise** varies between readings; **delay** means the observation describes an earlier time. A missing reading is missing information, not a measurement of zero.
 
 ## Work it through
 
-A reading says 40 cm. Since it was captured, one move traveled an estimated 14 cm. The estimated current gap is 26 cm. If the actual travel was 10 cm, the estimate is wrong by 4 cm: time compensation did not make the motion model exact.
+The true gap is 30 cm. A distance sensor repeatedly reports about 25 cm. That suggests a bias of roughly −5 cm. Readings of 29, 31 and 30 cm suggest variation around the true value instead.
 
-## Your task
+Now suppose an image showed a 40 cm gap before the robot moved an estimated 14 cm. The estimated current gap is 26 cm. That estimate depends on the motion estimate; it is not a new image. If the robot actually moved 10 cm, the gap is 30 cm.
 
-Change bias and delay separately in the feedback lab. Write the predicted effect before each run. Record which correction helps each failure. Use the same floor and command budget for the comparison.
+## Think it through
 
-From the repository root, run the standard-library exercise:
-
-```sh
-python3 -B labs/rover.py --trace
-```
-
-The lab is a small teaching environment or authored record set, not a physical-robot result.
-
-An editable **feedback** browser lab is available with this lesson on the website. Run the starter, change one behavior, and inspect a trace before using the reference solution.
-
-## Browser experiment
-
-[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=precision). No install or account is required. Run the starter before changing it; **run the uncorrected program, then subtract the provided sensor offset. Explain why this is calibration rather than learning.**
-
-1. Predict the first failure or final state before pressing Run.
-2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
-3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
-4. Export your code and trial JSON. Biased and corrected x readings, in metres, with both outcomes.
-
-This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+A gripper looks closed in a camera image. Name two additional measurements that would help distinguish a held object from empty fingers. Explain what each measurement adds.
 
 ## Check your understanding
 
-Can two camera views automatically remove calibration errors?
+If a distance sensor stops reporting, should its last value be treated as a fresh reading?
 
-**Suggested answer.** No. Views must be related through timestamps and coordinate frames, and they may share a systematic error. More measurements are useful only when interpreted correctly.
+**Suggested answer.** No. Preserve its timestamp and uncertainty. The world may have changed since that measurement.
 
-## What to submit
+## Explain it in your own words
 
-Biased and corrected x readings, in metres, with both outcomes. Include conditions, prediction, result and one limitation; retain excluded attempts.
+Choose three sensor types from the picture. For each, state what it measures, one useful role and one limitation.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/02-sensing-what-you-cannot-see.md). You can complete the course task without reading the research discussion.
+[Original extended notes](../../chapters/02-sensing-what-you-cannot-see.md) expand the discussion. This lesson’s explanation and questions stand on their own.

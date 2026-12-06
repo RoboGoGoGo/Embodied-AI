@@ -2,7 +2,7 @@
 
 Explain what examples teach and why recovery examples matter.
 
-**Course:** Embodied AI Basics. **Level:** Beginner.
+**Course:** Embodied AI Basics. **Format:** Illustrated reading.
 
 ## What you will learn
 
@@ -10,49 +10,38 @@ By the end, you should be able to explain what examples teach and why recovery e
 
 ## The idea
 
-A demonstration pairs a situation with an action chosen by a teacher. Behavior cloning learns a rule that imitates these pairs. It can fail in situations absent from the examples. Small errors matter because an action changes which observation arrives next.
+A demonstration shows a robot a situation and an action selected by a teacher. The teacher could be a person, another controller or a task program. The resulting data can include images, joint readings, actions and outcomes over time.
 
-Suppose all examples show a block centered between the fingers. A learned policy may look accurate on those examples yet have no sensible action when the block starts to the left. Recovery demonstrations show how to return from a mistake. They are useful information, not free improvement: count the extra labels and the situations from which they were collected. Compare equal label budgets when asking whether the choice of examples helped.
+![A recovery example teaches what to do away from the ideal starting position.](../../assets/basics/04-example-coverage.svg)
+
+*In the picture: A recovery example teaches what to do away from the ideal starting position.*
+
+**Behavior cloning** learns an action rule from these examples. It is similar to learning from worked examples: the learner needs examples relevant to the situations it will encounter. A small movement error changes the next observation, so an initially minor mistake can lead into unfamiliar states.
+
+Look at the three panels. A centred block and a closing action explain an ideal grasp. If the block is shifted left, repeating that same action can close on empty space. A recovery demonstration supplies a correction before closing. Its value comes from the situation and response it adds, rather than from merely being one more row of data.
+
+A learned policy may imitate a teacher without understanding the teacher’s intention in the way a person would. Evaluate what it actually does on new situations. Examples also have a cost: count human interventions, labels and unsuccessful attempts when comparing methods.
 
 ## Work it through
 
-A controller sees offsets −1, 0 and +1 cm. Examples only at 0 cm cannot establish the correction for both signs. A nearest-example rule will reuse the central action even when a left or right correction is needed.
+Compare two equally sized teaching sets. Set A contains three centred examples that all say “close.” Set B contains one left-offset correction, one centred close and one right-offset correction.
 
-## Your task
+The sets have the same number of examples but cover different situations. A nearest-example rule trained on A has no demonstrated correction for either side. B gives it evidence about both directions, though that still does not establish recovery from a much larger displacement.
 
-Run the recovery coding lab with nominal examples, then with recovery examples. Keep the action budget fixed. Record the label set, initial offset and outcome. Explain which states became covered rather than claiming that every unseen case is solved.
+## Think it through
 
-From the repository root, run the standard-library exercise:
-
-```sh
-python3 -B labs/imitation.py --budget 2 3
-```
-
-The lab is a small teaching environment or authored record set, not a physical-robot result.
-
-An editable **recovery** browser lab is available with this lesson on the website. Run the starter, change one behavior, and inspect a trace before using the reference solution.
-
-## Browser experiment
-
-[Open the robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=variation). No install or account is required. Run the starter before changing it; **compare a fixed pickup coordinate with one read from the observation. Explain which new examples would cover the failed starts.**
-
-1. Predict the first failure or final state before pressing Run.
-2. Edit one part of `decide(observation, history, settings)`. Return one `[x, y, z, grip]` waypoint per call, or `null` to stop. Coordinates are metres in the table frame; grip is 0 (open) or 1 (closed).
-3. Use Step or replay to inspect the hand, object and event log. Run checks on all three declared seeds after freezing the code.
-4. Export your code and trial JSON. All three seed outcomes and a proposal for recovery demonstrations.
-
-This is a deterministic kinematic teaching model: it checks swept hand/carried-block clearance, grasps and supported release. It does not model robot-link dynamics, contact forces, perception from images or a learned policy. Passing it is not evidence of native simulation or physical-robot competence.
+Write three observation–action examples for a robot handing over a cup: an ideal approach, an overshoot and a correction. Identify what a teacher must observe to label each action.
 
 ## Check your understanding
 
-If you add ten recovery labels, is a better score evidence that label selection alone improved?
+If a policy improves after receiving ten extra demonstrations, did the choice of examples alone cause the improvement?
 
-**Suggested answer.** Not by itself. You also increased the label budget. Compare methods with matched resources or explicitly report both changes.
+**Suggested answer.** Not necessarily. Both the amount and the coverage of data changed. Compare equal data budgets or state both differences.
 
-## What to submit
+## Explain it in your own words
 
-All three seed outcomes and a proposal for recovery demonstrations. Include conditions, prediction, result and one limitation; retain excluded attempts.
+Explain the distinction between repeating an ideal example and adding a recovery example.
 
 ## Optional deeper reading
 
-[Original extended notes](../../chapters/04-learning-from-demonstrations.md). You can complete the course task without reading the research discussion.
+[Original extended notes](../../chapters/04-learning-from-demonstrations.md) expand the discussion. This lesson’s explanation and questions stand on their own.
