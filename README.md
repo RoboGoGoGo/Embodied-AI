@@ -22,7 +22,7 @@ Prerequisites: Complete Intermediate; linear algebra, multivariable calculus, pr
 
 ## [Embodied AI Paper Reading](courses/paper-reading/README.md)
 
-Weekly reading · Five recent papers per entry, with main findings, evidence and limitations. Start with 30 November–6 December 2026.
+Weekly reading · Five recent papers per entry, with one paragraph summarizing each paper. Start with 30 November–6 December 2026.
 
 Prerequisites: Read directly; other courses provide optional technical background.
 

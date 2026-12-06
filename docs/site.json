@@ -90,8 +90,8 @@
       "id": "embodied-ai-paper-reading",
       "title": "Embodied AI Paper Reading",
       "level": "Reading seminar",
-      "description": "Weekly summaries of five recent robotics papers: main findings, supporting evidence and limitations. Starting with 30 November–6 December 2026.",
-      "prerequisites": "Read the summaries directly. Basics, Intermediate and Advanced provide optional technical background.",
+      "description": "Five recent robotics papers each week, with one paragraph summarizing each paper.",
+      "prerequisites": "No prerequisites.",
       "overview": "book/embodied-ai-paper-reading",
       "lessons": [
         "book/embodied-ai-paper-reading/01-week-of-2026-11-30"
@@ -103,8 +103,7 @@
         "checkedAt": "2026-12-06"
       },
       "papersPerWeek": 5,
-      "subtitle": "Five Papers and Their Main Findings",
-      "studyTime": "Five reviewed papers in each dated weekly entry. Start with the current week; no fixed semester or assignments.",
+      "subtitle": "Five Papers Each Week",
       "cadence": "weekly"
     }
   ],
@@ -681,10 +680,28 @@
     {
       "slug": "book/embodied-ai-paper-reading",
       "title": "Embodied AI Paper Reading",
-      "description": "Weekly summaries of five recent robotics papers: main findings, supporting evidence and limitations. Starting with 30 November–6 December 2026.",
+      "description": "Five recent robotics papers each week, with one paragraph summarizing each paper.",
       "group": "book",
       "source": "courses/paper-reading/README.md",
-      "course": "embodied-ai-paper-reading"
+      "course": "embodied-ai-paper-reading",
+      "aliases": [
+        "01-seeing-touch",
+        "03-octo",
+        "02-oopsie-recover",
+        "01-dagger",
+        "03-diwali",
+        "06-dreamer",
+        "04-relate2act",
+        "02-diffusion-policy",
+        "05-manipscope",
+        "04-openvla",
+        "06-iclworld",
+        "05-pi05",
+        "08-iclworld",
+        "07-robograde",
+        "07-robotwin",
+        "08-loopengine"
+      ]
     },
     {
       "slug": "book/references",
@@ -702,8 +719,8 @@
     },
     {
       "slug": "book/embodied-ai-paper-reading/01-week-of-2026-11-30",
-      "title": "Robot Paper Reading · 30 November–6 December 2026",
-      "description": "This week: SeeingTouch, Relate2Act, RoboGrade, LoopEngine and DexIC—main findings, evidence and limitations.",
+      "title": "Paper Reading · 30 November–6 December 2026",
+      "description": "Five robotics papers from this week, each with one paragraph explaining its contribution and main findings.",
       "group": "book",
       "source": "courses/paper-reading/01-week-of-2026-11-30.md",
       "course": "embodied-ai-paper-reading",
@@ -720,12 +737,7 @@
           "version": "v1",
           "status": "arXiv preprint",
           "verified": "2026-12-06",
-          "summary": "A shared tactile-to-visual interface lets a vision policy use touch and transfer across sensors without policy fine-tuning.",
-          "method": "A gripper-mounted RGB display turns a sensor-specific contact map into camera-visible information. An auxiliary predictive objective uses tactile supervision only during training.",
-          "findings": "Across six physical tasks, the reported mean success is 52.5% for SeeingTouch and 68.3% with predictive supervision, versus 49.2% for the strongest tactile-encoder baseline. Across four unseen task–sensor conditions, the predictive variant reaches 65.0% without policy updates.",
-          "limitations": "Sensor adapters still need mapping and scale calibration. The physical-display versus digital-overlay comparison is unpaired and does not isolate the causal benefit of physical grounding.",
-          "evidence": "Sections III–V; Tables II, IV and V.",
-          "evidenceUrl": "https://arxiv.org/html/2612.06044v1#S5"
+          "summary": "SeeingTouch investigates whether a robot can use tactile feedback through its existing cameras instead of a separate tactile encoder. Sensor-specific measurements are mapped to a common contact representation and displayed on a small RGB panel attached to the gripper; the policy sees that panel alongside the scene. A training-only predictive objective encourages the visual representation to retain contact information without adding an inference-time model. Across six physical manipulation tasks, the authors report 52.5% mean success for the display-based policy and 68.3% with predictive supervision, compared with 49.2% for the strongest tactile-encoder baseline. The predictive variant also reaches 65.0% across four unseen task–sensor conditions without policy fine-tuning. The useful result is a reusable interface between heterogeneous sensors and a vision policy, although each sensor still needs an adapter and calibration. The physical-display versus digital-overlay experiments are unpaired, so they do not establish that physical grounding alone causes the improvement."
         },
         {
           "title": "Relate2Act: A Relationship-Conditioned Policy for Long-Horizon Manipulation",
@@ -734,12 +746,7 @@
           "version": "v1",
           "status": "arXiv preprint",
           "verified": "2026-12-06",
-          "summary": "Explicitly tracking the active relation and its objects improves long-horizon manipulation more than short-task execution.",
-          "method": "A relationship encoder estimates task progress and source/destination objects. Their geometry conditions a diffusion action decoder that replans after an executed prefix.",
-          "findings": "Reported real-robot success is 81% versus 70% for 3D Diffuser Actor. The difference concentrates in three-subtask tasks: 63.3% versus 23.3%. RoboCasa-Relations tracked-point success is 78.9% versus 46.0%.",
-          "limitations": "Progress-estimation errors remain a major failure source. Object detection, persistent tracking and relationship supervision are required; these results do not establish general dexterous manipulation.",
-          "evidence": "Sections 4, 7.1, 7.5 and 8; Table 1 and Figure 4.",
-          "evidenceUrl": "https://arxiv.org/html/2612.02433v1#S7.SS1"
+          "summary": "Relate2Act addresses a recurring long-horizon failure: a policy can perform an individual movement yet lose track of which command and objects should be active next. Its relationship encoder predicts the current command, source and destination objects, and whether requested relations hold; a diffusion decoder then generates actions from the selected geometry and robot-state history. This exposes task progress as an explicit intermediate representation rather than asking the action model to infer everything implicitly. The authors report 81% overall real-robot success versus 70% for 3D Diffuser Actor, with the clearest gain on three-subtask tasks: 63.3% versus 23.3%. Tracked-point RoboCasa-Relations success is 78.9% versus 46.0%. The result supports separating object grounding and stage tracking from motion generation, especially as sequences grow longer. It still depends on relationship supervision, object detection and persistent tracks; incorrect progress estimates and tracking drift remain important failure sources."
         },
         {
           "title": "RoboGrade: Measuring Robotic Execution Quality Beyond Binary Success",
@@ -748,12 +755,7 @@
           "version": "v1",
           "status": "arXiv preprint",
           "verified": "2026-12-06",
-          "summary": "Recognizing task completion is substantially easier for VLM judges than reliably judging harm, retries and recoverability.",
-          "method": "The benchmark annotates 2,301 clips and combines completion, progress and execution-quality dimensions into a 0–5 REQS score.",
-          "findings": "REQS agrees with independent human pair preferences 80% of the time, compared with 88% between annotators. The strongest tested judge reaches 89.7% completion balanced accuracy, but 57.1% for harm and 58.4% for retries.",
-          "limitations": "Video can hide brief events, scoring weights are context-dependent and the annotations are model-assisted with human review. Downstream demonstration-selection evidence is limited to simulated pick-and-place, not broad physical deployment.",
-          "evidence": "Sections 3–5 and 7; Table 3 and Appendix B.",
-          "evidenceUrl": "https://arxiv.org/html/2611.40931v1#S5.SS2"
+          "summary": "RoboGrade asks what binary task success misses when evaluating robot behavior. Its 2,301-video benchmark annotates completion, intermediate progress, harmful events, retries and final-state recoverability, then combines those dimensions into the 0–5 Robotic Execution Quality Score. That score agrees with independent human pairwise preferences 80% of the time, compared with 88% agreement between human annotators. More revealingly, the strongest tested VLM judge achieves 89.7% balanced accuracy for completion but only 57.1% for harm and 58.4% for retries: recognizing that an object reached its destination does not imply reliably judging how it got there. The benchmark therefore exposes failures hidden by aggregate success rates and optimistic automated judging. Its annotations are model-assisted with human review, videos can miss brief or occluded events, and penalty weights encode application-dependent priorities. Demonstration-selection benefits are tested in simulated pick-and-place, leaving broader physical-robot learning benefits unresolved."
         },
         {
           "title": "LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts",
@@ -762,12 +764,7 @@
           "version": "v1",
           "status": "arXiv preprint",
           "verified": "2026-12-06",
-          "summary": "Grouped feedback from failed rollouts adds learning signal beyond imitating only successful deployments.",
-          "method": "Each round first imitates successes, then uses relative binary outcomes—including a previous-round reference—to update the action expert before redeployment.",
-          "findings": "Reported LIBERO mean success rises from 95.6% to 99.7%, versus 98.8% for success-only post-training. On four Franka tasks, the reported mean rises from 48.2% to 72.0%; the final result averages three seeds with 50 trials per task and seed.",
-          "limitations": "The method still needs binary task outcomes and repeated collection. Some tabled RL comparisons use different base models/protocols. The experiments show policy improvement under a fixed procedure, not a demonstrated improvement of the improvement algorithm itself.",
-          "evidence": "Sections 3–4; Tables 1–3 and Figure 6.",
-          "evidenceUrl": "https://arxiv.org/html/2612.06147v1#S4"
+          "summary": "LoopEngine studies how a deployed robot policy can improve using its own mixture of successful and failed rollouts, rather than discarding failures or training a separate quality scorer. Each round first imitates successful actions, then applies relative feedback from grouped binary task outcomes; a previous-round reference preserves useful comparisons when current outcomes are all identical. Clipped updates and velocity-space trust regions limit changes to the action expert before the updated policy is redeployed. The authors report LIBERO mean success increasing from 95.6% to 99.7%, compared with 98.8% for success-only post-training, and four-task Franka success increasing from 48.2% to 72.0%. Their ablations support contributions from failure feedback, the cross-round reference and fresh deployment data. This offers a concrete way to retain learning signal from unsuccessful execution, but still requires task-outcome labels and repeated collection. It demonstrates better policies under a fixed improvement procedure, rather than establishing that the improvement procedure itself recursively becomes better."
         },
         {
           "title": "DexIC: Dexterous Humanoid Agile Object Interaction Control and Skill Composition via World Models",
@@ -776,93 +773,9 @@
           "version": "v1",
           "status": "arXiv preprint",
           "verified": "2026-12-06",
-          "summary": "Contact-aware world-model learning and explicit skill handoffs help compose whole-body humanoid interactions.",
-          "method": "The system learns coupled robot–finger–object dynamics and exposes trained skills through a checked registry and a state-preserving 50 Hz executor.",
-          "findings": "The H2 contact-objective ablation raises held-out lift completion from 7/32 to 28/32. Five- and six-object chains remain only 40–60% successful in the reported settings. Physical G1 box lifting/placement succeeds in 10/10 trials.",
-          "limitations": "The hardware test uses non-dexterous hands and external box tracking, so it does not validate all simulated finger skills. Slippage, alignment and release failures persist; operational lift checks are not full force-closure certification.",
-          "evidence": "Sections 3.5, 4.2, 4.4–4.6 and 5; Tables 3 and 8.",
-          "evidenceUrl": "https://arxiv.org/html/2612.01123v1#S4.SS2"
+          "summary": "DexIC combines contact-aware learned dynamics with explicit skill composition for humanoid object interaction. A differentiable model couples body, finger and object state, while exact forward kinematics and proximity/opposition objectives guide policy learning. Trained controllers are exposed through a checked skill registry and a state-preserving 50 Hz executor, allowing bounded LLM-authored programs to compose approach, interaction, release and departure without resetting the scene. In the H2 contact-objective ablation, held-out lift completion rises from 7/32 to 28/32. Longer behavior remains harder: reported five- and six-object chains achieve only 40–60% success in their respective settings. Ten physical G1 box-handling trials succeed, but use non-dexterous hands and external object tracking, so they do not validate all simulated finger capabilities. The paper shows why contact objectives and well-defined handoffs matter alongside planning, while leaving slippage, alignment, release clearance and stronger grasp certification as open limitations."
         }
       ]
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/01-seeing-touch",
-      "title": "1. Read a Sensor-Transfer Claim",
-      "group": "book",
-      "source": "courses/paper-reading/01-seeing-touch.md",
-      "description": "Background guide: Distinguish tactile representation, policy training and sensor adaptation.",
-      "aliases": [
-        "03-octo"
-      ]
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/02-oopsie-recover",
-      "title": "2. Read a Recovery Mechanism",
-      "group": "book",
-      "source": "courses/paper-reading/02-oopsie-recover.md",
-      "description": "Background guide: Track corrective supervision and test where a correction transfers.",
-      "aliases": [
-        "01-dagger"
-      ]
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/03-diwali",
-      "title": "3. Read a Video-to-Action Learning System",
-      "group": "book",
-      "source": "courses/paper-reading/03-diwali.md",
-      "description": "Background guide: Audit action supervision and distinguish imagined improvement from fresh execution.",
-      "aliases": [
-        "06-dreamer"
-      ]
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/04-relate2act",
-      "title": "4. Read a Long-Horizon Policy",
-      "group": "book",
-      "source": "courses/paper-reading/04-relate2act.md",
-      "description": "Background guide: Separate object grounding, progress tracking and physical control.",
-      "aliases": [
-        "02-diffusion-policy"
-      ]
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/05-manipscope",
-      "title": "5. Read an Instruction-Following Diagnostic",
-      "group": "book",
-      "source": "courses/paper-reading/05-manipscope.md",
-      "description": "Background guide: Distinguish completing a familiar routine from following the requested goal.",
-      "aliases": [
-        "04-openvla"
-      ]
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/06-iclworld",
-      "title": "6. Read an In-Context Learning Benchmark",
-      "group": "book",
-      "source": "courses/paper-reading/06-iclworld.md",
-      "description": "Background guide: Separate rule recognition, contextual adaptation and successful action.",
-      "aliases": [
-        "05-pi05",
-        "08-iclworld"
-      ]
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/07-robograde",
-      "title": "7. Read an Execution-Quality Evaluation",
-      "group": "book",
-      "source": "courses/paper-reading/07-robograde.md",
-      "description": "Background guide: Audit judging evidence beyond final success.",
-      "aliases": [
-        "07-robotwin"
-      ]
-    },
-    {
-      "slug": "book/embodied-ai-paper-reading/08-loopengine",
-      "title": "8. Read a Policy-Improvement Loop",
-      "group": "book",
-      "source": "courses/paper-reading/08-loopengine.md",
-      "description": "Background guide: Separate a better policy from a learned improvement procedure.",
-      "aliases": []
     }
   ]
 }

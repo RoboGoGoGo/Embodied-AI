@@ -175,6 +175,6 @@ Explain one language-conditioned task from instruction to observable final state
 
 ## Optional deeper reading
 
-The [ManipScope reading guide](../paper-reading/05-manipscope.md) studies instruction-following diagnostics, while [Relate2Act](../paper-reading/04-relate2act.md) examines relationships and task progress. These are optional recent-paper connections, not prerequisites for the Basics questions.
+The [ManipScope paper](https://arxiv.org/abs/2611.27305v1) studies instruction-following diagnostics, while [Relate2Act](https://arxiv.org/abs/2612.02433v1) examines relationships and task progress. These are optional recent-paper connections, not prerequisites for the Basics questions.
 
 [Original extended notes](../../chapters/07-language-vision-and-robot-actions.md) provide additional discussion. The explanation, calculations and questions above stand on their own; software exercises remain separate lab activities.

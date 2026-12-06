@@ -27,7 +27,7 @@ class CoursePublicationTests(unittest.TestCase):
             self.assertLessEqual(week['from'],paper['published'])
             self.assertLessEqual(paper['published'],week['through'])
             self.assertRegex(paper['url'],r'^https://arxiv.org/abs/26(?:11|12)\.\d{5}v1$')
-            for field in ('title','url','published','summary','method','findings','limitations','evidence','evidenceUrl'):
+            for field in ('title','url','published','summary'):
                 self.assertIn(paper[field],text)
             record=next(r for r in review['papers'] if r['url']==paper['url'])
             self.assertEqual(record['title'],paper['title'])
@@ -36,16 +36,15 @@ class CoursePublicationTests(unittest.TestCase):
             self.assertGreater(record['characters'],20000)
             urls.append(paper['url'])
         self.assertEqual(len(set(urls)),5)
-        for heading in ('Five papers this week','Main findings','What connects these papers'):
-            self.assertIn('## '+heading,text)
+        self.assertEqual(len(re.findall(r'^\d+\. \*\*\[',text,re.M)),5)
+        self.assertNotIn('## ',text)
+        self.assertNotIn('| ---',text)
+        self.assertNotIn('**Main finding.',text)
         self.assertNotIn('practice',issue)
-        self.assertNotIn('## Your task',text)
-        self.assertNotIn('## Weekly rhythm',text)
-        background=[p for p in manifest['pages'] if p['source'].startswith('courses/paper-reading/') and not p.get('course')]
-        self.assertEqual(len(background),8)
-        for page in background:self.assertIn('Background guide',(ROOT/page['source']).read_text())
+        self.assertEqual(len([p for p in manifest['pages'] if p['source'].startswith('courses/paper-reading/') and not p.get('course')]),0)
         overview=next(p for p in manifest['pages'] if p['slug']==course['overview'])
         self.assertEqual((ROOT/overview['source']).read_text().split('\n\n')[1],course['description'])
+        self.assertEqual(len(overview['aliases']),16)
 
     def test_basics_is_illustrated_reading_and_other_courses_keep_practice(self):
         import hashlib
@@ -63,7 +62,7 @@ class CoursePublicationTests(unittest.TestCase):
         for page in lessons:
             text = (ROOT / page['source']).read_text()
             if page.get('papers'):
-                self.assertIn('## Main findings',text)
+                self.assertEqual(text.count('**['),5)
                 self.assertNotIn('practice',page)
                 continue
             for heading in ('What you will learn', 'The idea', 'Work it through', 'Check your understanding'):

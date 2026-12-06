@@ -175,6 +175,6 @@ Describe one transfer claim through the changed axis, shared knowledge, action i
 
 ## Optional deeper reading
 
-The [SeeingTouch reading guide](../paper-reading/01-seeing-touch.md) provides a recent example for examining sensor adaptation separately from policy fine-tuning. Its claims apply to its reported pipeline and evaluations, not every change of robot body.
+The [SeeingTouch reading guide](../paper-reading/README.md) provides a recent example for examining sensor adaptation separately from policy fine-tuning. Its claims apply to its reported pipeline and evaluations, not every change of robot body.
 
 [Original extended notes](../../chapters/09-what-survives-a-change-of-robot.md) provide additional discussion. The explanation, calculations and questions above stand on their own; software exercises remain separate lab activities.

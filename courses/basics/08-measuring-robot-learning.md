@@ -180,6 +180,6 @@ Write a short result claim with its scope, denominator, condition-level counts, 
 
 ## Optional deeper reading
 
-[RoboGrade’s recent reading guide](../paper-reading/07-robograde.md) considers execution quality beyond binary success. [Gymnasium’s environment interface](https://gymnasium.farama.org/api/env/) illustrates a software distinction between task termination and externally imposed truncation.
+[RoboGrade’s recent reading guide](../paper-reading/README.md) considers execution quality beyond binary success. [Gymnasium’s environment interface](https://gymnasium.farama.org/api/env/) illustrates a software distinction between task termination and externally imposed truncation.
 
 [Original extended notes](../../chapters/08-measuring-robot-learning.md) provide additional discussion. The explanation, calculations and questions above stand on their own; software exercises remain separate lab activities.
