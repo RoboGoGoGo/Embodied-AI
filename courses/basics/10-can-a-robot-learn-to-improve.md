@@ -12,9 +12,9 @@ By the end, you should be able to distinguish improving a policy from improving 
 
 A robot can improve an action policy. A researcher can also ask whether it can improve the process that produces future policies. These questions are related but need different evidence.
 
-![A researcher reviews examples beside a robot workcell. Improving a learning procedure requires evidence beyond selecting a better action policy.](../../assets/basics/10-policy-and-procedure.webp)
+![Recorded robot episodes, model updates and evaluation belong in a learning workflow. A better policy alone does not establish a better learning procedure.](../../assets/basics/10-policy-and-procedure.webp)
 
-*A researcher reviews examples beside a robot workcell. Improving a learning procedure requires evidence beyond selecting a better action policy. AI-generated illustration.*
+*Recorded robot episodes, model updates and evaluation belong in a learning workflow. A better policy alone does not establish a better learning procedure. AI-generated illustration.*
 
 Suppose experience teaches a rover a better stopping rule. That is a policy improvement if the changed rule performs better under a suitable test. It does not establish that the rover has learned a better method for acquiring its next skill.
 

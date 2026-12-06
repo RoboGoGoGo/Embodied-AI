@@ -34,12 +34,21 @@
     },
     {
       "file": "04-example-coverage.webp",
-      "prompt": "Use case: scientific-educational. Asset: wide editorial photograph-style illustration for a beginner lesson on learning robot actions from demonstrations. Photorealistic robotics lab, close three-quarter view of an adult researcher gently hand-guiding a collaborative robot arm with a two-finger gripper toward a red cube on a gray table, with a blue tray as the destination. The person visibly uses a hand-guiding handle on the arm, not a dangerous hand between gripper fingers. A wrist camera and a second view camera are visible. Clear plausible joints, five anatomically correct fingers on each visible human hand, realistic contemporary equipment and cables, soft daylight, restrained blue-gray visual palette. The human demonstration and the robot's physical movement should be immediately readable. No text, diagrams, arrows, branding, cartoon or vector style. Landscape 16:9, professional educational photography look.",
-      "sourceSha256": "8bcbf3889c904accb14696d189284739e560d42ce25a8551f764c64fe47f7a2c",
-      "sha256": "ca2ee454558312f8da3cffb07f0011d921861dd0f51150e2ac6b1d60e7b823cb",
+      "prompt": "Edit the attached educational robotics image. Preserve the photorealistic laboratory style, collaborative robot arm, hand-guiding handle, wrist camera, external camera, red cube, blue tray and soft natural lighting. Correct the human anatomy and reframe the person completely below the shoulders: NO head, face, eyes, facial features or face reflections anywhere in the image. Show only the researcher's torso in the dark sweater and ONE visible anatomically correct hand guiding the black handle. That visible hand must have exactly five digits: four naturally curled fingers around the handle and one opposed thumb. Remove the other hand from beneath the robot arm entirely; it is outside the frame, with no residual fingers or extra limbs. Choose a close chest-down composition focused on the hand-guiding action and robot, not the person. Keep all gripper fingers clear of the human hand. No text, logos, arrows, diagrams, watermarks or cartoon styling. Landscape composition suitable for the existing Basics lesson.",
+      "sourceSha256": "0269d332e0749c622d615caad92477d7071022bd0d66c5125cccb4e6f554aa31",
+      "sha256": "47139a30392014cef1bc6b958b855ddce39203a233a782205d0dfd4ec609506e",
       "width": 1672,
       "height": 941,
-      "bytes": 178306
+      "bytes": 168660,
+      "editSourceSha256": "ca2ee454558312f8da3cffb07f0011d921861dd0f51150e2ac6b1d60e7b823cb",
+      "previousVersions": [
+        {
+          "prompt": "Use case: scientific-educational. Asset: wide editorial photograph-style illustration for a beginner lesson on learning robot actions from demonstrations. Photorealistic robotics lab, close three-quarter view of an adult researcher gently hand-guiding a collaborative robot arm with a two-finger gripper toward a red cube on a gray table, with a blue tray as the destination. The person visibly uses a hand-guiding handle on the arm, not a dangerous hand between gripper fingers. A wrist camera and a second view camera are visible. Clear plausible joints, five anatomically correct fingers on each visible human hand, realistic contemporary equipment and cables, soft daylight, restrained blue-gray visual palette. The human demonstration and the robot's physical movement should be immediately readable. No text, diagrams, arrows, branding, cartoon or vector style. Landscape 16:9, professional educational photography look.",
+          "sourceSha256": "8bcbf3889c904accb14696d189284739e560d42ce25a8551f764c64fe47f7a2c",
+          "sha256": "ca2ee454558312f8da3cffb07f0011d921861dd0f51150e2ac6b1d60e7b823cb"
+        }
+      ],
+      "editedAt": "2026-12-06T02:16:52.872Z"
     },
     {
       "file": "05-reward-and-goal.webp",
@@ -88,12 +97,21 @@
     },
     {
       "file": "10-policy-and-procedure.webp",
-      "prompt": "Use case: scientific-educational. Asset: landscape editorial photograph-style illustration for a beginner lesson about improving robot learning methods. A realistic contemporary robotics research workspace: an articulated robot arm with gripper and a red cube/blue tray task on a bench in the foreground, with an adult researcher at a nearby workstation reviewing several physical printed scene photographs and organizing demonstration recordings. Show the physical robot and the researcher’s experimental work clearly, without readable text, fictional performance charts, holograms or claims of autonomous intelligence. Natural documentary photography, soft window light, detailed mechanical hardware, ordinary laptop and storage equipment, calm blue-gray palette. Frame the researcher from a three-quarter back view, no distorted hands. This is an illustrative research scene rather than evidence that a robot is improving itself. Wide 16:9, professional, photorealistic, no vector style, no diagrams, no logos, no watermark.",
-      "sourceSha256": "370e8f582e927731aa24f6e2b4332eb4d14ad1fab77b0902794452065fc4f35f",
-      "sha256": "981b74bab2ec26a42be20602da9262b21756b855fb399e2b3e0501a5b7e56345",
+      "prompt": "Edit the attached image into a credible contemporary robot-learning workspace. Preserve the realistic collaborative robot arm, red cube, blue tray, observation camera, worktable, blue-gray laboratory style and natural light. REMOVE the person completely, including all human body parts, face, hands and chair. REMOVE every printed photograph, paper photo, photo print, paper sheet and physical picture from the desk. Instead show a clean computer workstation beside the robot: a clearly visible ordinary monitor displays software for RECORDED ROBOT EPISODE REPLAY with one robot-view video viewport, a playback timeline, action/trajectory traces, and a neighboring simple training-loss plot. These are computer software views of collected episodes and learning, not a collage of printed images. No paper or photograph thumbnails scattered anywhere. Keep the desk uncluttered with only keyboard, mouse and a small data-storage device. All screen graphics must look like sober research software, with no fabricated numerical claims, giant scores, captions, readable code, branding or holograms. No text overlays on the photograph itself. Landscape photorealistic editorial educational image; do not imply that self-improvement has been experimentally established.",
+      "sourceSha256": "f0fb9394b7822383f2ccbf5121dedfc45292f7d4481428f191b430295eb798d0",
+      "sha256": "f68bf336dcbd0f4336ae1393600c36dce0274b6cfebf6251ec171f3981d172fc",
       "width": 1672,
       "height": 941,
-      "bytes": 237056
+      "bytes": 210414,
+      "editSourceSha256": "981b74bab2ec26a42be20602da9262b21756b855fb399e2b3e0501a5b7e56345",
+      "previousVersions": [
+        {
+          "prompt": "Use case: scientific-educational. Asset: landscape editorial photograph-style illustration for a beginner lesson about improving robot learning methods. A realistic contemporary robotics research workspace: an articulated robot arm with gripper and a red cube/blue tray task on a bench in the foreground, with an adult researcher at a nearby workstation reviewing several physical printed scene photographs and organizing demonstration recordings. Show the physical robot and the researcher’s experimental work clearly, without readable text, fictional performance charts, holograms or claims of autonomous intelligence. Natural documentary photography, soft window light, detailed mechanical hardware, ordinary laptop and storage equipment, calm blue-gray palette. Frame the researcher from a three-quarter back view, no distorted hands. This is an illustrative research scene rather than evidence that a robot is improving itself. Wide 16:9, professional, photorealistic, no vector style, no diagrams, no logos, no watermark.",
+          "sourceSha256": "370e8f582e927731aa24f6e2b4332eb4d14ad1fab77b0902794452065fc4f35f",
+          "sha256": "981b74bab2ec26a42be20602da9262b21756b855fb399e2b3e0501a5b7e56345"
+        }
+      ],
+      "editedAt": "2026-12-06T02:16:53.169Z"
     }
   ]
 }
