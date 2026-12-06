@@ -20,7 +20,7 @@ A target adapter gets five measurements before evaluation. A competitor is teste
 
 ## Your task
 
-Run the transfer lab and design a source/target/held-out matrix with frozen and adapted candidates. Add a changed-camera condition and a changed-dynamics condition. State why their remedies might differ. Relate your protocol to Octo or OpenVLA without claiming a reproduction.
+Run the transfer lab and design a source/target/held-out matrix with frozen and adapted candidates. Add a changed-camera condition and a changed-dynamics condition. State why their remedies might differ. Relate your protocol to [SeeingTouch (3 December 2026, v1)](https://arxiv.org/abs/2612.06044v1), distinguishing sensor adaptation from policy fine-tuning, without claiming a reproduction.
 
 From the repository root, run the standard-library exercise:
 
