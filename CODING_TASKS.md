@@ -85,7 +85,7 @@ conditions under a different movement budget?
 
 ## 4. Program a workcell
 
-**Connects to Chapters 4 and 7 and the scenario platform.** Place `red_block` in
+**Concept connection: Basics lessons 4 and 7 and the scenario platform. This exercise runs in the separate lab.** Place `red_block` in
 `blue_tray` and push `green_block` into `green_zone`. Return one skill object per
 decision. Supported skills are `reach`, `pick`, `place` and `push`.
 
