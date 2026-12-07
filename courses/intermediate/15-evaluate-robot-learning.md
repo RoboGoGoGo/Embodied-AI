@@ -49,6 +49,19 @@ An ablation changes a declared component while controlling plausible alternative
 
 Declare interactions, labels, resets, optimization and human help separately where relevant. Keep raw outcomes and failure traces. An evaluator can judge only what its information supports; if object support is hidden in the video, preserve the uncertainty or collect additional evidence rather than labeling an unseen event confidently.
 
+### Treat the starting state as part of the task
+
+Consider two reports about moving a block to a tray. One begins with the block already grasped; the other begins with the block resting on a table. Equal final success rates would describe different capabilities.
+
+| Starting condition | What success can establish | What it leaves untested |
+|---|---|---|
+| Block held by the gripper | Transport and placement under the declared grasp | Finding a grasp and picking up the block |
+| Block on the table | The complete tested pick-and-place sequence | Transfer to untested objects, starts or robots |
+
+A [foundational HER experiment](https://arxiv.org/abs/1707.01495v3) makes half its pick-and-place training starts a recorded grasped state. That is exploration assistance rather than a supplied movement trajectory. Report assisted training starts separately from the starting distribution of the final evaluation; neither should be inferred from the task name.
+
+**Check the comparison.** Method A needs 200 attempts after grasp-assisted training, while B needs 300 without that assistance. Which learner is more interaction-efficient? The attempt counts alone cannot isolate that question. First match or separately report the starting-state assistance, its preparation cost and the final test condition.
+
 ## Work it through
 
 For k = 5 and n = 8, the observed success rate is 0.625. The Wilson interval with z = 1.96 is approximately 0.306–0.863. Its width reflects limited independent data under the binomial assumptions; it does not account for a biased set of conditions or an incorrect success checker.

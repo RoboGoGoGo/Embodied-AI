@@ -50,6 +50,14 @@ The authored CPU dataset uses noisy proportional reaches in the same scalar-inte
 
 A fair behavior-cloning baseline uses the same input normalization, actor family and dataset access. Offline policy improvement should be evaluated against that trained baseline and the behavior distribution, not only against a randomly initialized actor. The reference preserves initial/trained IQL measurements; producing the full BC control is part of the assignment. State that distinction when reporting the provided results.
 
+### Relabel a goal only when the transition remains valid
+
+A replayed transition records an actual consequence of an action. [HER](https://arxiv.org/abs/1707.01495v3) reuses that consequence with an achieved goal, relying on a goal-conditioned problem in which changing the requested goal does not change the physical transition law. The reward can then be recomputed using the new goal.
+
+For example, changing the requested destination from the left tray to the right tray does not retroactively change the measured object motion. Changing a goal that also selects a different object mass or rearranges the scene would change the environment; the old transition cannot automatically stand for that intervention. Reward and termination conventions also need to remain valid under the new label.
+
+Relabeling supplies additional training targets from recorded evidence; it does not add coverage of an unobserved grasp, collision or action. A failed push cannot certify a successful lift. The IQL trainer in this lesson does not implement HER: its fixed dataset, reward and terminal flags remain the declared teaching experiment. A relabeling extension would need explicit goals, achieved-goal extraction and justified reward/termination recomputation.
+
 ### Work it through
 
 For equally likely action values 0 and 1, minimizing an expectile objective with tau = 0.7 yields V = 0.7. At V inside that interval, derivative balance is (1 − tau)V = tau(1 − V). At tau 0.5 the solution is the mean, 0.5. This simple case shows upward emphasis without claiming an arbitrary maximum over unseen actions.

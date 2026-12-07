@@ -58,6 +58,20 @@ A sparse completion reward can leave many failures indistinguishable. Intermedia
 
 “No target-task demonstrations” does not mean no supervision. Rewards, privileged object state, resets, curricula and human interventions all contribute information or resources. Count them. Compare acquisition under declared budgets and evaluate the resulting fixed candidate on fresh starts, preserving failures and unexpected outcomes.
 
+### Reuse a failed attempt without changing what happened
+
+Suppose the gripper leaves an object at horizontal position 0.20 m when its requested goal was 0.30 m. A goal test accepts distances at most 0.02 m. The attempt fails for the requested goal, but the same transition can teach a goal-conditioned learner about reaching 0.20 m.
+
+For this example, define the reward after a transition as
+
+$$
+r(s',g)=-\mathbf 1(|x(s')-g|>0.02).
+$$
+
+The recorded outcome receives reward −1 for goal 0.30 and 0 for achieved goal 0.20. Relabeling changes the learning question; it does not move the object, create a new physical attempt, or turn the original request into a success. To perform this calculation, the learner needs a declared goal representation and a reward rule that can be recomputed.
+
+This is the central idea behind [Hindsight Experience Replay](https://arxiv.org/abs/1707.01495v3), an optional foundational reading. It is learning with supplied goal/reward semantics, even though no target movement demonstration is required. Advanced week 8 revisits the conditions under which replay can be relabeled.
+
 ## Work it through
 
 For rewards −1, −1, −1, +10 and gamma 0.9, G0 = −1 − 0.9 − 0.81 + 7.29 = 4.58. The undiscounted sum is 7. Both describe the same authored sequence under different objectives.

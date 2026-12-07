@@ -1,0 +1,21 @@
+{
+  "as_of": "2026-12-07",
+  "scope": "Clarify supervision, starting states and replay validity across the course progression.",
+  "changed_lessons": [
+    "courses/intermediate/10-teach-using-rewards.md",
+    "courses/intermediate/15-evaluate-robot-learning.md",
+    "courses/advanced/08-learn-from-collected-experience.md"
+  ],
+  "progression": {
+    "basics": "Separate task outcome, observation and provided help; no new simulation controls or advanced derivation.",
+    "intermediate": "Compute a relabeled goal reward and compare assisted versus complete starts.",
+    "advanced": "State the transition, reward and termination assumptions needed for replay relabeling; distinguish the discussion from implemented IQL."
+  },
+  "primary_source": {
+    "url": "https://arxiv.org/abs/1707.01495v3",
+    "locators": "Sections 3.2\u20133.3, 4.1; Algorithm 1"
+  },
+  "new_experiment": false,
+  "weekly_reading_changed": false,
+  "existing_code_examples_preserved": true
+}
