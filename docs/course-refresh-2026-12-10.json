@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-10",
+  "scope": "Five lessons updated with motion-reference, informative-action and complete-task evaluation exercises; separate standard-library planar kinematics lab.",
+  "sources": [
+    {
+      "title": "EMR",
+      "url": "https://arxiv.org/abs/2612.03948v1",
+      "published": "2026-12-02",
+      "review": "Primary metadata and abstract: kinematic retargeting, geometric approximations and evaluation scope."
+    },
+    {
+      "title": "EMR project and release context",
+      "url": "https://rcl-robotics.github.io/emr-project/",
+      "review": "Primary project release notes distinguish the paper 0.1.x baseline from the 0.2.0 solver release announced 2026-12-09."
+    },
+    {
+      "title": "C-WARP",
+      "url": "https://arxiv.org/abs/2612.13812v1",
+      "published": "2026-12-08",
+      "review": "Primary metadata and abstract: learned goal confidence, information-seeking action and reported evaluation setting."
+    }
+  ],
+  "lessons": [
+    {
+      "path": "courses/basics/03-bodies-commands-and-contact.md",
+      "sha256": "5e23089a36cf0a9f6e9a9edeec22cc7577b6db98b7dc359319333b5d916bb09a"
+    },
+    {
+      "path": "courses/intermediate/08-learn-from-demonstrations.md",
+      "sha256": "1c710e4ffe2452c0151a2ae281492568bd89c131519db78ef832c523ac7494cd"
+    },
+    {
+      "path": "courses/advanced/12-choose-informative-experience.md",
+      "sha256": "0cec614921b62792e1104d4fc2c5ff9433b4bc135b3d7dba812c9b7ecae37b39"
+    },
+    {
+      "path": "courses/advanced/13-transfer-between-robots.md",
+      "sha256": "72db017700dac422c34c45f6d5d94856985b9c0b5f855f5d99125de39b9b5f26"
+    },
+    {
+      "path": "courses/advanced/15-evaluate-improvement-procedures.md",
+      "sha256": "28a08bdffd07801762bd8b20503e19f1edc46fce5d870f0d03c15ffb6cd89c8b"
+    }
+  ],
+  "lab": {
+    "path": "labs/motion_transfer.py",
+    "sha256": "557673a412542d5349482306055e7f1d4f78c0d2b4519abae1b2d1a9a7ed1a4a",
+    "reference": "docs/course-motion-transfer-reference.json",
+    "referenceSha256": "4bb3cb6b5a8575902bf4662154733c75d7eb4514df5e9d3828f862ebcc1a3222",
+    "cases": [
+      {
+        "id": "copy_joint_angles",
+        "endpoint": [
+          0.35,
+          0.45
+        ],
+        "original_goal_error": 0.15811388300841897
+      },
+      {
+        "id": "preserve_absolute_goal",
+        "angles": [
+          1.3738674008437965,
+          -0.9032668821590636
+        ],
+        "endpoint": [
+          0.4,
+          0.6
+        ],
+        "original_goal_error": 5.551115123125783e-17
+      },
+      {
+        "id": "short_arm_absolute_goal",
+        "lengths": [
+          0.3,
+          0.2
+        ],
+        "joint_limits": [
+          [
+            -3.141592653589793,
+            3.141592653589793
+          ],
+          [
+            -3.141592653589793,
+            3.141592653589793
+          ]
+        ],
+        "requested_goal": [
+          0.4000000000000001,
+          0.6
+        ],
+        "outcome": "rejected",
+        "reason": "Goal is outside the arm's geometric workspace"
+      },
+      {
+        "id": "restricted_joint_goal",
+        "lengths": [
+          0.45,
+          0.35
+        ],
+        "joint_limits": [
+          [
+            -3.141592653589793,
+            3.141592653589793
+          ],
+          [
+            -1.4,
+            -1.1
+          ]
+        ],
+        "requested_goal": [
+          0.4000000000000001,
+          0.6
+        ],
+        "outcome": "rejected",
+        "reason": "Geometrically reachable goal has no admissible joint solution"
+      },
+      {
+        "id": "short_arm_scaled_goal",
+        "goal_changed": true,
+        "requested_goal": [
+          0.20000000000000004,
+          0.3
+        ],
+        "endpoint": [
+          0.20000000000000004,
+          0.3
+        ],
+        "requested_goal_error": 0.0,
+        "original_goal_error": 0.36055512754639896
+      },
+      {
+        "id": "one_second_tracking",
+        "original_goal_error": 0.5163516184429594,
+        "duration": 1.0,
+        "interval": 0.1,
+        "speed_limits": [
+          0.5,
+          0.5
+        ],
+        "requested_angles": [
+          1.3738674008437965,
+          -0.9032668821590636
+        ],
+        "peak_joint_speed": 0.5
+      },
+      {
+        "id": "four_second_tracking",
+        "original_goal_error": 5.551115123125783e-17,
+        "duration": 4.0,
+        "interval": 0.1,
+        "speed_limits": [
+          0.5,
+          0.5
+        ],
+        "requested_angles": [
+          1.3738674008437965,
+          -0.9032668821590636
+        ],
+        "peak_joint_speed": 0.5
+      }
+    ]
+  },
+  "calculations": {
+    "twentyIndependentOperationsAt99Percent": 0.8179069375972308,
+    "twentyIndependentOperationsAt999PerMille": 0.9801888648295347,
+    "viewSelection": [
+      {
+        "observationAccuracy": 0.5,
+        "entropy": 0.6931471805599453,
+        "informationGain": 0.0,
+        "cost": 0
+      },
+      {
+        "observationAccuracy": 0.7,
+        "entropy": 0.6108643020548935,
+        "informationGain": 0.08228287850505178,
+        "cost": 0.02
+      },
+      {
+        "observationAccuracy": 0.9,
+        "entropy": 0.3250829733914482,
+        "informationGain": 0.3680642071684971,
+        "cost": 0.08
+      },
+      {
+        "observationAccuracy": 0.95,
+        "entropy": 0.19851524334587267,
+        "informationGain": 0.4946319372140726,
+        "cost": 0.3
+      }
+    ]
+  },
+  "validation": [
+    "7 motion-transfer tests: geometry, inverse consistency, infeasibility, equivalent angles, rate bounds, goal changes and invalid inputs",
+    "4 existing course-publication checks passed",
+    "Math validation passed for all Basics, Intermediate and Advanced readings",
+    "Executed all seven authored cases and retained the full trace reference",
+    "No new Python blocks inserted into the existing two-example-per-lesson structure"
+  ],
+  "limits": [
+    "This exercise has authored geometry and rate limits. It does not learn policies, simulate contact or qualify a physical robot.",
+    "The belief and assembly calculations use explicitly stated teaching assumptions; they do not reproduce the cited papers.",
+    "Existing sensor-fusion and second weekly-reading drafts in the original checkout are preserved separately."
+  ]
+}

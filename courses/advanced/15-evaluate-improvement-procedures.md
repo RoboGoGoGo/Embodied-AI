@@ -62,6 +62,16 @@ This course supports the long-term research direction while keeping evidence pre
 
 *Reference figure: Read its axes and scope label. The underlying executed values and source hash are retained in the repository’s figure data.*
 
+## Count complete tasks as well as individual operations
+
+Suppose an assembly has twenty required operations. If each succeeds independently with probability $p$, and there are no retries or recoveries, complete-assembly success is $p^{20}$. At $p=0.99$, that is about 0.817907; at $p=0.999$, it is about 0.980189. A high operation success rate can therefore coexist with a much lower rate of finished products. These are authored calculations under explicit assumptions, not observations from a factory.
+
+Independence is an assumption to test, not a property supplied by multiplication. Miscalibrating a camera can affect many operations in the same episode; repeated attempts on one easy scene can share a different source of dependence. In those settings, use observed complete-task outcomes and an analysis that respects the grouping, rather than treating every step as an independent robot trial. Report attempts, complete successes, intervention and recovery rules, timeouts and the physical or simulated conditions. If a recovery counts as success, retain the resulting time and intervention cost.
+
+The new [motion-transfer exercise](../../labs/motion_transfer.py) provides a related evaluation trap. Its short-arm scaled-goal condition has negligible error against a revised goal but remains about 0.361 m from the original task goal. A four-second trajectory reaches a point that the one-second trajectory misses. Those results answer different questions about goal preservation and time budgets. Keep both conditions in the report instead of selecting whichever endpoint or deadline makes an adapter appear successful.
+
+For your improvement-procedure study, write a small outcome ledger before selection: the original task, allowed duration, candidate or reference version, preparation and adaptation budgets, requested trials, finished tasks, failures and recoveries. Use independent held-out tasks to test the selected procedure and retain unsuccessful selection attempts. Faster reference generation, fewer numerical violations and better task completion can each be useful, but they are different outcomes. A procedure that improves a geometric score has not yet demonstrated faster acquisition of a physical manipulation skill.
+
 ## Reference observation
 
 The earlier selection chooses learning rate 0.02. It improves fitted error on one later mapping but worsens it on the other relative to the fixed rate. Keep that mixed outcome: one earlier choice does not establish a generally better improver, and its 90 selection updates still cost resources.

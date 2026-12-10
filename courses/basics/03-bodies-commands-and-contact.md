@@ -97,6 +97,18 @@ Imagine inserting a square peg into a matching opening. A demonstration can show
 
 **Reasoning.** A suitably interpreted force/torque measurement can help distinguish those conditions. The controller still needs an appropriate response and a completion check. Adding data and adding a sensor address different parts of the problem.
 
+## The same joint angles can put the hand somewhere else
+
+Imagine two arms fixed to the same table, with their base frames aligned. The first has links of 60 cm and 40 cm; the second has links of 45 cm and 35 cm. Point the first link straight up and bend the second link so that it points horizontally right. The first arm's hand is then 40 cm right and 60 cm up from its base. Copying those joint angles to the second arm puts its hand 35 cm right and 45 cm up. The numbers sent to the joints agree, but the hands differ by 5 cm horizontally and 15 cm vertically: about 15.8 cm overall.
+
+If both arms must reach the same cup, the second arm needs different joint angles. That requires a body model and a reachable target. A third arm with 30 cm and 20 cm links can reach at most 50 cm from its base, while the cup is about 72.1 cm away. No change of joint angles can solve that geometry. Moving the cup to a nearer location changes the task; it does not show that the shorter arm reached the original cup.
+
+A geometrically valid pose also needs time to execute. A controller limited to 0.5 radians per second can change a joint by at most 0.05 radians in a 0.1-second interval. A command that asks for 0.2 radians in that interval exceeds that rate even if the final pose is reachable. Giving the controller more time addresses this rate limit, while leaving contact, balance and collision questions to be checked separately.
+
+**Try the reasoning.** Which intervention preserves the same task: changing the target arm's joint angles, moving the cup closer, or allowing a longer deadline? Changing joint angles can preserve the target. Moving the cup changes it. Allowing more time preserves the endpoint but changes the timing requirement, so a time-critical task must report that change.
+
+Recent [EMR research](https://arxiv.org/abs/2612.03948v1) studies retargeting human motion to robot bodies. The small example here teaches the underlying distinction between a motion reference and a robot's ability to execute it; no installation or paper reproduction is needed.
+
 ## Read the code
 
 These short Python examples are explained on the page. Their inputs and outputs are provided, so you can follow them without running anything.

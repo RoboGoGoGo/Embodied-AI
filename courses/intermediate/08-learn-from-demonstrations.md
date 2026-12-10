@@ -65,6 +65,24 @@ A held-out scalar input x = 1.5 has teacher action 0.75 under this authored rela
 
 *Worked-example figure: The actual CPU linear-policy training run reduces its squared-error objective on the authored mapping; this is not a native robot success curve.*
 
+## When the demonstration comes from another body
+
+A human demonstration is not automatically a set of robot action labels. The recorder may provide hand positions, body landmarks or joint estimates, while the learner is expected to output commands for a particular robot controller. Retargeting supplies a mapping between those representations. The choice of mapping defines part of the learning problem: preserving joint angles, preserving an absolute hand position and preserving a fraction of the arm's reach are different objectives.
+
+Use the same calibrated base frame for two planar arms. The source has link lengths (0.60, 0.40) m and joint angles (π/2, −π/2) rad, putting its hand at (0.40, 0.60) m. Copying the angles to a target with lengths (0.45, 0.35) m puts its hand at (0.35, 0.45) m. Its endpoint error against the original target is about 0.158 m. Inverse kinematics can instead find target-body joint angles that preserve (0.40, 0.60) m. Neither result trains an imitation policy; they describe how a reference could be constructed before fitting one.
+
+Run the optional [motion-transfer exercise](../../labs/motion_transfer.py) from a checkout of this repository:
+
+```sh
+python -B labs/motion_transfer.py --output runs/motion-transfer-first.json
+```
+
+The standard-library program prints a short comparison and retains the inputs, requested goals and tracking samples in JSON. Use a new output name on another run. Inspect `copy_joint_angles`, `preserve_absolute_goal` and `short_arm_scaled_goal`. The last condition reaches its newly scaled target with negligible error, yet remains about 0.361 m from the original target. Record both errors; choosing the smaller one after seeing the result would hide the changed task.
+
+For a demonstration dataset, preserve the original motion, body and frame definitions, retargeting version, requested reference, rejected samples, timestamps and controller response. Split source recordings before producing related retargeted variants, so transformations of the same demonstration do not appear on both sides of the train/test boundary. Then evaluate the learned policy in execution under the original task definition. [EMR](https://arxiv.org/abs/2612.03948v1) supplies a recent research context for contact-aware kinematic retargeting; this authored two-link exercise isolates geometry and rate limits without reproducing that method or its results.
+
+**Discuss with your partner.** Would you keep an unreachable demonstration by moving its target into the workspace? A defensible choice is to reject it with its reason, or explicitly define a new task distribution. Silently changing the target would make the resulting labels answer a different question.
+
 ## Read the code
 
 These Python examples are self-contained. Trace the supplied inputs before comparing the expected output; the separate CPU lab provides the complete reference exercise.

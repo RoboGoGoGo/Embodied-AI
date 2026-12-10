@@ -63,6 +63,34 @@ A native extension should pick two explicitly supported bodies, keep task defini
 
 *Reference figure: Read its axes and scope label. The underlying executed values and source hash are retained in the repository’s figure data.*
 
+## Separate retargeting feasibility from execution time
+
+Motion retargeting makes the action contract concrete. For a planar two-link target arm with lengths $l_1,l_2$ and aligned base coordinates, a desired hand point $(x,y)$ gives
+
+$$
+c_2=\frac{x^2+y^2-l_1^2-l_2^2}{2l_1l_2},\qquad
+q_2=\pm\arccos(c_2),\qquad
+q_1=\operatorname{atan2}(y,x)-\operatorname{atan2}(l_2\sin q_2,l_1+l_2\cos q_2).
+$$
+
+The unrestricted geometric workspace satisfies $|l_1-l_2|\leq\sqrt{x^2+y^2}\leq l_1+l_2$. Outside that annulus, there is no solution. Inside it, consider both elbow branches and apply the declared joint bounds before selecting a configuration. Point reachability does not impose hand orientation, clearance, contact or torque feasibility.
+
+For source lengths (0.60, 0.40) m, angles (π/2, −π/2) rad place the hand at (0.40, 0.60) m. Copying them to lengths (0.45, 0.35) m gives a 0.158114 m endpoint error. The independent [motion-transfer CPU exercise](../../labs/motion_transfer.py) solves the target inverse problem and then imposes a rate-limited position update:
+
+$$
+q_{t+1,i}=q_{t,i}+\operatorname{clip}(q_i^*-q_{t,i},-\omega_i\Delta t,\omega_i\Delta t).
+$$
+
+Here $\omega_i=0.5$ rad/s and $\Delta t=0.1$ s are authored limits, not measurements from a commercial arm. The reference is selected near the source configuration, and both joints start at zero for tracking. At one second, endpoint error is 0.516352 m; at four seconds it rounds to 0.000000 m. The program models immediate velocity response and has no dynamics or obstacles. Increasing the deadline fixes this example's rate conflict; it does not validate a physical controller or preserve a task's original time budget.
+
+```sh
+python -B labs/motion_transfer.py --output runs/motion-transfer-advanced.json
+```
+
+The report also retains an arm that cannot reach the original point, a geometrically reachable point excluded by joint limits, and a scaled goal that is reached while missing the original point. Compare those failures before fitting a learner. A useful ablation holds the absolute goal fixed while changing only the body mapping; a separate retimed condition changes only the allowed duration. Preserve rejected references and preparation costs alongside accepted motions.
+
+The [EMR project](https://rcl-robotics.github.io/emr-project/) distinguishes its paper's `0.1.x` baseline from the `0.2.0` solver release announced on 9 December 2026. Record the version and robot configuration when reporting retargeting speed; a newer release's throughput cannot be inserted into an older paper's comparison without a matched evaluation. Our exercise shares the question of feasible motion references, not EMR's solver or empirical claims. The context-conditioned regression lab below remains a separate learning experiment.
+
 ## Reference observation
 
 The two candidates trade source and target mapping error under explicit context. The source-replay branch processes twice as many examples per optimizer step. The plotted comparison therefore supports an inspectable retention example, not a matched-example or matched-compute advantage.

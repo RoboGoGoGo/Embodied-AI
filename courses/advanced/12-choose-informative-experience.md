@@ -73,6 +73,23 @@ An intrinsic objective, teacher competence and acceptance rule therefore play di
 
 A new camera or force channel is another intervention. Keep it fixed when comparing collection strategies. [FINEST](https://arxiv.org/abs/2612.04960v1) and [Sketch](https://arxiv.org/abs/2612.01057v1) offer recent optional contexts for distinguishing how experience is generated from what an eventual student can observe. Their results are not reproduced by the scalar probing lab below.
 
+## A better view has a cost
+
+Information-seeking actions also arise when navigating toward an image-defined goal. [C-WARP](https://arxiv.org/abs/2612.13812v1), first submitted on 8 December 2026, connects confidence in a goal-position estimate to the choice between pursuing that estimate and collecting better visual evidence. Its learned confidence and navigation system are different from the scalar Gaussian identification model in this lesson. The connection is the decision to spend an action on information that can change a later action.
+
+Consider an authored belief over two candidate goal locations, each with prior probability 0.5. Its entropy is $\log 2=0.693147$ nats. For a simple symmetric observation channel, a correct indication with probability $p$ leaves expected posterior entropy $-p\log p-(1-p)\log(1-p)$. Assume the probabilities in this example are known and calibrated. Subtract a declared cost in the same utility units:
+
+| Candidate | Observation accuracy | Expected entropy | Information gain | Cost penalty | Gain minus cost |
+| --- | --- | --- | --- | --- | --- |
+| Remain still | 0.50 | 0.693147 | 0.000000 | 0.00 | 0.000000 |
+| Small advance | 0.70 | 0.610864 | 0.082283 | 0.02 | 0.062283 |
+| Change viewpoint | 0.90 | 0.325083 | 0.368064 | 0.08 | 0.288064 |
+| Larger detour | 0.95 | 0.198515 | 0.494632 | 0.30 | 0.194632 |
+
+The viewpoint change has the highest stated utility even though the larger detour provides more information. If all cost penalties are multiplied by five, every moving candidate has negative utility and remaining still wins this one-step calculation. That result exposes a limitation of the objective: it can prefer inaction without completing a task. A full decision problem must account for task progress, deadlines and later decisions. Hard motion constraints also remain constraints; a positive score does not make an inadmissible action executable.
+
+**Work the counterfactual.** Why not use the estimated accuracy as a guaranteed success rate? It describes an observation model, not task completion, and calibration may fail after a camera or scene change. Check whether probability bins match held-out outcomes, then evaluate the resulting action policy separately. Compare methods with the same observation opportunities and count the time and motion used to acquire them. The numbers above are a teaching calculation, not a reproduction of C-WARP's evaluation.
+
 ## Reference observation
 
 The first two authored low-amplitude probes reduce posterior variance less than the later large probes. This follows the linear-Gaussian precision contribution a²/R. The experiment does not autonomously select probes and does not include a physical cost or nonlinear actuator model.
