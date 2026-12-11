@@ -43,6 +43,24 @@ Variances have squared measurement units. Standard deviation is $\sqrt v$ and re
 
 Correlated errors, unknown bias or an incorrect variance estimate can make this formula overconfident. Two cameras using the same faulty transform do not provide independent geometric evidence. Validate uncertainty against appropriate reference observations instead of attaching arbitrary “confidence” labels to a prediction.
 
+### What changes when two cameras share an error?
+
+For an equal-weight average $m=(z_1+z_2)/2$, expand the squared error rather than assuming the cross term vanishes. Let both readings be unbiased, with equal variance $v$, and let their error covariance be $c$. Then
+
+$$
+\operatorname{Var}(m)=\frac{v+v+2c}{4}=\frac{v+c}{2}.
+$$
+
+Covariance $c$ has units of square metres here. Correlation $\rho=c/v$ is dimensionless for these equal-variance readings. Independence gives $c=0$ and the familiar variance $v/2$. Positive correlation leaves more uncertainty. In the limiting case of identical errors, $c=v$, averaging returns variance $v$: copying a reading has not created a more accurate observation. The formula describes the average; unequal-variance optimal weighting requires a different derivation, developed in Advanced.
+
+Take two sensors with 0.05 m standard deviation each, so $v=0.0025$ m². Let $c=0.0016$ m², corresponding to correlation 0.64. The average has variance 0.00205 m² and standard deviation about 0.0453 m. Pretending independence reports 0.0354 m. Both methods can return the **same position** while making different claims about its uncertainty.
+
+This distinction matters when a grasp needs a small position error. Reporting a narrower interval has not physically reduced that error. Check the model against repeated controlled trials with independent reference positions, and retain camera identity, calibration and timing when diagnosing a mismatch.
+
+### Correlation and fixed bias need different repairs
+
+In a useful synthetic model, each camera error is a fresh shared disturbance plus its own independent noise. Shared disturbances change between independent trials. A fixed calibration bias, in contrast, stays in the same direction. Accounting for random correlation corrects the variance calculation; it does not subtract an unknown fixed offset. Supplying a known correction is additional calibration information and must be reported as such.
+
 ### Remember and predict when one observation is insufficient
 
 A partially observed robot may need a distribution over plausible states, often called a belief, rather than one exact state vector. An update combines a prediction from earlier information with a new observation model. A full Kalman filter adds dynamics and covariance propagation; this week’s scalar fusion is a limited building block, not a complete filter.
@@ -77,6 +95,9 @@ variance = 1/(1/v1 + 1/v2)
 estimate = variance*(z1/v1 + z2/v2)
 print(f"estimate: {estimate:.3f} m")
 print(f"standard deviation: {sqrt(variance):.4f} m")
+v, shared_covariance = 0.05**2, 0.0016
+print(f"equal sensors, independence assumed: {sqrt(v/2):.4f} m")
+print(f"equal sensors, shared error modelled: {sqrt((v+shared_covariance)/2):.4f} m")
 ```
 
 **Expected output**
@@ -84,6 +105,8 @@ print(f"standard deviation: {sqrt(variance):.4f} m")
 ```text
 estimate: 0.308 m
 standard deviation: 0.0179 m
+equal sensors, independence assumed: 0.0354 m
+equal sensors, shared error modelled: 0.0453 m
 ```
 
 **Trace one input.** The first sensor has four times the precision because its variance is one quarter as large. The weighted estimate lies closer to 0.30 m.
@@ -118,6 +141,18 @@ python3 -B labs/semester.py --week 6 --seed 0 --output runs/semester/week-06.jso
 
 Before running, write a prediction. Then inspect the JSON result, change one declared condition and retain both outputs. A Bayesian calculation, a weighted-fusion derivation and a counterexample involving correlated sensor error.
 
+### Paired uncertainty experiment
+
+The optional standard-library [sensor-fusion exercise](../../labs/sensor_fusion.py) uses the equal-variance model above. Run it separately from the existing semester exercise:
+
+```sh
+python3 -B labs/sensor_fusion.py --seed 0 --trials 5000 --output runs/sensor-fusion/seed-0.json
+```
+
+The command refuses to replace an existing result. It retains the seed, source hash, assumptions and all scalar errors. Before running, predict whether ignoring correlation changes the average estimate, its declared standard deviation, or both. Compare RMSE with the fraction of true positions contained in the declared mean ± 1.96 standard deviations. That coverage has a nominal 95% interpretation only under the stated Gaussian model. The truth is used by the synthetic generator and evaluator, not supplied to the fusion function.
+
+Repeat with a new seed and a new output path. Do not select the seed with the most attractive coverage. A supplied 0.08 m bias correction is a separate information condition, not a learned calibration result.
+
 ## Browser experiment
 
 [Open the separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=precision). Compare a supplied calibration offset with an inferred uncertainty model. State which missing quantities would be needed to test probabilistic sensor fusion.
@@ -134,6 +169,8 @@ The browser provides a separate deterministic kinematic analogy with structured 
 
 4. Why is this two-reading fusion not a complete robot state estimator?
 
+5. Two equal-variance methods return the same mean but report standard deviations of 0.0354 m and 0.0453 m. With shared covariance 0.0016 m², which uncertainty model matches the stated experiment?
+
 ### Compare your reasoning
 
 1. Agreement can result from a common bias or correlated error; it does not establish agreement with the physical quantity.
@@ -143,6 +180,8 @@ The browser provides a separate deterministic kinematic analogy with structured 
 3. It specifies the assumed error scale of that measurement model; its variance is 0.0004 m². It needs an evidential basis.
 
 4. It omits motion prediction, time alignment, covariance propagation, multiple state variables and possible observation-model errors.
+
+5. The 0.0453 m model includes the cross-covariance term. Matching that formula is necessary but not sufficient: compare its coverage with independent trials, and test fixed bias separately.
 
 ## What to submit
 

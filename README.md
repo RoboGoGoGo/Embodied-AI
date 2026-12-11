@@ -22,7 +22,7 @@ Prerequisites: Complete Intermediate; linear algebra, multivariable calculus, pr
 
 ## [Embodied AI Paper Reading](courses/paper-reading/README.md)
 
-Weekly reading · Five recent papers per entry, with one paragraph summarizing each paper. Start with 30 November–6 December 2026.
+Weekly reading · Five recent papers per entry, with one paragraph summarizing each paper. The latest selection is 7–13 December 2026; the previous week remains available.
 
 Prerequisites: Read directly; other courses provide optional technical background.
 
@@ -38,6 +38,10 @@ python3 -B tools/check_graduate_snippets.py
 ```
 
 The original [extended book drafts](OUTLINE.md), [research reading list](REFERENCES.md) and existing experiments are retained. They are optional background rather than prerequisites for the Basics course. The advanced and reading courses provide teaching material and proposed experiments, not claims of reproduced frontier-model or physical-robot results.
+
+## Sensing and uncertainty exercise
+
+The optional [paired sensor-fusion experiment](labs/sensor_fusion.py) connects Basics lesson 2, Intermediate week 6 and Advanced week 2. It shows why two agreeing cameras can still produce an overconfident estimate, and separates correlated random errors from fixed calibration bias. Run `python3 -B labs/sensor_fusion.py --seed 0 --trials 5000 --output runs/sensor-fusion/seed-0.json`; preserve a new output for each attempt. It uses authored scalar observations and the standard library, with no browser simulation or physical sensing claim.
 
 ## Source and publication
 

@@ -42,6 +42,49 @@ $$
 
 Small R means trusting measurements, not that measurements actually deserve trust. A misspecified R can produce a visually smooth but statistically inconsistent estimate. Check normalized innovation squared, residual autocorrelation and coverage against known state in a controlled simulation. The statistic residualtranspose Sinverse residual has a chi-square interpretation only under the appropriate Gaussian/model assumptions.
 
+### Derive a covariance-aware camera update
+
+Let two aligned scalar observations measure the same position, with $z=Hx+\epsilon$, $H=[1,1]^\top$ and known joint error covariance
+
+$$
+R=\begin{bmatrix}v_1&c\\c&v_2\end{bmatrix},\qquad
+v_1>0,\quad v_2>0,\quad v_1v_2-c^2>0.
+$$
+
+The off-diagonal term represents correlation between the two measurement errors. It is distinct from correlation between a prior state error and a measurement error, which would require additional terms in the Kalman derivation above. With an uninformative position prior, minimize $w^\top Rw$ subject to $w^\top H=1$. A Lagrange multiplier gives $Rw=\lambda H$, so
+
+$$
+w=\frac{R^{-1}H}{H^\top R^{-1}H},\qquad
+\hat x=w^\top z,\qquad
+V=(H^\top R^{-1}H)^{-1}.
+$$
+
+For this two-sensor case, expanding the inverse yields
+
+$$
+w_1=\frac{v_2-c}{v_1+v_2-2c},\quad
+w_2=\frac{v_1-c}{v_1+v_2-2c},\quad
+V=\frac{v_1v_2-c^2}{v_1+v_2-2c}.
+$$
+
+The weights sum to one, so a shared coordinate translation shifts the estimate by the same amount. Reordering the sensor channels leaves the physical estimate unchanged. With unequal variances and sufficiently strong correlation, a weight can be negative: the estimate is not necessarily a convex average. Such weights are sensitive to covariance misspecification. In a general implementation, solve the covariance system rather than explicitly forming its inverse.
+
+For equal variances $v$, $w_1=w_2=1/2$ and $V=(v+c)/2$. At $v=0.0025$ m² and $c=0.0016$ m², this gives $V=0.00205$ m². Ignoring $c$ changes the declared variance to 0.00125 m² while leaving the mean unchanged. Exact duplicate readings make $R$ singular; they are not two independent observations. The supplied exercise rejects a singular covariance rather than applying this inverse formula to it.
+
+### Separate statistical consistency from calibration
+
+The [paired sensor-fusion reference](../../labs/sensor_fusion.py) generates independent scalar trials. Within each trial, both observations share fresh zero-mean Gaussian noise and have additional independent Gaussian noise. A second condition adds the same fixed 0.08 m offset. The estimator receives measurements and declared covariance; only the generator/evaluator uses the true position. No image model or robot controller is run.
+
+If the assumed Gaussian model is correct, normalized squared error $e^2/V$ has expected value one, and intervals $\hat x\pm1.96\sqrt V$ have approximately 95% marginal coverage. This scalar statistic is an estimator-error check with evaluator truth, not the innovation statistic of a recursive filter. Report coverage, error, interval width and trial count together. A finite trial proportion has sampling uncertainty; it should not be forced to exactly 0.95.
+
+For the unbiased equal-variance case, treating the correlated measurements as independent predicts mean standardized squared error $(v+c)/v=1.64$. Under a fixed unmodelled bias $b$, mean squared error is $V+b^2$: correcting the random covariance still leaves the persistent offset. Subtracting the supplied true bias repairs this authored condition, but does not demonstrate autonomous bias estimation. Unknown bias may need a reference, an augmented identifiable state or an informative probing motion.
+
+```sh
+python3 -B labs/sensor_fusion.py --seed 0 --trials 5000 --output runs/sensor-fusion/advanced-seed-0.json
+```
+
+In the executed 5,000-trial seed-0 reference, the independence assumption gives RMSE 0.0461 m, declared standard deviation 0.0354 m and coverage 0.872. Modelling correlation keeps RMSE 0.0461 m but changes declared standard deviation to 0.0453 m and coverage to 0.945. Adding unmodelled fixed bias gives RMSE 0.0918 m and coverage 0.581; subtracting the supplied bias restores the unbiased result. These are rounded outcomes of one synthetic run, not physical camera measurements or averages across seeds. Retain a new output for each seed before drawing a repeated-study conclusion.
+
 ### Nonlinear sensing and observability
 
 A range sensor measures the Euclidean distance from a landmark. Linearizing a differentiable observation h around the predicted mean produces Jacobian H. At a nonzero planar position relative to the landmark, the range Jacobian is [x/r, y/r]. One range constrains radial displacement but not the tangential direction locally. Motion and later measurements may resolve the ambiguity. A small covariance is not evidence that an unobservable quantity became observable.
@@ -133,6 +176,8 @@ The browser is a deterministic kinematic teaching analogy. It does not run PyTor
 
 3. Construct a locally unobservable range-only perturbation at (0.3, 0.4).
 
+4. Derive the equal-variance correlated fusion weights and variance. Why can a better covariance model improve coverage without reducing RMSE?
+
 ### Compare your reasoning
 
 1. Differentiate (1−k)^2p + k^2r to get k = p/(p+r); correlated errors require cross-covariance terms.
@@ -140,6 +185,8 @@ The browser is a deterministic kinematic teaching analogy. It does not run PyTor
 2. The assumed model treats repeated errors as fresh independent evidence. A shared calibration error violates that model.
 
 3. The Jacobian is (0.6, 0.8), so a perturbation proportional to (−0.8, 0.6) has zero first-order range change.
+
+4. The equal-variance symmetry gives weights one half and variance $(v+c)/2$. The point estimate is unchanged, so its RMSE is unchanged; the interval now reflects the shared error. A covariance correction does not remove fixed bias.
 
 ## What to submit
 

@@ -61,6 +61,28 @@ A systematic offset is **bias**. Variation across repeated comparable readings i
 
 Averaging can reduce some independent zero-mean noise, but it does not remove a shared bias. Two cameras can agree and both be geometrically miscalibrated. A smooth estimate can also lag behind movement, so smoothing is not a universal repair.
 
+### Count sources of evidence, not just outputs
+
+Imagine that two object-position estimates agree. The first comes from an overhead camera. The second could come from another camera, another program reading the *same* image, or a copy of the first estimate. Those arrangements do not provide the same amount of new information.
+
+| Arrangement | What may be new | What may still be shared |
+| --- | --- | --- |
+| Two separately captured views | Another visible surface or viewing direction | Camera calibration, clock error and the object being tracked |
+| Two models reading one image | A different interpretation of the image | Occlusion, blur, missing depth and capture time |
+| One estimate copied into two fields | No additional measurement | The complete original error |
+
+**Correlated errors** tend to vary together. Even when neither camera has a fixed bias, their errors can share a component. For example, a moving support can shift both viewpoints together. Treating their agreement as two independent confirmations can make a robot too confident. A second estimate is useful only to the extent that its information and errors add something the first did not already contain.
+
+Before combining observations, ask four questions: Do they describe the same physical quantity? Are they expressed in a common coordinate frame? Do they refer to compatible times? Which parts of their errors could be shared? A disagreement is a reason to investigate these assumptions; it does not tell us automatically which sensor is wrong.
+
+### Uncertainty can be checked against outcomes
+
+An estimate can be wrong while its stated uncertainty is reasonable. Suppose a method states an interval intended to cover the true object position in about 95 out of 100 comparable independent trials. If it covers only 70, the method is overconfident under those test conditions. An interval that always contains the target but spans the whole table may be unhelpfully wide. We need both the size of the error and the size and coverage of the interval.
+
+The true positions must come from a suitable independent reference. A second copy of the same detector is not that reference. A synthetic exercise can supply exact truth to the evaluator, while keeping it unavailable to the estimator. That makes the calculation testable; it does not establish that a physical camera has the same noise distribution.
+
+Intermediate develops a numerical fusion example. Advanced compares independent-error assumptions, correlated noise and a supplied bias correction using the same authored measurements.
+
 ### Time is part of an observation
 
 ![A 40 centimetre captured gap is corrected by 14 centimetres of estimated later travel to give a 26 centimetre current estimate.](../../assets/basics/diagrams/02-observation-timing.png)
@@ -149,6 +171,8 @@ The condition rejects future timestamps too. A threshold does not correct clock 
 2. Two distance sensors both read 25 cm for a known 30 cm gap. Explain why agreement does not establish accuracy.
 3. An encoder reading is fresh but the camera image is 200 ms old. List the information needed before combining them into one hand–object relationship.
 
+4. Two programs produce the same cup position from the same image. Does that provide the same evidence as two independently captured, calibrated views? Explain what errors could be shared.
+
 ### Compare your reasoning
 
 1. A finger likely occludes the wrist camera’s view. The overhead camera supplies different coverage. Inspect the ray, field of view and relative timing before concluding that a learning algorithm failed.
@@ -156,6 +180,8 @@ The condition rejects future timestamps too. A threshold does not correct clock 
 2. Both sensors can share a −5 cm bias or the same faulty calibration. Agreement concerns consistency between measurements; accuracy concerns their relationship with the known 30 cm gap.
 
 3. You need capture times on a common clock, the camera-to-body geometry and an estimate of body/object motion during the 200 ms interval. Align information to a chosen time and preserve the uncertainty in the intervening-motion estimate.
+
+4. No. The programs may share occlusion, blur, missing depth and timing errors from their one source image. Even two real views may share calibration errors. Record the source of each estimate before deciding how much independent information it supplies.
 
 ## Check your understanding
 

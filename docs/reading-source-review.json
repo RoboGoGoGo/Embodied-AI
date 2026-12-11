@@ -1,11 +1,7 @@
 {
-  "schemaVersion": 1,
-  "checkedAt": "2026-12-06",
-  "week": {
-    "from": "2026-11-30",
-    "through": "2026-12-06"
-  },
-  "scope": "Five current-week papers; main methods/results/limitations reviewed. No independent replication.",
+  "schemaVersion": 2,
+  "checkedAt": "2026-12-07",
+  "scope": "Two weekly selections of five recent papers each. Primary metadata, selected main methods/results/limitations and implementation passages reviewed; no independent replication or exhaustive full-paper reading claim.",
   "papers": [
     {
       "title": "SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation",
@@ -61,6 +57,81 @@
       "characters": 92337,
       "fullTextUrl": "https://arxiv.org/html/2612.01123v1",
       "url": "https://arxiv.org/abs/2612.01123v1"
+    },
+    {
+      "arxiv": "2612.07222",
+      "url": "https://arxiv.org/abs/2612.07222v1",
+      "fullTextUrl": "https://arxiv.org/pdf/2612.07222v1",
+      "sha256": "f8e30fc578322fd30718d91e055d8bb59825ba6306e5438067093151611e8bc0",
+      "characters": 66022,
+      "pages": 19,
+      "title": "STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning",
+      "published": "2026-12-04",
+      "version": "v1",
+      "evidence": "Method; reconstruction experiments; real-robot policy learning; supplementary platform/action mapping and limitations.",
+      "readingWeek": "2026-12-07"
+    },
+    {
+      "arxiv": "2612.06185",
+      "url": "https://arxiv.org/abs/2612.06185v1",
+      "fullTextUrl": "https://arxiv.org/pdf/2612.06185v1",
+      "sha256": "560bc6f7b0e1eda230fc297f7de875326c677868ada9e107cf3e38bc32ade039",
+      "characters": 63704,
+      "pages": 19,
+      "title": "WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning",
+      "published": "2026-12-03",
+      "version": "v1",
+      "evidence": "Sections 3 and 4; action representation appendix; conclusion and unfinished full official Mind2Act evaluation.",
+      "readingWeek": "2026-12-07"
+    },
+    {
+      "arxiv": "2612.06301",
+      "url": "https://arxiv.org/abs/2612.06301v1",
+      "fullTextUrl": "https://arxiv.org/pdf/2612.06301v1",
+      "sha256": "c4a45d4fda029605263036c1e64bc6ea0c2466e6851d137b24716e56a06973ff",
+      "characters": 105601,
+      "pages": 41,
+      "title": "Agentic Policies: A Tutorial",
+      "published": "2026-12-03",
+      "version": "v1",
+      "evidence": "Formalization and minimal Push-T implementation; physical grounding; memory/runtime code and supplied feedback; safety discussion.",
+      "readingWeek": "2026-12-07"
+    },
+    {
+      "arxiv": "2612.06252",
+      "url": "https://arxiv.org/abs/2612.06252v1",
+      "fullTextUrl": "https://arxiv.org/pdf/2612.06252v1",
+      "sha256": "768b4fde1c47f581439496039f6786c5fc57818ac7b802998b6e7cfd4537c947",
+      "characters": 66592,
+      "pages": 16,
+      "title": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+      "published": "2026-12-03",
+      "version": "v1",
+      "evidence": "Sections 3–5; Table 2 baseline definitions; Section 7 limitations: once per task, fixed scene distribution, two physical tasks.",
+      "readingWeek": "2026-12-07"
+    },
+    {
+      "arxiv": "2612.00636",
+      "url": "https://arxiv.org/abs/2612.00636v1",
+      "fullTextUrl": "https://arxiv.org/pdf/2612.00636v1",
+      "sha256": "9bfd8d0b155a455e71b6380f0a3fd67e3a4a8488e52bb1693b02730c4f2ce200",
+      "characters": 188005,
+      "pages": 36,
+      "title": "Physical AI through Touch: From Embodied Perception and Learning to Foundation and World Models for Robotic Manipulation",
+      "published": "2026-12-01",
+      "version": "v1",
+      "evidence": "Physical observability; sensing quality; multimodal inference; evidence protocol; scope limitations and conclusion.",
+      "readingWeek": "2026-12-07"
+    }
+  ],
+  "weeks": [
+    {
+      "from": "2026-11-30",
+      "through": "2026-12-06"
+    },
+    {
+      "from": "2026-12-07",
+      "through": "2026-12-13"
     }
   ]
 }

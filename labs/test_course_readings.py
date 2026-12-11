@@ -8,43 +8,48 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CoursePublicationTests(unittest.TestCase):
-    def test_current_week_has_five_read_papers_without_a_prefilled_semester(self):
-        manifest=json.loads((ROOT/'docs/site.json').read_text())
-        course=next(c for c in manifest['courses'] if c['id']=='embodied-ai-paper-reading')
-        self.assertEqual(course['cadence'],'weekly')
-        self.assertEqual(course['papersPerWeek'],5)
-        self.assertNotIn('durationWeeks',course)
-        self.assertEqual(len(course['lessons']),1)
-        issue=next(p for p in manifest['pages'] if p['slug']==course['lessons'][0])
-        week=issue['readingWeek']
-        self.assertEqual(week,{'from':'2026-11-30','through':'2026-12-06'})
-        text=(ROOT/issue['source']).read_text()
-        review=json.loads((ROOT/'docs/reading-source-review.json').read_text())
-        self.assertEqual(len(review['papers']),5)
-        self.assertEqual(len(issue['papers']),5)
-        urls=[]
-        for paper in issue['papers']:
-            self.assertLessEqual(week['from'],paper['published'])
-            self.assertLessEqual(paper['published'],week['through'])
-            self.assertRegex(paper['url'],r'^https://arxiv.org/abs/26(?:11|12)\.\d{5}v1$')
-            for field in ('title','url','published','summary'):
-                self.assertIn(paper[field],text)
-            record=next(r for r in review['papers'] if r['url']==paper['url'])
-            self.assertEqual(record['title'],paper['title'])
-            self.assertEqual(record['published'],paper['published'])
-            self.assertRegex(record['sha256'],r'^[a-f0-9]{64}$')
-            self.assertGreater(record['characters'],20000)
-            urls.append(paper['url'])
-        self.assertEqual(len(set(urls)),5)
-        self.assertEqual(len(re.findall(r'^\d+\. \*\*\[',text,re.M)),5)
-        self.assertNotIn('## ',text)
-        self.assertNotIn('| ---',text)
-        self.assertNotIn('**Main finding.',text)
-        self.assertNotIn('practice',issue)
-        self.assertEqual(len([p for p in manifest['pages'] if p['source'].startswith('courses/paper-reading/') and not p.get('course')]),0)
-        overview=next(p for p in manifest['pages'] if p['slug']==course['overview'])
-        self.assertEqual((ROOT/overview['source']).read_text().split('\n\n')[1],course['description'])
-        self.assertEqual(len(overview['aliases']),16)
+    def test_each_published_week_has_five_reviewed_recent_papers(self):
+        manifest = json.loads((ROOT / 'docs/site.json').read_text())
+        course = next(c for c in manifest['courses'] if c['id'] == 'embodied-ai-paper-reading')
+        self.assertEqual(course['cadence'], 'weekly')
+        self.assertEqual(course['papersPerWeek'], 5)
+        self.assertNotIn('durationWeeks', course)
+        review = json.loads((ROOT / 'docs/reading-source-review.json').read_text())
+        urls = []
+        for slug in course['lessons']:
+            issue = next(p for p in manifest['pages'] if p['slug'] == slug)
+            week = issue['readingWeek']
+            self.assertEqual(datetime.date.fromisoformat(week['from']).weekday(), 0)
+            self.assertEqual((datetime.date.fromisoformat(week['through']) -
+                              datetime.date.fromisoformat(week['from'])).days, 6)
+            self.assertLessEqual(week['from'], review['checkedAt'])
+            window = issue.get('publicationWindow', week)
+            text = (ROOT / issue['source']).read_text()
+            self.assertEqual(len(issue['papers']), 5)
+            for paper in issue['papers']:
+                self.assertLessEqual(window['from'], paper['published'])
+                self.assertLessEqual(paper['published'], window['through'])
+                self.assertLessEqual(paper['published'], paper['verified'])
+                self.assertLessEqual(paper['verified'], review['checkedAt'])
+                self.assertRegex(paper['url'], r'^https://arxiv.org/abs/26(?:11|12)\.\d{5}v1$')
+                for field in ('title', 'url', 'published', 'summary'):
+                    self.assertIn(paper[field], text)
+                record = next(r for r in review['papers'] if r['url'] == paper['url'])
+                self.assertEqual(record['title'], paper['title'])
+                self.assertEqual(record['published'], paper['published'])
+                self.assertRegex(record['sha256'], r'^[a-f0-9]{64}$')
+                self.assertGreater(record['characters'], 20000)
+                urls.append(paper['url'])
+            self.assertEqual(len(re.findall(r'^\d+\. \*\*\[', text, re.M)), 5)
+            self.assertNotIn('## ', text)
+            self.assertNotIn('| ---', text)
+            self.assertNotIn('**Main finding.', text)
+            self.assertNotIn('practice', issue)
+        self.assertEqual(len(set(urls)), 5 * len(course['lessons']))
+        self.assertEqual(len(review['papers']), len(urls))
+        overview = next(p for p in manifest['pages'] if p['slug'] == course['overview'])
+        self.assertEqual((ROOT / overview['source']).read_text().split('\n\n')[1], course['description'])
+        self.assertEqual(len(overview['aliases']), 16)
 
     def test_basics_is_illustrated_reading_and_other_courses_keep_practice(self):
         import hashlib
@@ -58,7 +63,7 @@ class CoursePublicationTests(unittest.TestCase):
         provenance = json.loads((ROOT / 'assets/basics/images.json').read_text())
         self.assertEqual(len(provenance['images']), 10)
         lessons = [p for p in manifest['pages'] if p.get('lesson')]
-        self.assertEqual(len(lessons), 43)
+        self.assertEqual(len(lessons), sum(len(c['lessons']) for c in manifest['courses']))
         for page in lessons:
             text = (ROOT / page['source']).read_text()
             if page.get('papers'):

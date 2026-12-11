@@ -49,6 +49,10 @@ The reference [semester exercises](../../labs/semester.py) use Python’s standa
 
 The [separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/) supplies structured-state kinematic activities. Each week links a relevant comparison. Its editor does not execute the Python reference learner or establish full robot physics. Existing feedback, recovery, planning and workcell labs remain available, and saved browser drafts are preserved.
 
+## Sensor-fusion extension
+
+The standard-library [paired sensing exercise](../../labs/sensor_fusion.py) connects the two semesters: Intermediate derives the effect of shared error on averaging; Advanced derives covariance-aware weights and tests statistical consistency. It compares independence assumptions, correlated Gaussian noise, fixed bias and a supplied correction on identical synthetic trials. No robot, camera, PyTorch environment or model download is required. Outputs preserve assumptions, source identity and all scalar errors, and existing result paths are refused.
+
 ## Assessment
 
 A suggested weighting is 40% weekly calculations, code and reasoning; 20% the week-8 baseline project; 30% the final comparison bundle; and 10% the final explanation and peer reproduction. Teachers can adapt the weighting. There is no accredited certificate or automated mastery claim.

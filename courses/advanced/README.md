@@ -68,6 +68,10 @@ PPO/SAC optimize dense reward on a fully observed one-dimensional finite-horizon
 
 A robot or large-model extension needs its own dataset/model/license revisions, controller/sensor contracts, resource requirements and independently executed evaluation. A design document is not a reproduced result. Keep the provided initial-policy controls distinct from additional matched baselines you implement.
 
+## Sensor-fusion extension
+
+The standard-library [paired sensing exercise](../../labs/sensor_fusion.py) connects the two semesters: Intermediate derives the effect of shared error on averaging; Advanced derives covariance-aware weights and tests statistical consistency. It compares independence assumptions, correlated Gaussian noise, fixed bias and a supplied correction on identical synthetic trials. No robot, camera, PyTorch environment or model download is required. Outputs preserve assumptions, source identity and all scalar errors, and existing result paths are refused.
+
 ## Assessment and milestones
 
 - Derivation and numerical-check portfolio: 20%. State assumptions and verify gradients/Jacobians where applicable.
