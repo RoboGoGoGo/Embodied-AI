@@ -2,6 +2,8 @@
 
 Four courses connect first robot concepts to experimental practice and critical paper reading. The source material for the RoboGoGoGo Learning Center lives in this repository.
 
+**Practice.** Try a policy evaluation exercise. Suppose two controllers each succeed on eight of ten identical starting conditions. One fixes two previous failures but loses two earlier successes. Which four trials would you replay, and what evidence would help distinguish a changed grasp from a changed reset?
+
 ## [Embodied AI Basics](courses/basics/README.md)
 
 10 lessons · Beginner. Learn robot sensing, control, learning, planning and evaluation through illustrated lessons, explanatory diagrams, worked calculations, annotated Python and answer guides.
