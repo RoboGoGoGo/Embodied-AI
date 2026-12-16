@@ -82,6 +82,22 @@ If an action gives immediate reward 0.2 and leads deterministically to a state w
 
 *Worked-example figure: The four authored reward contributions at discount 0.9 are minus 1, minus 0.9, minus 0.81 and plus 7.29, summing to 4.58.*
 
+### Count practice and reset help
+
+Suppose a robot has to put a toy tiger in a drawer. Once it succeeds, the toy is inside. Who puts it back for the next attempt? A policy that learns the reverse task can create more opportunities to practice the forward task.
+
+In [ARIEL, Sections 4 and 5.1 and Table 1](https://proceedings.mlr.press/v205/walke23a/walke23a.pdf), the robot started from scripted experience on other tasks. A vision system supplied rewards. For the drawer task it received no target demonstration. People still intervened to reset the scene roughly every 20 to 30 trials.
+
+| Training completed | Successful placements in ten fresh tests |
+| --- | --- |
+| Offline training only | 2 |
+| 100 practice trials | 4 |
+| 600 practice trials | 9 |
+
+**Check your estimate.** If the reported reset frequency held for 600 trials, how many external resets would you budget? Dividing 600 by 30 and by 20 gives roughly 20 to 30 resets. This estimate describes the support needed during practice. The final success rate is 9/10, since only ten tests measured the final policy.
+
+The same paper reports 10/10 on ring insertion after 100 trials. That task received about 40 teleoperated demonstrations. Can we credit those demonstrations for faster learning? The task also changed. To isolate their contribution, compare two groups learning the same task with the same reset help and practice budget.
+
 ## Read the code
 
 These Python examples are self-contained. Trace the supplied inputs before comparing the expected output; the separate CPU lab provides the complete reference exercise.

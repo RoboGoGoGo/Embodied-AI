@@ -63,6 +63,25 @@ A native extension should pick two explicitly supported bodies, keep task defini
 
 *Reference figure: Read its axes and scope label. The underlying executed values and source hash are retained in the repository’s figure data.*
 
+## Separate first grasps from recovery
+
+A stacking policy can finish more towers even as it succeeds less often on the first grasp. [Tables A4 and A5 of RobotDLSS](https://arxiv.org/pdf/2612.14021v2) compare training images for the same simulated trajectories. Each block task uses 1,000 demonstrations. Actions, model architecture and training steps stay fixed. The reference renderer also receives photographs of the physical robot and workspace.
+
+| Training images | Towers on first grasp | Towers after a miss | Total towers |
+| --- | ---: | ---: | ---: |
+| Texture swap | 18/30 | 1/11 | 19/30 |
+| Reference rendering | 14/30 | 9/15 | 23/30 |
+
+**Reconstruct the result.** Each policy had 30 physical trials. The recovery column includes only trials in which that policy missed a grasp. Multiply the frequency of a miss by the conditional recovery rate to express recovered towers per scheduled trial.
+
+$$
+\frac{14}{30}+\frac{15}{30}\frac{9}{15}=\frac{23}{30}.
+$$
+
+The reference condition lost four first-grasp completions and gained eight recoveries. Adding 14/30 directly to 9/15 would give a probability above one. Even the correct decomposition leaves a question open. The two policies produced their own misses, so they may have faced different recovery states.
+
+**Design a control.** Save a set of post-miss scenes and test both policies from each scene with equivalent observation histories. Report this recovery comparison separately from end-to-end success. A policy that avoids most misses could still be poor at recovering from one.
+
 ## Separate retargeting feasibility from execution time
 
 Motion retargeting makes the action contract concrete. For a planar two-link target arm with lengths $l_1,l_2$ and aligned base coordinates, a desired hand point $(x,y)$ gives

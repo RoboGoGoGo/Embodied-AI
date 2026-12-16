@@ -102,6 +102,22 @@ Compare A with C to study the examples while holding sensing fixed. Compare C wi
 
 Keep the task, test layouts and evaluation rule comparable. If testing starts with a peg already grasped, the result concerns insertion; it does not also show that the robot can find and pick up the peg. [FINEST](https://arxiv.org/abs/2612.04960v1) provides a recent research example of separating demonstration behavior from execution-time sensing. The table above stands on its own without reading the paper.
 
+### Same score, different failures
+
+A robot has ten chances to put a cup on a tray. You save each starting layout and run both the old and the new controller on it. Both score 8 out of 10. Did the update change anything?
+
+| Starting layouts | Old controller | New controller |
+| --- | --- | --- |
+| 1 to 6 | Succeeds | Succeeds |
+| 7 and 8 | Misses | Succeeds |
+| 9 and 10 | Succeeds | Misses |
+
+**Pick four layouts to replay before reading on.** Which ones could teach you what changed?
+
+Start with layouts 7 to 10 and compare the two runs for each. The update fixed two misses and introduced two others. Check the first frame for a shifted cup, then watch where the fingers close. If the cup started closer to the robot on the second run, a change in the reset could explain the gain. Matching the layout number is only useful if the scene really was restored.
+
+These are invented trials. [Intermediate week 15](../intermediate/15-evaluate-robot-learning.md#compare-the-same-layouts) applies the same idea to a published robot experiment.
+
 ## Read the code
 
 These short Python examples are explained on the page. Their inputs and outputs are provided, so you can follow them without running anything.

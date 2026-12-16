@@ -72,6 +72,21 @@ For a separate dataset of ten scheduled attempts with six successes, two task fa
 
 *Worked-example figure: Five successes in eight authored independent trials give an approximate Wilson interval from 0.306 to 0.863 under the stated binomial model.*
 
+### Compare the same layouts
+
+In [RobotDLSS, Appendix C.2](https://arxiv.org/pdf/2612.14021v2), two pick-and-place policies learned from the same simulated episodes with different training images. The authors ran both on each of 30 physical layouts. Reconstruct each success rate from the paired outcomes.
+
+| Outcome on a layout | Layouts |
+| --- | ---: |
+| Both policies succeeded | 12 |
+| Only the policy trained on re-rendered images succeeded | 7 |
+| Only the original policy succeeded | 2 |
+| Both failed | 9 |
+
+**Which counts determine the improvement?** The shared successes contribute equally to both totals. Success rose from (12 + 2)/30 to (12 + 7)/30. Subtracting gives (7 − 2)/30, or 16.7 percentage points. The policies disagreed on nine layouts, even though the net gain was only five.
+
+**Try changing the test mix.** The banana accounted for five layouts, with five successes after re-rendering and one before. Without those layouts the rates are 14/25 and 13/25, a difference of four percentage points. Keep the full result and show this calculation alongside it. It tells us how much the measured gain depends on one object. A separate interval for each policy would lose the information about which layouts changed outcome.
+
 ## Read the code
 
 These Python examples are self-contained. Trace the supplied inputs before comparing the expected output; the separate CPU lab provides the complete reference exercise.

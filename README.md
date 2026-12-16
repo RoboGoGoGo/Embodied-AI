@@ -24,7 +24,7 @@ Prerequisites: Complete Intermediate; linear algebra, multivariable calculus, pr
 
 ## [Embodied AI Paper Reading](courses/paper-reading/README.md)
 
-Weekly reading · Five recent papers per entry, with one paragraph summarizing each paper. The latest selection is 7–13 December 2026; the previous week remains available.
+Weekly reading · Five recent papers per entry, with one paragraph summarizing each paper. The [14–20 December selection](courses/paper-reading/03-week-of-2026-12-14.md) asks how to tell what changed when a robot improves. Earlier weeks remain available.
 
 Prerequisites: Read directly; other courses provide optional technical background.
 

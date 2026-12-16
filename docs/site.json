@@ -95,13 +95,14 @@
       "overview": "book/embodied-ai-paper-reading",
       "lessons": [
         "book/embodied-ai-paper-reading/01-week-of-2026-11-30",
-        "book/embodied-ai-paper-reading/02-week-of-2026-12-07"
+        "book/embodied-ai-paper-reading/02-week-of-2026-12-07",
+        "book/embodied-ai-paper-reading/03-week-of-2026-12-14"
       ],
       "status": "Weekly reading notes",
       "readingWindow": {
         "from": "2026-11-30",
-        "through": "2026-12-07",
-        "checkedAt": "2026-12-07"
+        "through": "2026-12-14",
+        "checkedAt": "2026-12-16"
       },
       "papersPerWeek": 5,
       "subtitle": "Five Papers Each Week",
@@ -175,7 +176,7 @@
     {
       "slug": "book/embodied-ai-basics/08-measuring-robot-learning",
       "title": "8. Measuring Robot Learning",
-      "description": "Read success rates and distinguish pooled from condition-level results.",
+      "description": "Compare two controllers on the same starting layouts and find the failures hidden by a pooled success rate.",
       "group": "book",
       "source": "courses/basics/08-measuring-robot-learning.md",
       "course": "embodied-ai-basics",
@@ -334,7 +335,7 @@
     {
       "slug": "book/embodied-ai-intermediate/10-teach-using-rewards",
       "title": "10. Teach a Robot Using Rewards",
-      "description": "Define a robot reinforcement-learning problem through states, observations, policies, returns and value.",
+      "description": "Define rewards and returns, then separate task demonstrations, repeated practice and help resetting the scene.",
       "group": "book",
       "source": "courses/intermediate/10-teach-using-rewards.md",
       "course": "embodied-ai-intermediate",
@@ -410,7 +411,7 @@
     {
       "slug": "book/embodied-ai-intermediate/15-evaluate-robot-learning",
       "title": "15. Find Out Whether the Robot Actually Learned",
-      "description": "Use independent evidence, uncertainty, matched comparisons and clear denominators to evaluate robot learning.",
+      "description": "Use matched trials, uncertainty intervals and separate denominators to understand gains and regressions in robot policies.",
       "group": "book",
       "source": "courses/intermediate/15-evaluate-robot-learning.md",
       "course": "embodied-ai-intermediate",
@@ -612,7 +613,7 @@
     {
       "slug": "book/embodied-ai-advanced/13-transfer-between-robots",
       "title": "13. Transfer Skills Across Robots and Environments",
-      "description": "Declare embodiment changes, adaptation budgets and target exposure before claiming transfer.",
+      "description": "Distinguish appearance changes from motion changes and separate first-grasp success from recovery during transfer.",
       "group": "book",
       "source": "courses/advanced/13-transfer-between-robots.md",
       "course": "embodied-ai-advanced",
@@ -628,7 +629,7 @@
     {
       "slug": "book/embodied-ai-advanced/14-retain-skills-while-learning",
       "title": "14. Retain Skills While Learning New Ones",
-      "description": "Measure interference and retention, then compare replay with declared memory and optimization costs.",
+      "description": "Track forgetting across training stages and test which stored examples help retain earlier actions.",
       "group": "book",
       "source": "courses/advanced/14-retain-skills-while-learning.md",
       "course": "embodied-ai-advanced",
@@ -839,6 +840,70 @@
           "status": "arXiv preprint",
           "verified": "2026-12-07",
           "summary": "This review treats touch as information created through interaction: pressing, sliding or changing contact alters both the object and the sensing interface. It connects sensing technology and contact mechanics to observability, active inference, learned representations and predictive models. Its useful distinctions include transferable representations versus transferable control policies, sensory prediction versus physically useful reasoning, and transfer between sensor instances versus transfer across sensing technologies. A visually similar tactile image need not imply the same mechanics, while a force or deformation observation can remain ambiguous without a suitable action history. The proposed taxonomy and evaluation protocol therefore ask which physical quantities become identifiable, under which probes, and whether prediction improves closed-loop manipulation. This is a conceptual synthesis and proposed protocol, not a new controlled robot-performance result or a completed quantitative meta-analysis. Its stated evidence and bibliography limitations matter when using its broad conclusions. For the courses, it provides a recent connection from sensor uncertainty to choosing informative actions and evaluating contact-aware models."
+        }
+      ]
+    },
+    {
+      "slug": "book/embodied-ai-paper-reading/03-week-of-2026-12-14",
+      "title": "Paper Reading · 14–20 December 2026",
+      "description": "Five papers on simulated training images, transfer, language shortcuts, visual navigation and reusable robot skills.",
+      "group": "book",
+      "source": "courses/paper-reading/03-week-of-2026-12-14.md",
+      "course": "embodied-ai-paper-reading",
+      "lesson": 3,
+      "readingWeek": {
+        "from": "2026-12-14",
+        "through": "2026-12-20"
+      },
+      "publicationWindow": {
+        "from": "2026-12-07",
+        "through": "2026-12-14"
+      },
+      "papers": [
+        {
+          "title": "RobotDLSS: Sim-to-Real Rendering from Reference Images",
+          "url": "https://arxiv.org/abs/2612.14021v2",
+          "published": "2026-12-08",
+          "version": "v2",
+          "status": "arXiv preprint",
+          "verified": "2026-12-16",
+          "summary": "Could the same motions teach different behavior if the training images changed? RobotDLSS uses reference photos to render simulated scenes. The authors kept the block demonstrations, actions and training steps fixed. On a physical stacking task, the policy trained with texture swaps completed 18 towers on the first grasp and one after a miss. With reference rendering, the policy completed 14 on the first grasp and nine after a miss. Each policy had 30 trials. The higher total therefore came from recovery, even as first-grasp completions fell. The policies encountered different misses. To compare recovery from the same error, what would you need to restore before each trial?"
+        },
+        {
+          "title": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
+          "url": "https://arxiv.org/abs/2612.21930v1",
+          "published": "2026-12-14",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-16",
+          "summary": "InSpatio-R2S2R builds a simulated workspace from real observations and generates pick-and-place demonstrations. Table 5 holds the training volume at 4,400 trajectories for 22 objects. With the same expert, varying appearance and physical properties in addition to poses raised success under changed lighting on hardware from 40.9% to 88.6%. With the full variation in place, refining the expert raised success on unfamiliar objects from 47.5% to 80.0%. The two comparisons answer different questions. The first changes several properties together, while the second changes how the robot approaches and moves the object. Neither test tells us what happens when unfamiliar objects and unfamiliar lighting occur together."
+        },
+        {
+          "title": "Beyond Task Success in Language-Conditioned Robotics",
+          "url": "https://arxiv.org/abs/2612.18169v1",
+          "published": "2026-12-11",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-16",
+          "summary": "If changing the word “red” changes a robot’s reach, has the robot learned to recognize color? The authors kept the image fixed and changed words in the instruction. Two policies shifted their predicted actions toward motions associated with the substituted word. In a second training set, red and blue objects shared recorded motions. The effect of swapping color words then nearly vanished. A separate study found that two cost functions could rank motions similarly yet lead a controller to take different actions because the numerical gaps between costs mattered. The grasping study used a single object at a time. What additional test would show whether a robot can choose the requested object from several candidates?"
+        },
+        {
+          "title": "C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots",
+          "url": "https://arxiv.org/abs/2612.13812v1",
+          "published": "2026-12-08",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-16",
+          "summary": "A wheeled robot receives a photograph of its destination. If the goal is hard to locate, driving toward a guessed position may waste time, but moving can also bring useful landmarks into view. C-WARP estimates how reliable its current goal location is and chooses between gathering information and approaching the goal. In the physical comparison with SLING, both methods succeeded on four of five outdoor drives and all five indoor drives. Mean indoor completion time fell from 70.2 to 59.2 seconds with C-WARP. Table 3 averages time over successful drives. Before comparing outdoor times, decide how you would account for a drive that never reached the goal."
+        },
+        {
+          "title": "R²SI: Recursive Robot Self-Improvement for Generalizable Embodied Agents",
+          "url": "https://arxiv.org/abs/2612.11024v1",
+          "published": "2026-12-07",
+          "version": "v1",
+          "status": "arXiv preprint",
+          "verified": "2026-12-16",
+          "summary": "R²SI revises shared instructions and tools after examining earlier episodes. To see what transferred, the authors adapted the initial and revised versions to the same single-arm interface in a simulated kitchen. They disabled demonstration retrieval and the reactive policy model for both. Across ten equally weighted tasks, mean success rose from 62% to 72%. Opening a drawer got worse, while the simplest transport and activation group stayed at 100%. The comparison tests whether the revised instructions and tools travel together after adaptation. To tell which helped, consider two more combinations, each pairing one revised component with the original version of the other."
         }
       ]
     }

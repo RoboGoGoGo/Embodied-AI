@@ -67,6 +67,22 @@ Continual learning is relevant to general robot intelligence, but retaining two 
 
 *Reference figure: Read its axes and scope label. The underlying executed values and source hash are retained in the repository’s figure data.*
 
+## Choose which examples to replay
+
+Two tasks start with reaching for a bowl. One ends at the stove and the other at a drawer. A frame from the shared approach can resemble a new observation without teaching the learner which turn to take. Where would you spend a limited replay budget?
+
+The method in [Memory Anchors, Figure 5 and Table 2](https://arxiv.org/pdf/2608.26545v1) uses the previous policy to identify new examples where similar observations call for different actions. It retrieves nearby earlier examples for rehearsal. On LIBERO-Goal, the authors report the following mean negative backward transfer, a measure of how earlier performance drops as later tasks are learned.
+
+| Replay selection | Mean forgetting, lower is better |
+| --- | ---: |
+| Random | 0.18 |
+| Nearby examples without the disagreement test | 0.13 |
+| Nearby examples with the disagreement test | 0.11 |
+
+**Which comparison tests the disagreement rule?** The full method improves on random selection by 0.07. Removing only the disagreement test changes the mean by 0.02. The latter contrast is the relevant one for that rule. The table alone cannot establish that every task order benefits.
+
+**Try a counterexample.** A task scores 0.9 immediately after training, then 0.5 and 0.9 at the next two checkpoints. The final forgetting measure above is zero. The mean drop relative to acquisition across those later checks is (0.4 + 0)/2 = 0.2. If the robot has to serve users between updates, which number would you want to see?
+
 ## Reference observation
 
 The retained source and target errors show the consequences of two adaptation paths. Read both outcomes and the example budget together. A replay benefit under unequal examples motivates the equal-example control; it does not replace that control.

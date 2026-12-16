@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "checkedAt": "2026-12-07",
-  "scope": "Two weekly selections of five recent papers each. Primary metadata, selected main methods/results/limitations and implementation passages reviewed; no independent replication or exhaustive full-paper reading claim.",
+  "checkedAt": "2026-12-16",
+  "scope": "Five recent papers per week. Primary metadata and selected passages from the methods, experiments and limitations were checked. Results are author-reported.",
   "papers": [
     {
       "title": "SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation",
@@ -122,6 +122,71 @@
       "version": "v1",
       "evidence": "Physical observability; sensing quality; multimodal inference; evidence protocol; scope limitations and conclusion.",
       "readingWeek": "2026-12-07"
+    },
+    {
+      "title": "RobotDLSS: Sim-to-Real Rendering from Reference Images",
+      "url": "https://arxiv.org/abs/2612.14021v2",
+      "published": "2026-12-08",
+      "version": "v2",
+      "arxiv": "2612.14021",
+      "fullTextUrl": "https://arxiv.org/pdf/2612.14021v2",
+      "sha256": "21395e5c1fdba8addf22eb05551670d4ad5e2c8645d4fd2ef0b66fed0ee3ad52",
+      "characters": 101749,
+      "pages": 25,
+      "evidence": "Section 4.2, Appendix C.1, Tables A4 and A5. Version 2 was posted on 10 December.",
+      "readingWeek": "2026-12-14"
+    },
+    {
+      "title": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
+      "url": "https://arxiv.org/abs/2612.21930v1",
+      "published": "2026-12-14",
+      "version": "v1",
+      "arxiv": "2612.21930",
+      "fullTextUrl": "https://arxiv.org/pdf/2612.21930v1",
+      "sha256": "21da913539fb1b789f38434a2690457f18a3499f41f82576e1133ae58af1ef09",
+      "characters": 112429,
+      "pages": 31,
+      "evidence": "Sections 3.3 and 4.6, Table 5, Appendix D.",
+      "readingWeek": "2026-12-14"
+    },
+    {
+      "title": "Beyond Task Success in Language-Conditioned Robotics",
+      "url": "https://arxiv.org/abs/2612.18169v1",
+      "published": "2026-12-11",
+      "version": "v1",
+      "arxiv": "2612.18169",
+      "fullTextUrl": "https://arxiv.org/pdf/2612.18169v1",
+      "sha256": "df4b77b0b2fd524c10ae3d90b56ad3bf4034aa7c3e30819258aecc9705510ee6",
+      "characters": 25749,
+      "pages": 8,
+      "evidence": "Sections 2.1–2.2 and 5, Table 1.",
+      "readingWeek": "2026-12-14"
+    },
+    {
+      "title": "C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots",
+      "url": "https://arxiv.org/abs/2612.13812v1",
+      "published": "2026-12-08",
+      "version": "v1",
+      "arxiv": "2612.13812",
+      "fullTextUrl": "https://arxiv.org/pdf/2612.13812v1",
+      "sha256": "e69d246188610a747629d3051a134588f34d11ed4fa8b6dc89785fcdfc3cdd63",
+      "characters": 131918,
+      "pages": 30,
+      "evidence": "Sections 4.4–4.6, Tables 2 and 3, limitations.",
+      "readingWeek": "2026-12-14"
+    },
+    {
+      "title": "R²SI: Recursive Robot Self-Improvement for Generalizable Embodied Agents",
+      "url": "https://arxiv.org/abs/2612.11024v1",
+      "published": "2026-12-07",
+      "version": "v1",
+      "arxiv": "2612.11024",
+      "fullTextUrl": "https://arxiv.org/pdf/2612.11024v1",
+      "sha256": "286b5a974afe930e32d85bf09ad8acd2c98fa1906f99db5e7a7366e2b4858255",
+      "characters": 58926,
+      "pages": 15,
+      "evidence": "Sections 5.4–5.5 and Table 4.",
+      "readingWeek": "2026-12-14"
     }
   ],
   "weeks": [
@@ -132,6 +197,10 @@
     {
       "from": "2026-12-07",
       "through": "2026-12-13"
+    },
+    {
+      "from": "2026-12-14",
+      "through": "2026-12-20"
     }
   ]
 }

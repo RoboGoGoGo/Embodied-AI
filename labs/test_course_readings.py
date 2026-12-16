@@ -31,10 +31,16 @@ class CoursePublicationTests(unittest.TestCase):
                 self.assertLessEqual(paper['published'], window['through'])
                 self.assertLessEqual(paper['published'], paper['verified'])
                 self.assertLessEqual(paper['verified'], review['checkedAt'])
-                self.assertRegex(paper['url'], r'^https://arxiv.org/abs/26(?:11|12)\.\d{5}v1$')
+                self.assertRegex(paper['version'], r'^v[1-9]\d*$')
+                month = paper['published'][2:7].replace('-', '')
+                self.assertRegex(paper['url'], rf"^https://arxiv\.org/abs/{month}\.\d{{5}}{paper['version']}$")
                 for field in ('title', 'url', 'published', 'summary'):
                     self.assertIn(paper[field], text)
                 record = next(r for r in review['papers'] if r['url'] == paper['url'])
+                self.assertEqual(record['version'], paper['version'])
+                self.assertIn(record['fullTextUrl'], [
+                    paper['url'].replace('/abs/', path) for path in ('/pdf/', '/html/')
+                ])
                 self.assertEqual(record['title'], paper['title'])
                 self.assertEqual(record['published'], paper['published'])
                 self.assertRegex(record['sha256'], r'^[a-f0-9]{64}$')
