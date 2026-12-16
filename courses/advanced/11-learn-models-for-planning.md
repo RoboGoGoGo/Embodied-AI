@@ -122,9 +122,7 @@ The command refuses an existing output or checkpoint path. Choose a new name for
 
 ## Browser experiment
 
-[Open the separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=clearance). Use a hand-written program to illustrate the lesson’s information, action or evaluation question. Freeze the program before comparing the three declared starts, then export code and traces. Explain which assumptions differ from the Python experiment.
-
-The browser is a deterministic kinematic teaching analogy. It does not run PyTorch, train the neural candidates, perform image perception or reproduce native robot physics. Keep browser results in a separate evidence table.
+[Open the conveyor challenge](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=conveyor). Fit constant-position and constant-velocity predictors using only pre-grasp observations. Roll each forward by three decisions. Compare position error against the trace, then use each predictor to schedule closure. Explain a case where the better prediction still fails the relative-speed check.
 
 ## Check your understanding
 

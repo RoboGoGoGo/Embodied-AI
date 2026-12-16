@@ -132,9 +132,7 @@ The command refuses an existing output or checkpoint path. Choose a new name for
 
 ## Browser experiment
 
-[Open the separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=variation). Use a hand-written program to illustrate the lesson’s information, action or evaluation question. Freeze the program before comparing the three declared starts, then export code and traces. Explain which assumptions differ from the Python experiment.
-
-The browser is a deterministic kinematic teaching analogy. It does not run PyTorch, train the neural candidates, perform image perception or reproduce native robot physics. Keep browser results in a separate evidence table.
+[Open the fragile cargo challenge](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=freight). Compare two frozen programs on the same nine seeds. Separate successful pickups from completed deliveries. Record the number of tuning runs, failed scenes, travel distance and simulated time. Identify a regression even if mean success rises, or state when none occurred. Explain what else would establish that the revision procedure itself improved.
 
 ## Check your understanding
 

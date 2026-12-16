@@ -118,9 +118,7 @@ The command refuses an existing output or checkpoint path. Choose a new name for
 
 ## Browser experiment
 
-[Open the separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=transfer). Use a hand-written program to illustrate the lesson’s information, action or evaluation question. Freeze the program before comparing the three declared starts, then export code and traces. Explain which assumptions differ from the Python experiment.
-
-The browser is a deterministic kinematic teaching analogy. It does not run PyTorch, train the neural candidates, perform image perception or reproduce native robot physics. Keep browser results in a separate evidence table.
+[Open the gate planning challenge](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=gates). Construct a route from the gate bounds. Compare replay of a velocity sequence from seed 1 with feedback that recomputes the next target from the current scene. Measure clearance at both gates and show where the open-loop sequence first deviates. Keep the same velocity and acceleration limits.
 
 ## Check your understanding
 

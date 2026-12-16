@@ -144,9 +144,7 @@ Before running, write a prediction. Then inspect the JSON result, change one dec
 
 ## Browser experiment
 
-[Open the separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=variation). Freeze two programs before the checks, export all seed outcomes and state what these deterministic cases can and cannot establish statistically.
-
-The browser provides a separate deterministic kinematic analogy with structured state, swept hand/carried-block checks and seeded starts. It does not execute the Python learner, perform camera perception or simulate full robot dynamics. Keep its outcomes separate from the CPU learning records.
+[Open the conveyor challenge](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=conveyor). Save two controller versions, one with and one without speed matching. Run the same nine seeds and join the exported trials by seed. Count gains, losses, shared successes and shared failures. Report completion time on the shared successes and keep every missed pickup in the overall rate.
 
 ## Check your understanding
 

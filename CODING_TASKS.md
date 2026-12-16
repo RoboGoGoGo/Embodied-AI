@@ -107,6 +107,19 @@ export uses `roboscenario-program-v1` with declared objects, goals and bounded
 steps. Native execution then applies the simulator's own controllers and
 physical task checks. Retain that result separately from the browser result.
 
+## Velocity control challenges
+
+The [robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=braking) adds four programming problems. Each decision lasts 100 ms of simulated time. A new velocity request takes time to reach. Stepping slowly in the editor gives you more time to inspect the state without changing the dynamics.
+
+| Challenge | Implement | Inspect |
+| --- | --- | --- |
+| [Brake](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=braking) | A damped three-axis controller | Peak overshoot and four consecutive settled samples |
+| [Intercept](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=conveyor) | A belt velocity estimate and a timed grasp | Relative speed and distance when closing |
+| [Route](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=gates) | A path through both gate openings | Clearance for the entire carried cube |
+| [Deliver](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=freight) | A controller for a moving fragile load | Grip margin, acceleration and landing speed |
+
+For the first three, return `[vx, vy, vz, grip]` in metres per second with grip 0 or 1. Delivery adds a fifth entry for squeeze in newtons per finger. Use the API panel for the contact equations. Try the starter and trace the first failure before loading a reference. Write at least one alternative and compare on the same seeds. The reference is a working controller, with no claim of optimality.
+
 ## Keep evidence with the code
 
 Use **Download code** and **Download results** to retain your policy, settings,

@@ -60,7 +60,7 @@ For a PPO actor inspection from an artifact you generated yourself, run this fro
 python -c 'import sys,torch; sys.path.insert(0,"labs"); import graduate as g; c=torch.load("runs/graduate/ppo-seed-0.pt",map_location="cpu",weights_only=True); a=g.Actor(); a.load_state_dict(c["models"]["actor"]); print(g.evaluate(a))'
 ```
 
-The original standard-library labs and browser workbench remain independent. The browser experiments illustrate kinematic/programming questions and do not execute the Python learners. Separate browser, CPU synthetic, native-simulator and physical-robot evidence in every report.
+The original standard-library labs and browser workbench remain independent. The browser experiments include velocity tracking, constrained routing and grip-force control and do not execute the Python learners. Separate browser, CPU synthetic, native-simulator and physical-robot evidence in every report.
 
 ## Evidence and resource boundaries
 

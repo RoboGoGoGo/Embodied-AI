@@ -47,7 +47,7 @@ Keep a notation sheet: s is model state; o is available observation; a is a decl
 
 The reference [semester exercises](../../labs/semester.py) use Python’s standard library. Select `--week 1` through `--week 16`. The `--seed` argument controls the single-run policy-gradient trace and exported Q candidate; multi-seed studies deliberately use seeds 0–7, and configuration groups use their listed seeds. Use `--output` to preserve a JSON record containing the source hash, seed and result. Weeks 8–9 fit small predictors, week 11 updates Q tables and week 12 trains a Gaussian policy using sampled rewards. These are actual updates in explicitly small teaching models, not native manipulation or image-perception results.
 
-The [separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/) supplies structured-state kinematic activities. Each week links a relevant comparison. Its editor does not execute the Python reference learner or establish full robot physics. Existing feedback, recovery, planning and workcell labs remain available, and saved browser drafts are preserved.
+The [separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/) includes waypoint exercises and timed feedback control with moving objects. Each week links a relevant comparison. Its editor does not execute the Python reference learner or establish full robot physics. Existing feedback, recovery, planning and workcell labs remain available, and saved browser drafts are preserved.
 
 ## Sensor-fusion extension
 

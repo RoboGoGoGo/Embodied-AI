@@ -129,9 +129,7 @@ Before running, write a prediction. Then inspect the JSON result, change one dec
 
 ## Browser experiment
 
-[Open the separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach). Specify how a bounded robot command would differ from the Gaussian teaching action; inspect the browser’s waypoint contract without calling it a trained policy.
-
-The browser provides a separate deterministic kinematic analogy with structured state, swept hand/carried-block checks and seeded starts. It does not execute the Python learner, perform camera perception or simulate full robot dynamics. Keep its outcomes separate from the CPU learning records.
+[Open the conveyor challenge](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=conveyor). Estimate part velocity from two samples 0.1 s apart. Write a continuous tracking command with a discrete close decision. Compare position feedback alone with a controller that adds the estimated belt velocity. Report relative speed at closure and missed grasps on each seed. The browser controller is hand-written. Keep the Gaussian policy experiment separate.
 
 ## Check your understanding
 

@@ -128,9 +128,7 @@ Before running, write a prediction. Then inspect the JSON result, change one dec
 
 ## Browser experiment
 
-[Open the separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=clearance). Predict block clearance, freeze candidate heights and inspect actual teaching-world outcomes; keep geometric checks separate from the scalar response-fitting exercise.
-
-The browser provides a separate deterministic kinematic analogy with structured state, swept hand/carried-block checks and seeded starts. It does not execute the Python learner, perform camera perception or simulate full robot dynamics. Keep its outcomes separate from the CPU learning records.
+[Open the gate planning challenge](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=gates). Read the obstacle bounds. For each gate compute the interval of y coordinates that can admit a cube with half-width 25 mm. Predict the first contact of a straight-line carry. Implement a route with approach and exit points, then test the same algorithm after the openings move.
 
 ## Check your understanding
 

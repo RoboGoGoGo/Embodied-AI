@@ -117,9 +117,7 @@ Before running, write a prediction. Then inspect the JSON result, change one dec
 
 ## Browser experiment
 
-[Open the separate robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach). Compare two waypoint spacings or action budgets while keeping starts fixed; distinguish the kinematic teaching steps from the separate velocity-integrator lab.
-
-The browser provides a separate deterministic kinematic analogy with structured state, swept hand/carried-block checks and seeded starts. It does not execute the Python learner, perform camera perception or simulate full robot dynamics. Keep its outcomes separate from the CPU learning records.
+[Open the braking challenge](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=braking). Set a target 12 cm above the cube. Start with a proportional controller on all three axes. Add a velocity term and compare the first crossing and the time required to hold still. Report the largest overshoot per axis. At 0.30 m/s and 1.55 m/s², even ideal braking takes about 29 mm. Check that estimate against a trace.
 
 ## Check your understanding
 

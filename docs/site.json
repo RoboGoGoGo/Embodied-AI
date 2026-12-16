@@ -298,8 +298,8 @@
       "course": "embodied-ai-intermediate",
       "lesson": 7,
       "practice": {
-        "mission": "reach",
-        "focus": "Compare two waypoint spacings or action budgets while keeping starts fixed; distinguish the kinematic teaching steps from the separate velocity-integrator lab."
+        "mission": "braking",
+        "focus": "Compare proportional control against velocity damping and measure overshoot and settling time."
       }
     },
     {
@@ -370,8 +370,8 @@
       "course": "embodied-ai-intermediate",
       "lesson": 12,
       "practice": {
-        "mission": "reach",
-        "focus": "Specify how a bounded robot command would differ from the Gaussian teaching action; inspect the browser’s waypoint contract without calling it a trained policy."
+        "mission": "conveyor",
+        "focus": "Track a moving part under a speed limit, then compare position feedback with velocity feedforward."
       }
     },
     {
@@ -383,8 +383,8 @@
       "course": "embodied-ai-intermediate",
       "lesson": 13,
       "practice": {
-        "mission": "clearance",
-        "focus": "Predict block clearance, freeze candidate heights and inspect actual teaching-world outcomes; keep geometric checks separate from the scalar response-fitting exercise."
+        "mission": "gates",
+        "focus": "Predict the swept path of a carried cube and select a route through two changing gates."
       },
       "aliases": [
         "04-system-identification"
@@ -417,8 +417,8 @@
       "course": "embodied-ai-intermediate",
       "lesson": 15,
       "practice": {
-        "mission": "variation",
-        "focus": "Freeze two programs before the checks, export all seed outcomes and state what these deterministic cases can and cannot establish statistically."
+        "mission": "conveyor",
+        "focus": "Compare two frozen intercept policies on matched conveyor starts and count the trials where their outcomes disagree."
       },
       "aliases": [
         "06-reproducible-comparisons"
@@ -483,8 +483,8 @@
       "course": "embodied-ai-advanced",
       "lesson": 3,
       "practice": {
-        "mission": "clearance",
-        "focus": "Use a frozen hand-written program to examine derive finite-horizon LQR, formulate constrained MPC and diagnose actuator saturation. Keep the browser trace separate from the neural CPU lab."
+        "mission": "freight",
+        "focus": "Derive the admissible grip-force interval during acceleration and enforce it in a feedback controller."
       }
     },
     {
@@ -561,8 +561,8 @@
       "course": "embodied-ai-advanced",
       "lesson": 9,
       "practice": {
-        "mission": "transfer",
-        "focus": "Use a frozen hand-written program to examine derive denoising and flow objectives, train a conditional chunk generator and budget replanning latency. Keep the browser trace separate from the neural CPU lab."
+        "mission": "gates",
+        "focus": "Write a route generator and compare open-loop action sequences against replanning from the observed state."
       },
       "aliases": [
         "02-sequence-policies"
@@ -590,8 +590,8 @@
       "course": "embodied-ai-advanced",
       "lesson": 11,
       "practice": {
-        "mission": "clearance",
-        "focus": "Use a frozen hand-written program to examine train a latent transition with reconstruction, plan through its predictions and test changed dynamics. Keep the browser trace separate from the neural CPU lab."
+        "mission": "conveyor",
+        "focus": "Fit a predictor for part motion and test its usefulness for timing a grasp on a conveyor."
       },
       "aliases": [
         "03-world-model-shift"
@@ -619,8 +619,8 @@
       "course": "embodied-ai-advanced",
       "lesson": 13,
       "practice": {
-        "mission": "shelf",
-        "focus": "Use a frozen hand-written program to examine declare embodiment changes, adaptation budgets and target exposure before claiming transfer. Keep the browser trace separate from the neural CPU lab."
+        "mission": "freight",
+        "focus": "Transfer a fixed controller across changes in mass, friction, belt speed and gate geometry."
       },
       "aliases": [
         "04-transfer-and-retention"
@@ -648,8 +648,8 @@
       "course": "embodied-ai-advanced",
       "lesson": 15,
       "practice": {
-        "mission": "variation",
-        "focus": "Use a frozen hand-written program to examine freeze a procedure selected on earlier experience, test later acquisition and account for selection overhead. Keep the browser trace separate from the neural CPU lab."
+        "mission": "freight",
+        "focus": "Evaluate a controller revision under matched scene budgets and account for every failed pickup and delivery."
       },
       "aliases": [
         "05-learning-to-improve"
@@ -664,8 +664,8 @@
       "course": "embodied-ai-advanced",
       "lesson": 16,
       "practice": {
-        "mission": "sorting",
-        "focus": "Use a frozen hand-written program to examine execute a multi-seed neural baseline, audit exact candidates and defend a controlled research protocol. Keep the browser trace separate from the neural CPU lab."
+        "mission": "freight",
+        "focus": "Build a reproducible delivery controller and defend its performance across changing loads and layouts."
       },
       "aliases": [
         "06-research-capstone"
