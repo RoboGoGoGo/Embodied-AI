@@ -60,3 +60,10 @@ node --test labs/test_robot_workbench.mjs
 ## Advanced learning references
 
 The [16-week Advanced syllabus](courses/advanced/README.md) adds 32 PNG figures, 32 checked numerical Python examples, formal derivations and CPU PyTorch learning experiments. Its neural trainers and synthetic-data boundaries are documented per week. Native robot experiments and large pretrained-model adaptation remain separately provisioned research extensions.
+
+## Licensing of original work
+
+Original software is available under [Apache-2.0](LICENSE); original
+documentation and media are available under [CC BY 4.0](LICENSE-CONTENT).
+See [LICENSING.md](LICENSING.md) for scope, existing licenses and third-party
+exceptions.
