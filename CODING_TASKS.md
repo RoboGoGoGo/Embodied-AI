@@ -101,11 +101,12 @@ forces, camera images or an arbitrary robot's geometry. Its result tests the
 sequence and interface; it is not evidence that a native teacher or learned
 policy will solve the task.
 
-After both goals pass, select **Download RoboScenario program**. In the local
-RoboScenario application, choose **Task composer → Load program JSON**. The
-export uses `roboscenario-program-v1` with declared objects, goals and bounded
-steps. Native execution then applies the simulator's own controllers and
-physical task checks. Retain that result separately from the browser result.
+After both goals pass, select **Download RoboScenario program** to keep the
+objects, goals and ordered steps in a `roboscenario-program-v1` file.
+Only the [archived task composer](https://github.com/RoboGoGoGo/RoboScenario/blob/1df2c4c9cc49bb542f69e0b0442953cc75b3a0e3/docs/task-composer.md)
+can import this exercise. The current [scene workspace](https://github.com/RoboGoGoGo/RoboScenario/blob/main/docs/robot-sensors.md)
+uses its own controllers and recordings. Report browser results and physical
+trials separately.
 
 ## Velocity control challenges
 
