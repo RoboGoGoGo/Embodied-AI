@@ -1,6 +1,6 @@
 # Embodied AI Learning Center
 
-Four courses connect first robot concepts to experimental practice and critical paper reading. The source material for the RoboGoGoGo Learning Center lives in this repository.
+Four courses connect first robot concepts to experimental practice and critical paper reading. This repository contains the Learning Center materials for [RoboGoGoGo](https://robogogogo.com/), a research project on robot intelligence.
 
 **Practice.** Try a policy evaluation exercise. Suppose two controllers each succeed on eight of ten identical starting conditions. One fixes two previous failures but loses two earlier successes. Which four trials would you replay, and what evidence would help distinguish a changed grasp from a changed reset?
 
@@ -30,7 +30,7 @@ Prerequisites: Read directly; other courses provide optional technical backgroun
 
 ## Use the courses
 
-On the lab website, open **Resources → Learning Center** at `/resource/learning-center/`. Every course has its own lesson order, prerequisites and learning questions. Basics is an illustrated reading course with static Python examples and supplied outputs; executable coding and simulation practice live in the separate labs. Intermediate and Advanced include specific browser experiments. Paper Reading publishes dated research summaries. The ten Basics lessons instead use photorealistic generated illustrations, 13 explanatory diagrams, worked examples, 20 checked Python snippets with input traces and reflection questions with answer guides. Start with the [robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach): eight waypoint missions and four timed control challenges, a visible arm, step/replay, collision/drop diagnostics and seeded checks. The four original feedback, recovery, planning and skill-programming labs remain available. The original exercises use Python 3.8+ and the standard library. The Advanced neural labs have a separate optional CPU PyTorch environment, documented in the Advanced syllabus:
+On robogogogo.com, open **Resources → Learning Center** at `/resource/learning-center/`. Every course has its own lesson order, prerequisites and learning questions. Basics is an illustrated reading course with static Python examples and supplied outputs; executable coding and simulation practice live in the separate labs. Intermediate and Advanced include specific browser experiments. Paper Reading publishes dated research summaries. The ten Basics lessons instead use photorealistic generated illustrations, 13 explanatory diagrams, worked examples, 20 checked Python snippets with input traces and reflection questions with answer guides. Start with the [robot workbench](https://robogogogo.com/resource/learning-center/robot-workbench/?mission=reach): eight waypoint missions and four timed control challenges, a visible arm, step/replay, collision/drop diagnostics and seeded checks. The four original feedback, recovery, planning and skill-programming labs remain available. The original exercises use Python 3.8+ and the standard library. The Advanced neural labs have a separate optional CPU PyTorch environment, documented in the Advanced syllabus:
 
 ```sh
 python3 -B -m unittest discover -s labs -v
@@ -47,7 +47,7 @@ The optional [paired sensor-fusion experiment](labs/sensor_fusion.py) connects B
 
 ## Source and publication
 
-`docs/site.json` selects the course lessons and catalog for the lab website. The importer publishes committed, pushed source revisions and checks their content hashes. Course reorganization does not change the labs’ behavior or grant a new reuse license.
+`docs/site.json` selects the course lessons and catalog for robogogogo.com. The importer publishes committed, pushed source revisions and checks their content hashes. Course reorganization does not change the labs’ behavior or grant a new reuse license.
 
 ## Robot workbench
 

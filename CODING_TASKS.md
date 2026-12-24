@@ -1,6 +1,6 @@
 # Live coding tasks
 
-On the lab website, open **Resources → Learning Center → How the coding labs work**, or visit the [separate coding labs](https://robogogogo.com/resource/learning-center/labs/) directly. Four exercises let you edit JavaScript policies and run them against small environments in your browser.
+On robogogogo.com, open **Resources → Learning Center → How the coding labs work**, or visit the [separate coding labs](https://robogogogo.com/resource/learning-center/labs/) directly. Four exercises let you edit JavaScript policies and run them against small environments in your browser.
 
 Basics uses illustrated reading, diagrams and static Python examples with supplied outputs. It contains no embedded editor or simulation launch prompts. These optional separate exercises revisit its concepts; Intermediate, Advanced and Paper Reading also include labelled practical activities. The Python experiments remain available for independent runs from this repository.
 
