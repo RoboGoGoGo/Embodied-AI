@@ -1,6 +1,6 @@
 # Embodied AI Learning Center
 
-Four courses connect first robot concepts to experimental practice and critical paper reading. This repository contains the Learning Center materials for [RoboGoGoGo](https://robogogogo.com/), a research project on robot intelligence.
+Four courses connect first robot concepts to experimental practice and critical paper reading. This repository contains the Learning Center materials for [RoboGoGoGo](https://robogogogo.com/), an open robotics research space.
 
 **Practice.** Try a policy evaluation exercise. Suppose two controllers each succeed on eight of ten identical starting conditions. One fixes two previous failures but loses two earlier successes. Which four trials would you replay, and what evidence would help distinguish a changed grasp from a changed reset?
 
